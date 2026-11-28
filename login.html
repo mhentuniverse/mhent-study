@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
     <!-- Kiểm tra Dark Mode & Tự động chuyển tiếp sang Cổng Định Danh MHEnt ID -->
@@ -37,7 +37,7 @@
             const isNativeApp = Boolean(window.AndroidAuth) || Boolean(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
             const platform = isDesktop ? 'desktop' : (isNativeApp ? 'app' : 'web');
             const targetRedirect = redirect.startsWith('http') ? redirect : (window.location.origin + redirect);
-            const ssoUrl = 'https://accounts.mhentuniverse.com/login?source=mhentstudy&platform=' + platform + '&redirect=' + encodeURIComponent(targetRedirect);
+            const ssoUrl = 'https://accounts.mhentuniverse.com/login?source=mhentstudy&platform=' + platform + '&prompt=select_account&redirect=' + encodeURIComponent(targetRedirect);
 
             if (isDesktop && window.MHEntDesktop && window.MHEntDesktop.openExternal) {
                 window.MHEntDesktop.openExternal(ssoUrl);
@@ -105,6 +105,7 @@
             box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
         }
     </style>
+    <link rel="stylesheet" href="/css/mhent-link-theme.css">
 </head>
 <body class="theme-edu gradient-bg">
 

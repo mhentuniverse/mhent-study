@@ -4,27 +4,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MHEnt. Study | Không Gian Học Ngoại Ngữ Đa Vũ Trụ</title>
+    <title>MHEnt. Study — Ứng Dụng Học Ngoại Ngữ</title>
     <meta name="description"
-        content="Nền tảng học Tiếng Hàn, Tiếng Nhật, Tiếng Trung và Tiếng Anh với sổ từ vựng tương tác, tự kiểm tra chính tả và thi thử AI.">
+        content="Học Tiếng Nhật, Tiếng Hàn, Tiếng Trung và Tiếng Anh qua Flashcard 3D, sổ từ vựng và nghe nhạc song ngữ.">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="MHEnt Study">
-    <meta name="theme-color" content="#0b0f19">
+    <meta name="theme-color" content="#090e17">
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/study-logo.png">
     <link rel="apple-touch-icon" href="/assets/study-logo.png">
     <link rel="manifest" href="/manifest.json">
 
-    <link rel="stylesheet" href="/css/study-core.css?v=2.1.4">
+    <!-- CSS Core & Modern Redesign -->
+    <link rel="stylesheet" href="/css/study-core.css?v=2.2.1">
     <link rel="stylesheet" href="/css/mhent-ui.css">
-    <link rel="stylesheet" href="/css/mhent-mobile.css">
     <link rel="stylesheet" href="/css/ai-dictionary.css">
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/study-modern.css?v=2.2.1">
+    <link rel="stylesheet" href="/css/mhent-link-theme.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Kiểm tra Dark Mode ngay lập tức trước khi Render để tránh chớp trắng (Anti-FOUC) -->
+
+    <!-- Anti-FOUC Dark Mode -->
     <script>
-        (function() {
+        (function () {
             function getCookie(name) {
                 const match = document.cookie.match(new RegExp('(^|;\\s*)(' + name + ')=([^;]*)'));
                 return match ? decodeURIComponent(match[3]) : null;
@@ -36,6 +40,11 @@
             } else {
                 document.documentElement.classList.remove('dark-mode');
             }
+
+            // Early detection for desktop app to reserve 38px titlebar space instantly & eliminate layout shift
+            if (window.MHEntDesktop || localStorage.getItem('mhent_is_desktop') === '1') {
+                document.documentElement.classList.add('is-desktop-app');
+            }
         })();
     </script>
     <script src="/js/config.js"></script>
@@ -43,380 +52,253 @@
 
 <body class="theme-edu">
 
-    <!-- STUDY NAVBAR CHUYÊN NGHIỆP & GỌN GÀNG -->
-    <nav class="study-nav">
-        <a href="/" class="nav-brand-box">
-            <img src="/assets/study-logo.png" alt="MHEnt Study Logo" class="brand-avatar">
-            <div class="brand-title-wrap">
-                <span class="brand-main-title">MHEnt. <span>Study</span></span>
-                <span class="brand-sub-badge">LEARNING SPACE</span>
-            </div>
-        </a>
+    <div class="study-app-layout">
 
-        <div class="nav-study-links">
-            <a href="/" class="study-link active"><i class="fa-solid fa-house"></i> Tổng quan</a>
-            <a href="/ko" class="study-link">🇰🇷 Tiếng Hàn</a>
-            <a href="/ja" class="study-link">🇯🇵 Tiếng Nhật</a>
-            <a href="/zh" class="study-link">🇨🇳 Tiếng Trung</a>
-            <a href="/en" class="study-link">🇬🇧 Tiếng Anh</a>
-            <a href="/lyrics" class="study-link"><i class="fa-solid fa-music"></i> Học qua Bài hát</a>
-            <a href="/shared" class="study-link"><i class="fa-solid fa-share-nodes"></i> Kho chia sẻ</a>
-            <a href="https://apps.mhentuniverse.com/study?download=true" target="_blank" rel="noopener" class="study-link" style="color: #a78bfa;"><i class="fa-solid fa-download"></i> Tải App</a>
-        </div>
-
-
-        <div class="nav-study-actions">
-            <!-- Nút mở Từ điển AI -->
-            <button class="btn-open-aisa-dict" onclick="window.aisaDict && window.aisaDict.open()" title="Mở Từ điển AI (Ctrl+K)">
-                <i class="fa-solid fa-book-sparkles"></i> <span>Từ điển AI</span>
-                <kbd style="font-size:0.68rem;opacity:0.7;padding:1px 4px;border:1px solid currentColor;border-radius:4px;margin-left:4px;">Ctrl K</kbd>
-            </button>
-            <div class="streak-pill-btn" title="Chuỗi ngày học liên tục">
-                <span style="display:inline-flex; align-items:center;">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316">
-                        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
-                    </svg>
-                </span>
-                <span id="streakNum">1</span> Ngày
-            </div>
-
-            <button class="theme-toggle-btn" onclick="toggleDarkMode()" title="Đổi giao diện Sáng / Tối">
-                <i class="fa-solid fa-moon"></i>
-            </button>
-
-            <!-- Nút đăng nhập -->
-            <a id="btn-login" class="auth-btn-pill" href="/login.html" style="text-decoration: none;">
-                <i class="fa-solid fa-right-to-bracket"></i> Đăng nhập
+        <!-- ====================================================
+             1. LEFT SIDEBAR NAVIGATION
+             ==================================================== -->
+        <aside class="study-app-sidebar">
+            <a href="/index.html" class="sidebar-brand">
+                <img src="/assets/study-logo.png" alt="MHEnt Study Logo" class="sidebar-brand-logo">
+                <div class="sidebar-brand-title">
+                    MHEnt. <span>Study</span>
+                    <span class="sidebar-brand-badge">v2.2</span>
+                </div>
+                <button type="button" class="sidebar-toggle-btn" title="Thu gọn / Mở rộng Sidebar (Ctrl+B)">
+                    <i class="fa-solid fa-angles-left"></i>
+                </button>
             </a>
 
-            <!-- Profile khi đã đăng nhập -->
-            <div id="user-profile" class="user-chip" style="display: none;">
-                <img id="user-avatar" src="/assets/avt-web.jpg" alt="User">
-                <span id="user-name">Đang tải...</span>
-                <button id="btn-logout" class="btn-logout-tiny" title="Đăng xuất"><i
-                        class="fa-solid fa-right-from-bracket"></i></button>
-            </div>
+            <nav class="sidebar-menu">
+                <div class="sidebar-menu-label">Menu</div>
+                <a href="/index.html" class="sidebar-item active" title="Học tập">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Học tập</span>
+                </a>
+                <a href="/lyrics.html" class="sidebar-item" title="Học qua bài hát">
+                    <i class="fa-solid fa-music"></i>
+                    <span>Học qua bài hát</span>
+                </a>
+                <a href="javascript:void(0)" onclick="openActiveVocab()" class="sidebar-item" title="Sổ từ vựng">
+                    <i class="fa-solid fa-book-bookmark"></i>
+                    <span>Sổ từ vựng</span>
+                </a>
+                <a href="javascript:void(0)" onclick="window.aisaDict && window.aisaDict.open()" class="sidebar-item"
+                    title="Từ điển AI">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span>Từ điển AI</span>
+                </a>
+                <a href="/shared/index.html" class="sidebar-item" title="Kho chia sẻ">
+                    <i class="fa-solid fa-cloud-arrow-down"></i>
+                    <span>Kho chia sẻ</span>
+                </a>
+            </nav>
 
-            <!-- Nút bật Menu Drawer trên mobile -->
-            <button class="mobile-drawer-toggle" onclick="window.openSideDrawer && window.openSideDrawer()" title="Menu Tiện Ích">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-        </div>
-    </nav>
-
-    <!-- KHUNG CHÍNH (STUDY WRAPPER) -->
-    <main class="study-wrapper">
-
-        <!-- 1. HERO WELCOME & MOTIVATION BANNER (STUDY 3.0) -->
-        <section class="study-hero-banner">
-            <div class="hero-main-content">
-                <div class="hero-badge-pill">
-                    <i class="fa-solid fa-sparkles"></i> MHEnt Study Universe • Học Tập Đa Không Gian
-                </div>
-                <h1 class="hero-title">
-                    Khám phá <span>Vũ Trụ Ngôn Ngữ</span>
-                </h1>
-                <p class="hero-desc">
-                    Hệ thống học ngoại ngữ tương tác thế hệ mới: Luyện thẻ 3D, hát Karaoke song ngữ, tra cứu AI chuyên sâu và đồng bộ tiến trình học tập đa nền tảng.
-                </p>
-            </div>
-            
-            <div class="hero-stats-panel">
-                <div class="hero-stat-card">
-                    <div class="hero-stat-icon" style="background: rgba(249, 115, 22, 0.15); color: #f97316;">
-                        <i class="fa-solid fa-fire-flame-curved"></i>
-                    </div>
-                    <div>
-                        <div class="hero-stat-val" id="hero-streak-display">1 Ngày</div>
-                        <div class="hero-stat-label">Chuỗi Học Tập</div>
-                    </div>
+            <div class="sidebar-footer">
+                <div class="sidebar-streak-box" title="Chuỗi ngày học tập liên tục">
+                    <span style="display: flex; align-items: center; gap: 6px;">
+                        <i class="fa-solid fa-fire" style="color: #f97316;"></i>
+                        <span>Chuỗi học</span>
+                    </span>
+                    <span style="color: #f97316;"><span id="streakNum">1</span> Ngày</span>
                 </div>
 
-                <div class="hero-stat-card">
-                    <div class="hero-stat-icon" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8;">
-                        <i class="fa-solid fa-language"></i>
-                    </div>
-                    <div>
-                        <div class="hero-stat-val">4 Không Gian</div>
-                        <div class="hero-stat-label">Hàn • Nhật • Trung • Anh</div>
-                    </div>
-                </div>
+                <button type="button" class="sidebar-item" onclick="toggleDarkMode()"
+                    style="background: transparent; border: 1px solid var(--study-card-border); justify-content: flex-start;"
+                    title="Đổi giao diện Sáng / Tối">
+                    <i class="fa-solid fa-moon"></i>
+                    <span>Chế độ tối</span>
+                </button>
 
-                <div class="hero-stat-card">
-                    <div class="hero-stat-icon" style="background: rgba(168, 85, 247, 0.15); color: #c084fc;">
-                        <i class="fa-solid fa-headphones-simple"></i>
-                    </div>
-                    <div>
-                        <div class="hero-stat-val">Lyrics Hub</div>
-                        <div class="hero-stat-label">Karaoke Song Ngữ</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. KHU VỰC CÔNG CỤ TƯƠNG TÁC NỔI BẬT (FEATURED LEARNING HUBS) -->
-        <div class="featured-hubs-grid">
-            
-            <!-- A. LYRICS HUB -->
-            <div class="featured-hub-card lyrics">
-                <div>
-                    <div class="featured-hub-header">
-                        <div class="featured-hub-icon" style="background: linear-gradient(135deg, #0284c7, #8b5cf6); color: #fff; box-shadow: 0 4px 16px rgba(14, 165, 233, 0.35);">
-                            <i class="fa-solid fa-headphones"></i>
-                        </div>
-                        <div>
-                            <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: #38bdf8; letter-spacing: 0.5px;">Phòng Luyện Nghe Mới</div>
-                            <h2 class="featured-hub-title">Học Qua Lời Bài Hát (Lyrics Hub)</h2>
-                        </div>
-                    </div>
-                    <p class="featured-hub-desc">
-                        Luyện nghe qua giai điệu âm nhạc, theo dõi lời chạy từng câu chuẩn Karaoke, bóc tách từ vựng hay và nhấp tra từ điển AISA AI ngay trong bài hát.
-                    </p>
-                </div>
-                <div class="featured-hub-footer">
-                    <a href="/lyrics.html" class="btn-quick-tool" style="background: linear-gradient(135deg, #0ea5e9, #8b5cf6); color: #fff; padding: 10px 22px; font-size: 13.5px; border: none; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.35);">
-                        <i class="fa-solid fa-play"></i> Bắt đầu nghe & học
-                    </a>
-                </div>
-            </div>
-
-            <!-- B. AISA AI DICTIONARY -->
-            <div class="featured-hub-card">
-                <div>
-                    <div class="featured-hub-header">
-                        <div class="featured-hub-icon" style="background: rgba(14, 165, 233, 0.15); color: #38bdf8; border: 1px solid rgba(14, 165, 233, 0.3);">
-                            <i class="fa-solid fa-book-sparkles"></i>
-                        </div>
-                        <div>
-                            <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--study-text-muted); letter-spacing: 0.5px;">Tra Cứu Thông Minh</div>
-                            <h2 class="featured-hub-title">Từ Điển AI AISA (Ctrl+K)</h2>
-                        </div>
-                    </div>
-                    <p class="featured-hub-desc">
-                        Tra cứu từ vựng đa ngữ, phát âm bản xứ, phân tích Hán tự & cấu trúc ngữ pháp tức thì từ mọi vị trí trên trang web.
-                    </p>
-                </div>
-                <div class="featured-hub-footer">
-                    <button type="button" class="btn-quick-tool" onclick="window.aisaDict && window.aisaDict.open()" style="cursor: pointer; width: 100%;">
-                        <i class="fa-solid fa-magnifying-glass"></i> Mở Từ điển AI
+                <div class="sidebar-user-box" id="user-profile" style="display: none;">
+                    <img id="user-avatar" src="/assets/avt-web.jpg" alt="User" class="sidebar-user-avatar">
+                    <span id="user-name" class="sidebar-user-name">Đang tải...</span>
+                    <button id="btn-logout" class="btn-icon-round" style="width: 28px; height: 28px; font-size: 11px;"
+                        title="Đăng xuất">
+                        <i class="fa-solid fa-right-from-bracket"></i>
                     </button>
                 </div>
-            </div>
 
-            <!-- C. SHARED CLOUD DECKS -->
-            <div class="featured-hub-card">
-                <div>
-                    <div class="featured-hub-header">
-                        <div class="featured-hub-icon" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3);">
-                            <i class="fa-solid fa-cloud-arrow-down"></i>
+                <a id="btn-login" href="/login.html" class="sidebar-item"
+                    style="border: 1px solid var(--study-card-border); justify-content: center; background: var(--study-surface);">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Đăng nhập</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- ====================================================
+             2. MAIN CONTENT STAGE
+             ==================================================== -->
+        <main class="study-app-main">
+
+            <!-- STAGE BODY -->
+            <div class="stage-content-wrap">
+
+                <!-- GREETING -->
+                <section class="welcome-hero">
+                    <h1 id="greeting-title">Chào buổi sáng! Hôm nay bạn muốn học gì? ☀️</h1>
+                    <p>Chọn một ngôn ngữ bên dưới để bắt đầu luyện phản xạ từ vựng và nghe nhạc song ngữ.</p>
+                </section>
+
+                <!-- INTERACTIVE LANGUAGE SELECTOR -->
+                <div class="language-selector-tabs" id="langTabs">
+                    <div class="lang-tab-btn active" data-lang="ja" onclick="selectLanguage('ja')">
+                        <span class="lang-tab-flag">🇯🇵</span>
+                        <div>
+                            <div class="lang-tab-title">Tiếng Nhật</div>
+                            <div class="lang-tab-sub">日本語 • JLPT N5-N1</div>
+                        </div>
+                    </div>
+
+                    <div class="lang-tab-btn" data-lang="ko" onclick="selectLanguage('ko')">
+                        <span class="lang-tab-flag">🇰🇷</span>
+                        <div>
+                            <div class="lang-tab-title">Tiếng Hàn</div>
+                            <div class="lang-tab-sub">한국어 • Hangeul & TOPIK</div>
+                        </div>
+                    </div>
+
+                    <div class="lang-tab-btn" data-lang="zh" onclick="selectLanguage('zh')">
+                        <span class="lang-tab-flag">🇨🇳</span>
+                        <div>
+                            <div class="lang-tab-title">Tiếng Trung</div>
+                            <div class="lang-tab-sub">中文 • Pinyin & HSK 1-6</div>
+                        </div>
+                    </div>
+
+                    <div class="lang-tab-btn" data-lang="en" onclick="selectLanguage('en')">
+                        <span class="lang-tab-flag">🇬🇧</span>
+                        <div>
+                            <div class="lang-tab-title">Tiếng Anh</div>
+                            <div class="lang-tab-sub">English • 44 Âm IPA</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACTIVE LANGUAGE WORKSPACE PANEL -->
+                <section class="language-workspace-panel" id="workspacePanel">
+                    <div class="workspace-header">
+                        <div class="workspace-title-box">
+                            <span class="workspace-flag-icon" id="ws-flag">🇯🇵</span>
+                            <div>
+                                <h2 class="workspace-title" id="ws-title">Tiếng Nhật Bản (日本語)</h2>
+                                <p class="workspace-desc" id="ws-desc">Luyện thẻ nhớ Flashcard, bảng chữ cái Kana, Kanji
+                                    và bài tập trắc nghiệm JLPT.</p>
+                            </div>
+                        </div>
+                        <a href="/ja/index.html" class="btn-enter-room" id="ws-main-btn">
+                            <span>Vào phòng học</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <!-- 4 FOCUS TOOLS -->
+                    <div class="tools-grid-4">
+                        <!-- Flashcard 3D -->
+                        <a href="/ja/practice/flashcards.html" class="tool-card" id="tool-flashcard">
+                            <div>
+                                <div class="tool-icon-wrap" style="color: #ef4444;">
+                                    <i class="fa-solid fa-clone"></i>
+                                </div>
+                                <div class="tool-name">Thẻ Nhớ Flashcard 3D</div>
+                                <div class="tool-desc">Lật thẻ từ vựng trực quan, nghe phát âm chuẩn và tự đánh giá độ
+                                    nhớ.</div>
+                            </div>
+                            <div class="tool-action-link">
+                                <span>Luyện thẻ</span> <i class="fa-solid fa-chevron-right"
+                                    style="font-size: 11px;"></i>
+                            </div>
+                        </a>
+
+                        <!-- Sổ Từ Vựng -->
+                        <a href="/ja/practice/vocab.html" class="tool-card" id="tool-vocab">
+                            <div>
+                                <div class="tool-icon-wrap" style="color: #0ea5e9;">
+                                    <i class="fa-solid fa-pen-to-square"></i>
+                                </div>
+                                <div class="tool-name">Sổ Từ Vựng</div>
+                                <div class="tool-desc">Quản lý kho từ của bạn, đánh dấu từ khó nhớ và phân loại theo chủ
+                                    đề.</div>
+                            </div>
+                            <div class="tool-action-link">
+                                <span>Mở sổ từ</span> <i class="fa-solid fa-chevron-right" style="font-size: 11px;"></i>
+                            </div>
+                        </a>
+
+                        <!-- Trắc Nghiệm & Luyện Tập -->
+                        <a href="/ja/practice/index.html" class="tool-card" id="tool-quiz">
+                            <div>
+                                <div class="tool-icon-wrap" style="color: #10b981;">
+                                    <i class="fa-solid fa-gamepad"></i>
+                                </div>
+                                <div class="tool-name">Luyện Tập & Quiz</div>
+                                <div class="tool-desc">Bài tập trắc nghiệm 4 đáp án, điền từ vào chỗ trống và nghe gõ
+                                    chính tả.</div>
+                            </div>
+                            <div class="tool-action-link">
+                                <span>Làm bài tập</span> <i class="fa-solid fa-chevron-right"
+                                    style="font-size: 11px;"></i>
+                            </div>
+                        </a>
+
+                        <!-- Bảng Chữ Cái -->
+                        <a href="/ja/alphabet.html" class="tool-card" id="tool-alphabet">
+                            <div>
+                                <div class="tool-icon-wrap" style="color: #f59e0b;">
+                                    <i class="fa-solid fa-font"></i>
+                                </div>
+                                <div class="tool-name" id="tool-alphabet-name">Bảng Chữ Cái Kana</div>
+                                <div class="tool-desc" id="tool-alphabet-desc">Bảng chữ cái chuẩn kèm phát âm chi tiết
+                                    cho người mới bắt đầu.</div>
+                            </div>
+                            <div class="tool-action-link">
+                                <span>Xem bảng âm</span> <i class="fa-solid fa-chevron-right"
+                                    style="font-size: 11px;"></i>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- MUSIC & LYRICS HUB SPOTLIGHT (SPOTIFY / KARAOKE STYLE) -->
+                <section class="music-spotlight-card">
+                    <div class="music-spotlight-info">
+                        <div class="music-cover-art-box">
+                            <i class="fa-solid fa-compact-disc"></i>
                         </div>
                         <div>
-                            <div style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--study-text-muted); letter-spacing: 0.5px;">Cộng Đồng MHEnt</div>
-                            <h2 class="featured-hub-title">Kho Bộ Thẻ Chia Sẻ</h2>
+                            <div class="music-spotlight-badge">
+                                <i class="fa-solid fa-headphones"></i> Phòng Luyện Nghe Song Ngữ
+                            </div>
+                            <h3 class="music-spotlight-title">Học Ngoại Ngữ Qua Lời Bài Hát (Lyrics Hub)</h3>
+                            <p class="music-spotlight-sub">Theo dõi lời chạy chuẩn Karaoke từng câu, tra nghĩa từ vựng
+                                tức thì ngay trong bài hát.</p>
                         </div>
                     </div>
-                    <p class="featured-hub-desc">
-                        Tải về các bộ từ vựng JLPT, HSK, TOPIK, IELTS do cộng đồng biên soạn hoặc sao lưu bộ từ của bạn lên đám mây Supabase.
-                    </p>
-                </div>
-                <div class="featured-hub-footer">
-                    <a href="/shared/index.html" class="btn-quick-tool" style="width: 100%;">
-                        <i class="fa-solid fa-folder-open"></i> Khám phá kho thẻ
+                    <a href="/lyrics.html" class="btn-open-lyrics">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Nghe & Học Bài Hát</span>
                     </a>
-                </div>
-            </div>
+                </section>
 
-        </div>
-
-        <!-- 3. TIÊU ĐỀ PHÂN KHU HỌC TẬP -->
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
-            <div>
-                <h2 style="font-size: 20px; font-weight: 900; color: var(--study-text); display: flex; align-items: center; gap: 8px;">
-                    <i class="fa-solid fa-compass" style="color: var(--accent-edu);"></i>
-                    4 Phòng Học Ngôn Ngữ Chuyên Sâu
-                </h2>
-                <p style="font-size: 13px; color: var(--study-text-muted); margin: 2px 0 0 0;">
-                    Chọn ngôn ngữ bạn muốn chinh phục hôm nay để bắt đầu luyện phản xạ và từ vựng
-                </p>
-            </div>
-            <a href="https://apps.mhentuniverse.com/study?download=true" target="_blank" rel="noopener" class="btn-quick-tool" style="padding: 7px 16px; border-radius: 9999px; font-size: 12px; color: #a855f7; border-color: rgba(168, 85, 247, 0.3);">
-                <i class="fa-solid fa-download"></i> Tải App Cho Máy Tính & Điện Thoại
-            </a>
-        </div>
-
-        <!-- 4 PHÒNG HỌC NGÔN NGỮ (LANGUAGE HUBS GRID) -->
-        <div class="lang-hub-grid">
-
-            <!-- 🇰🇷 TIẾNG HÀN -->
-            <div class="lang-hub-card ko">
-                <div class="card-top-row">
-                    <span class="card-flag-badge">🇰🇷</span>
-                    <span class="card-status-badge">Hangeul & TOPIK</span>
-                </div>
-                <div>
-                    <h2 class="card-lang-name">Tiếng Hàn Quốc</h2>
-                    <span class="card-lang-native">한국어 • Hangeul & TOPIK I-II</span>
-                </div>
-                <div class="card-actions-grid">
-                    <a href="/ko/alphabet.html" class="btn-quick-tool"><i class="fa-solid fa-font"></i> Bảng Hangeul</a>
-                    <a href="/ko/practice/vocab.html" class="btn-quick-tool"><i class="fa-solid fa-pen-to-square"></i> Sổ từ vựng</a>
-                    <a href="/ko/practice/flashcards.html" class="btn-quick-tool"><i class="fa-solid fa-clone"></i> Flashcard 3D</a>
-                    <a href="/ko/practice/index.html" class="btn-quick-tool"><i class="fa-solid fa-gamepad"></i> Luyện tập & Quiz</a>
-                    <a href="/ko/index.html" class="btn-main-enter">
-                        Vào phòng học Tiếng Hàn <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-
-            <!-- 🇯🇵 TIẾNG NHẬT -->
-            <div class="lang-hub-card ja">
-                <div class="card-top-row">
-                    <span class="card-flag-badge">🇯🇵</span>
-                    <span class="card-status-badge">JLPT N5 - N1</span>
-                </div>
-                <div>
-                    <h2 class="card-lang-name">Tiếng Nhật Bản</h2>
-                    <span class="card-lang-native">日本語 • Kana & Kanji</span>
-                </div>
-                <div class="card-actions-grid">
-                    <a href="/ja/alphabet.html" class="btn-quick-tool"><i class="fa-solid fa-font"></i> Bảng Kana</a>
-                    <a href="/ja/practice/vocab.html" class="btn-quick-tool"><i class="fa-solid fa-pen-to-square"></i> Sổ từ vựng</a>
-                    <a href="/ja/practice/flashcards.html" class="btn-quick-tool"><i class="fa-solid fa-clone"></i> Flashcard 3D</a>
-                    <a href="/ja/practice/index.html" class="btn-quick-tool"><i class="fa-solid fa-gamepad"></i> Luyện tập & Quiz</a>
-                    <a href="/ja/index.html" class="btn-main-enter">
-                        Vào phòng học Tiếng Nhật <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-
-            <!-- 🇨🇳 TIẾNG TRUNG -->
-            <div class="lang-hub-card zh">
-                <div class="card-top-row">
-                    <span class="card-flag-badge">🇨🇳</span>
-                    <span class="card-status-badge">HSK 1 - 6 & Pinyin</span>
-                </div>
-                <div>
-                    <h2 class="card-lang-name">Tiếng Trung Quốc</h2>
-                    <span class="card-lang-native">中文 • Pinyin & Hán Tự</span>
-                </div>
-                <div class="card-actions-grid">
-                    <a href="/zh/alphabet.html" class="btn-quick-tool"><i class="fa-solid fa-font"></i> Bảng Pinyin</a>
-                    <a href="/zh/practice/vocab.html" class="btn-quick-tool"><i class="fa-solid fa-pen-to-square"></i> Sổ từ vựng</a>
-                    <a href="/zh/practice/flashcards.html" class="btn-quick-tool"><i class="fa-solid fa-clone"></i> Flashcard 3D</a>
-                    <a href="/zh/practice/index.html" class="btn-quick-tool"><i class="fa-solid fa-gamepad"></i> Luyện tập & Quiz</a>
-                    <a href="/zh/index.html" class="btn-main-enter">
-                        Vào phòng học Tiếng Trung <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-
-            <!-- 🇬🇧 TIẾNG ANH -->
-            <div class="lang-hub-card en">
-                <div class="card-top-row">
-                    <span class="card-flag-badge">🇬🇧</span>
-                    <span class="card-status-badge">44 Âm IPA & IELTS</span>
-                </div>
-                <div>
-                    <h2 class="card-lang-name">Tiếng Anh</h2>
-                    <span class="card-lang-native">English • IPA & Expressions</span>
-                </div>
-                <div class="card-actions-grid">
-                    <a href="/en/alphabet.html" class="btn-quick-tool"><i class="fa-solid fa-font"></i> 44 Âm IPA</a>
-                    <a href="/en/practice/vocab.html" class="btn-quick-tool"><i class="fa-solid fa-pen-to-square"></i> Sổ từ vựng</a>
-                    <a href="/en/practice/flashcards.html" class="btn-quick-tool"><i class="fa-solid fa-clone"></i> Flashcard 3D</a>
-                    <a href="/en/practice/index.html" class="btn-quick-tool"><i class="fa-solid fa-gamepad"></i> Luyện tập & Quiz</a>
-                    <a href="/en/index.html" class="btn-main-enter">
-                        Vào phòng học Tiếng Anh <i class="fa-solid fa-arrow-right"></i>
-                    </a>
-                </div>
-            </div>
-
-        </div>
-
-    </main>
-
-    <!-- MEGA FOOTER PREMIER STUDY DIRECTORY -->
-    <!-- MEGA FOOTER PREMIER STUDY DIRECTORY -->
-    <footer class="study-mega-footer">
-        <div class="footer-container">
-            <div class="footer-grid">
-                <!-- Cột 1: Thương hiệu MHEnt Study -->
-                <div class="footer-brand-col">
-                    <a href="/" class="footer-brand-title">
-                        <img src="/assets/study-logo.png" alt="MHEnt Logo" class="footer-brand-logo" onerror="this.src='/assets/icon-web.png'">
-                        <span class="footer-brand-name">MHEnt. Study</span>
-                    </a>
-                    <p class="footer-brand-slogan">
-                        Không Gian Học Ngoại Ngữ Đa Vũ Trụ. Hệ thống ôn tập thẻ ghi nhớ 3D, sổ từ vựng thông minh và thi thử trắc nghiệm cùng AI.
-                    </p>
-                    <div class="footer-corp-meta">
-                        Một phân khu học thuật trực thuộc <strong>Project MHEnt. Universe</strong>.<br>
-                        Vận hành bởi Miyazaki Haruto Entertainment Co., Ltd.
+                <!-- MINIMAL CLEAN FOOTER -->
+                <footer class="study-minimal-footer">
+                    <div>
+                        © 2026 <strong>Miyazaki Haruto Entertainment Co., Ltd.</strong> • MHEnt. Study
                     </div>
-                    <div class="footer-status-pill">
-                        <span class="pulse-dot"></span>
-                        <span>MHEnt Study Node: Hoạt động bình thường</span>
+                    <div class="footer-nav-links">
+                        <a href="https://docs.mhentuniverse.com/terms" target="_blank" rel="noopener">Điều khoản</a>
+                        <a href="https://docs.mhentuniverse.com/privacy" target="_blank" rel="noopener">Bảo mật</a>
+                        <a href="https://www.mhentuniverse.com/about" target="_blank" rel="noopener">Đóng góp ý kiến</a>
                     </div>
-                </div>
+                </footer>
 
-                <!-- Cột 2: Các Phòng Học Ngoại Ngữ -->
-                <div class="footer-col">
-                    <h3 class="footer-col-heading">📚 Không Gian Học Tập</h3>
-                    <ul class="footer-links-list">
-                        <li><a href="/ja" class="footer-nav-link">🇯🇵 Tiếng Nhật (JLPT N5-N1)</a></li>
-                        <li><a href="/ko" class="footer-nav-link">🇰🇷 Tiếng Hàn (Hangeul & TOPIK)</a></li>
-                        <li><a href="/zh" class="footer-nav-link">🇨🇳 Tiếng Trung (HSK & Pinyin)</a></li>
-                        <li><a href="/en" class="footer-nav-link">🇬🇧 Tiếng Anh (44 Âm IPA)</a></li>
-                        <li><a href="/shared" class="footer-nav-link">📂 Kho Bộ Thẻ Chia Sẻ</a></li>
-                    </ul>
-                </div>
-
-                <!-- Cột 3: Đại Sảnh & Giải Trí -->
-                <div class="footer-col">
-                    <h3 class="footer-col-heading">🎬 Đại Sảnh & Giải Trí</h3>
-                    <ul class="footer-links-list">
-                        <li><a href="https://www.mhentuniverse.com" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Đại Sảnh MHEnt Universe</a></li>
-                        <li><a href="https://www.mhentuniverse.com/cinema" target="_blank" rel="noopener noreferrer" class="footer-nav-link">MHEnt Cinema (Anime & Movie)</a></li>
-                        <li><a href="https://www.mhentuniverse.com/arena" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Arena (Đấu Trí Trực Tuyến)</a></li>
-                        <li><a href="https://www.mhentuniverse.com/game" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Game Center (Cờ Tướng, Cờ Vua)</a></li>
-                        <li><a href="/login" class="footer-nav-link">Cổng Định Danh Học Viên</a></li>
-                    </ul>
-                </div>
-
-                <!-- Cột 4: Hệ Thống & Pháp Lý -->
-                <div class="footer-col">
-                    <h3 class="footer-col-heading">⚖️ Pháp Lý & Hỗ Trợ</h3>
-                    <ul class="footer-links-list">
-                        <li><a href="https://docs.mhentuniverse.com/terms" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Điều khoản dịch vụ</a></li>
-                        <li><a href="https://docs.mhentuniverse.com/privacy" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Chính sách bảo mật</a></li>
-                        <li><a href="https://www.mhentuniverse.com/about" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Về chúng tớ & Đóng góp ý kiến</a></li>
-                        <li><a href="https://www.facebook.com/mhentuniverse" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Cộng đồng MHEnt Universe</a></li>
-                    </ul>
-                </div>
             </div>
+        </main>
 
-            <div class="footer-divider"></div>
+    </div>
 
-            <div class="footer-bottom-row">
-                <div>
-                    © 2026 <strong>Miyazaki Haruto Entertainment Co., Ltd.</strong> All rights reserved.
-                </div>
-                <div class="footer-social-strip">
-                    <a href="https://www.facebook.com/mharuto.entertainment/" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-brands fa-facebook"></i> Fanpage
-                    </a>
-                    <span>•</span>
-                    <a href="https://www.facebook.com/mhentuniverse" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-solid fa-users"></i> Community
-                    </a>
-                    <span>•</span>
-                    <span style="opacity: 0.65;">Study v2.0</span>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- SCRIPTS -->
+    <!-- SCRIPTS CORE -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="/js/supabase-client.js"></script>
     <script src="/js/mhent-ui.js"></script>
@@ -430,23 +312,134 @@
     <script src="/data/sample-en.js"></script>
     <script src="/js/ai-deck-creator.js"></script>
     <script src="/js/aisa-widget.js" defer></script>
-    <script src="/js/discord-presence.js?v=2.1.4" defer></script>
+    <script src="/js/discord-presence.js?v=2.2.1" defer></script>
     <script type="module" src="/js/auth.js"></script>
+
     <script>
+        // DỮ LIỆU ĐIỀU KHIỂN CHO 4 NGÔN NGỮ
+        const LANG_CONFIG = {
+            ja: {
+                flag: '🇯🇵',
+                title: 'Tiếng Nhật Bản (日本語)',
+                desc: 'Luyện thẻ nhớ Flashcard, bảng chữ cái Kana, Kanji và bài tập trắc nghiệm JLPT.',
+                mainUrl: '/ja/index.html',
+                flashcardUrl: '/ja/practice/flashcards.html',
+                vocabUrl: '/ja/practice/vocab.html',
+                quizUrl: '/ja/practice/index.html',
+                alphabetUrl: '/ja/alphabet.html',
+                alphabetName: 'Bảng Chữ Cái Kana',
+                alphabetDesc: 'Hiragana & Katakana chuẩn phát âm cho người mới bắt đầu.'
+            },
+            ko: {
+                flag: '🇰🇷',
+                title: 'Tiếng Hàn Quốc (한국어)',
+                desc: 'Học bảng chữ Hangeul, luyện từ vựng TOPIK I-II qua Flashcard và bài tập phản xạ.',
+                mainUrl: '/ko/index.html',
+                flashcardUrl: '/ko/practice/flashcards.html',
+                vocabUrl: '/ko/practice/vocab.html',
+                quizUrl: '/ko/practice/index.html',
+                alphabetUrl: '/ko/alphabet.html',
+                alphabetName: 'Bảng Chữ Cái Hangeul',
+                alphabetDesc: 'Nguyên âm, phụ âm và quy tắc ghép vần tiếng Hàn cơ bản.'
+            },
+            zh: {
+                flag: '🇨🇳',
+                title: 'Tiếng Trung Quốc (中文)',
+                desc: 'Nắm vững phiên âm Pinyin, nét viết Hán tự và ôn luyện từ vựng HSK 1 - 6.',
+                mainUrl: '/zh/index.html',
+                flashcardUrl: '/zh/practice/flashcards.html',
+                vocabUrl: '/zh/practice/vocab.html',
+                quizUrl: '/zh/practice/index.html',
+                alphabetUrl: '/zh/alphabet.html',
+                alphabetName: 'Bảng Phiên Âm Pinyin',
+                alphabetDesc: 'Thanh mẫu, vận mẫu và 4 thanh điệu chuẩn tiếng Trung phổ thông.'
+            },
+            en: {
+                flag: '🇬🇧',
+                title: 'Tiếng Anh (English)',
+                desc: 'Luyện 44 âm quốc tế IPA, mở rộng vốn từ vựng thông dụng và luyện thi trắc nghiệm.',
+                mainUrl: '/en/index.html',
+                flashcardUrl: '/en/practice/flashcards.html',
+                vocabUrl: '/en/practice/vocab.html',
+                quizUrl: '/en/practice/index.html',
+                alphabetUrl: '/en/alphabet.html',
+                alphabetName: 'Bảng 44 Âm Chuẩn IPA',
+                alphabetDesc: 'Nguyên âm đơn, nguyên âm đôi và phụ âm chuẩn quốc tế.'
+            }
+        };
+
+        let currentSelectedLang = 'ja';
+
+        function selectLanguage(lang) {
+            if (!LANG_CONFIG[lang]) return;
+            currentSelectedLang = lang;
+            localStorage.setItem('mhent_selected_lang', lang);
+
+            // Update Tab styles
+            document.querySelectorAll('.lang-tab-btn').forEach(btn => {
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Update Workspace content
+            const conf = LANG_CONFIG[lang];
+            const panel = document.getElementById('workspacePanel');
+            if (panel) {
+                panel.style.opacity = '0.4';
+                panel.style.transform = 'translateY(4px)';
+                setTimeout(() => {
+                    document.getElementById('ws-flag').textContent = conf.flag;
+                    document.getElementById('ws-title').textContent = conf.title;
+                    document.getElementById('ws-desc').textContent = conf.desc;
+                    document.getElementById('ws-main-btn').href = conf.mainUrl;
+
+                    document.getElementById('tool-flashcard').href = conf.flashcardUrl;
+                    document.getElementById('tool-vocab').href = conf.vocabUrl;
+                    document.getElementById('tool-quiz').href = conf.quizUrl;
+                    document.getElementById('tool-alphabet').href = conf.alphabetUrl;
+                    document.getElementById('tool-alphabet-name').textContent = conf.alphabetName;
+                    document.getElementById('tool-alphabet-desc').textContent = conf.alphabetDesc;
+
+                    panel.style.opacity = '1';
+                    panel.style.transform = 'translateY(0)';
+                }, 140);
+            }
+        }
+
+        function openActiveVocab() {
+            const conf = LANG_CONFIG[currentSelectedLang] || LANG_CONFIG.ja;
+            window.location.href = conf.vocabUrl;
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
+            // Restore streak
             const streak = window.studyStorage ? window.studyStorage.getStreak() : 1;
             const el = document.getElementById('streakNum');
             if (el) el.textContent = streak;
-            const heroStreak = document.getElementById('hero-streak-display');
-            if (heroStreak) heroStreak.textContent = `${streak} Ngày`;
+
+            // Restore last selected language
+            const savedLang = localStorage.getItem('mhent_selected_lang') || 'ja';
+            selectLanguage(savedLang);
+
+            // Greeting by time of day
+            const hr = new Date().getHours();
+            const greetingEl = document.getElementById('greeting-title');
+            if (greetingEl) {
+                if (hr < 12) greetingEl.textContent = 'Chào buổi sáng! Hôm nay bạn muốn học gì? ☀️';
+                else if (hr < 18) greetingEl.textContent = 'Chào buổi chiều! Cùng tiếp tục tiến trình học tập nhé! 🌤️';
+                else greetingEl.textContent = 'Chào buổi tối! Dành chút thời gian ôn từ vựng hôm nay nhé! 🌙';
+            }
         });
 
+        // Theme Toggle
         function toggleDarkMode() {
             document.body.classList.toggle('dark-mode');
             document.documentElement.classList.toggle('dark-mode');
             const isDark = document.body.classList.contains('dark-mode');
             localStorage.setItem('mhent_dark_mode', isDark ? 'on' : 'off');
-            // Lưu Cookie dùng chung cho toàn bộ các subdomain (*.mhentuniverse.com) nếu đang trên domain chính
             const isMHEntDomain = window.location.hostname.endsWith('mhentuniverse.com');
             const domainAttr = isMHEntDomain ? '; domain=.mhentuniverse.com' : '';
             document.cookie = `mhent_dark_mode=${isDark ? 'on' : 'off'}${domainAttr}; path=/; max-age=31536000; SameSite=Lax`;
@@ -456,10 +449,9 @@
             document.body.classList.add('dark-mode');
         }
 
-        // Chỉ đăng ký Service Worker trên Web Online, tuyệt đối không đăng ký trên App Native (localhost)
         if ('serviceWorker' in navigator && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js').catch(() => {});
+                navigator.serviceWorker.register('/sw.js').catch(() => { });
             });
         }
     </script>

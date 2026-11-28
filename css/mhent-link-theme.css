@@ -1,0 +1,824 @@
+/* ==========================================================================
+   MHENT STUDY — MHENT LINK MINIMAL THEME OVERRIDES (V1)
+   Minimal dark shell inspired by MHEnt. Link
+   ========================================================================== */
+
+:root {
+  --study-bg: #070b13;
+  --study-sidebar-bg: #090e18;
+  --study-surface: rgba(15, 23, 42, 0.72);
+  --study-card-border: rgba(255, 255, 255, 0.08);
+  --study-text: #f8fafc;
+  --study-text-muted: #94a3b8;
+  --study-accent: #38bdf8;
+  --study-accent-glow: rgba(56, 189, 248, 0.35);
+  --study-accent-hover: #7dd3fc;
+  --study-pill-bg: rgba(56, 189, 248, 0.12);
+  --study-shadow-sm: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --study-shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --study-radius: 20px;
+  --sidebar-width: 250px;
+}
+
+body,
+body.theme-edu {
+  background: var(--study-bg) !important;
+  color: var(--study-text) !important;
+}
+
+.study-app-layout {
+  background: var(--study-bg) !important;
+  color: var(--study-text) !important;
+}
+
+.study-app-sidebar {
+  background: var(--study-sidebar-bg) !important;
+  border-right: 1px solid var(--study-card-border) !important;
+}
+
+.study-app-main {
+  background: var(--study-bg) !important;
+}
+
+.stage-content-wrap {
+  background: transparent !important;
+}
+
+.welcome-hero h1,
+.welcome-hero h1 * {
+  color: var(--study-text) !important;
+}
+.welcome-hero p {
+  color: var(--study-text-muted) !important;
+}
+
+.language-selector-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 26px;
+}
+.lang-tab-btn {
+  background: var(--study-surface) !important;
+  border: 1.5px solid var(--study-card-border) !important;
+  padding: 12px 16px;
+  border-radius: 14px;
+}
+.lang-tab-btn.active {
+  border-color: var(--study-accent) !important;
+  background: var(--study-pill-bg) !important;
+  box-shadow: 0 4px 16px var(--study-accent-glow) !important;
+}
+.lang-tab-title {
+  color: var(--study-text) !important;
+}
+.lang-tab-sub {
+  color: var(--study-text-muted) !important;
+}
+
+.language-workspace-panel,
+.tool-card {
+  background: var(--study-surface) !important;
+  border: 1px solid var(--study-card-border) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--study-shadow-sm) !important;
+}
+.tool-card:hover {
+  border-color: var(--study-accent) !important;
+  background: var(--study-surface) !important;
+}
+
+.music-spotlight-card {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.08), rgba(139, 92, 246, 0.08)) !important;
+  border: 1px solid rgba(56, 189, 248, 0.25) !important;
+  border-radius: 18px !important;
+}
+
+.btn-enter-room {
+  background: linear-gradient(135deg, #0284c7, #38bdf8) !important;
+  box-shadow: 0 4px 14px var(--study-accent-glow) !important;
+}
+
+#mhent-toast-container {
+  top: 52px !important;
+  right: 22px !important;
+}
+.mhent-toast {
+  background: rgba(15, 23, 42, 0.97) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-left: 6px solid #10b981 !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45) !important;
+}
+.mhent-toast-title {
+  color: #ffffff !important;
+}
+.mhent-toast-desc {
+  color: #94a3b8 !important;
+}
+
+.mhent-ui-overlay {
+  background: rgba(2, 6, 23, 0.74) !important;
+  backdrop-filter: blur(10px) !important;
+}
+.mhent-ui-box {
+  background: linear-gradient(180deg, #111a2e 0%, #0b1220 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65) !important;
+}
+.mhent-ui-title {
+  color: #ffffff !important;
+}
+.mhent-ui-msg {
+  color: #cbd5e1 !important;
+}
+.mhent-ui-btn-primary {
+  background: linear-gradient(135deg, #0284c7, #38bdf8) !important;
+  box-shadow: 0 8px 22px rgba(56, 189, 248, 0.25) !important;
+}
+.mhent-ui-btn-outline {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #cbd5e1 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Top navigation — MHENT LINK MINIMAL STYLE */
+.study-nav {
+  background: var(--study-sidebar-bg) !important;
+  border-bottom: 1px solid var(--study-card-border) !important;
+}
+.study-nav .brand-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+.study-nav .brand-main-title {
+  font-size: 16px;
+  font-weight: 900;
+  color: #fff;
+}
+.study-nav .brand-sub-badge {
+  font-size: 10px;
+  font-weight: 800;
+  background: var(--study-pill-bg);
+  color: var(--study-accent);
+  padding: 2px 7px;
+  border-radius: 9999px;
+}
+.study-nav .study-link {
+  color: var(--study-text-muted);
+  font-weight: 700;
+}
+.study-nav .study-link:hover,
+.study-nav .study-link.active {
+  color: var(--study-accent);
+  background: var(--study-pill-bg);
+}
+.study-nav .btn-open-aisa-dict,
+.study-nav .streak-pill-btn,
+.study-nav .auth-btn-pill,
+.study-nav .theme-toggle-btn,
+.study-nav .mobile-drawer-toggle {
+  background: var(--study-surface);
+  border: 1px solid var(--study-card-border);
+  color: var(--study-text);
+}
+
+/* Sidebar — MHENT LINK MINIMAL STYLE */
+.study-app-sidebar .sidebar-item {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--study-text-muted);
+}
+.study-app-sidebar .sidebar-item.active {
+  background: var(--study-pill-bg);
+  color: var(--study-accent);
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+/* Cards & buttons */
+.study-app-main .language-workspace-panel,
+.study-app-main .tool-card {
+  background: var(--study-surface) !important;
+  border: 1px solid var(--study-card-border) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--study-shadow-sm) !important;
+}
+.study-app-main .btn-enter-room {
+  background: linear-gradient(135deg, #0284c7, #38bdf8) !important;
+}
+
+/* Phase II — top-nav actions & sidebar footer */
+.study-nav .btn-open-aisa-dict,
+.study-nav .streak-pill-btn,
+.study-nav .auth-btn-pill,
+.study-nav .theme-toggle-btn,
+.study-nav .mobile-drawer-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.study-nav .btn-open-aisa-dict {
+  background: var(--study-pill-bg);
+  color: var(--study-accent);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+.study-nav .streak-pill-btn {
+  background: var(--study-surface);
+  color: var(--study-text);
+}
+.study-nav .auth-btn-pill {
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #fff;
+}
+.study-nav .theme-toggle-btn,
+.study-nav .mobile-drawer-toggle {
+  background: var(--study-surface);
+  color: var(--study-text-muted);
+  border: 1px solid var(--study-card-border);
+}
+.study-app-sidebar .sidebar-footer {
+  border-top: 1px solid var(--study-card-border);
+  padding-top: 12px;
+  margin-top: auto;
+}
+.study-app-sidebar .sidebar-streak-box,
+.study-app-sidebar .sidebar-user-box {
+  background: var(--study-surface);
+  border: 1px solid var(--study-card-border);
+  border-radius: 11px;
+}
+
+/* Phase III — shared page surfaces, forms, and common components */
+.study-breadcrumb-bar,
+.breadcrumb-bar,
+.study-wrapper,
+.study-page,
+.page-container,
+.main-content,
+.content-wrap {
+  color: var(--study-text);
+}
+.study-breadcrumb-bar,
+.breadcrumb-bar {
+  background: transparent !important;
+  border-bottom: 1px solid var(--study-card-border) !important;
+}
+.breadcrumb-nav a,
+.breadcrumb-nav span,
+.breadcrumb-bar a,
+.breadcrumb-bar span {
+  color: var(--study-text-muted) !important;
+}
+.breadcrumb-nav .current,
+.breadcrumb-bar .current {
+  color: var(--study-text) !important;
+}
+
+.hub-banner,
+.tool-box,
+.char-card,
+.redirect-card,
+.lyrics-player-card,
+.lyrics-calibrator-card,
+.player-controls-box,
+.lyrics-hero,
+.lyrics-quick-tip-banner,
+.vocab-card,
+.quiz-card,
+.exam-card,
+.practice-card,
+.flashcard,
+.lesson-card,
+.stat-card,
+.info-card,
+.panel,
+.section-card,
+.content-card,
+.result-card,
+.question-card,
+.answer-card,
+.mode-card,
+.dict-card,
+.search-result-card {
+  background: var(--study-surface) !important;
+  border: 1px solid var(--study-card-border) !important;
+  color: var(--study-text) !important;
+  box-shadow: var(--study-shadow-sm) !important;
+}
+.tool-box:hover,
+.char-card:hover,
+.vocab-card:hover,
+.practice-card:hover,
+.lesson-card:hover,
+.mode-card:hover,
+.search-result-card:hover {
+  border-color: rgba(56, 189, 248, 0.35) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(56, 189, 248, 0.12) !important;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select,
+.auth-input,
+.lyrics-search-input,
+.search-input,
+.form-control,
+.form-select {
+  background: rgba(15, 23, 42, 0.72) !important;
+  color: var(--study-text) !important;
+  border: 1px solid var(--study-card-border) !important;
+  border-radius: 12px !important;
+}
+input::placeholder,
+textarea::placeholder,
+.lyrics-search-input::placeholder {
+  color: #64748b !important;
+}
+input:focus,
+textarea:focus,
+select:focus,
+.auth-input:focus,
+.lyrics-search-input:focus,
+.form-control:focus,
+.form-select:focus {
+  outline: none !important;
+  border-color: rgba(56, 189, 248, 0.45) !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12) !important;
+}
+
+button,
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-direct,
+.btn-enter-room,
+.auth-btn-pill,
+.btn-open-aisa-dict,
+.lyrics-search-btn,
+.btn-browse-library,
+.media-toolbar-btn,
+.btn-offset-step,
+.btn-offset-reset,
+.lang-pill {
+  font-family: inherit;
+}
+.btn-primary,
+.lyrics-search-btn,
+.btn-browse-library,
+.btn-direct,
+.auth-btn-pill.btn-primary {
+  background: linear-gradient(135deg, #0284c7, #38bdf8) !important;
+  color: #fff !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+}
+.btn-secondary,
+.btn-outline,
+.media-toolbar-btn,
+.btn-offset-step,
+.btn-offset-reset,
+.lang-pill {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: var(--study-text) !important;
+  border: 1px solid var(--study-card-border) !important;
+}
+.lang-pill.active,
+.media-toolbar-btn.active {
+  background: var(--study-pill-bg) !important;
+  color: var(--study-accent) !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+
+table {
+  color: var(--study-text);
+}
+th, td {
+  border-color: var(--study-card-border) !important;
+}
+th {
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: var(--study-text) !important;
+}
+
+hr {
+  border-color: var(--study-card-border) !important;
+}
+
+a {
+  color: inherit;
+}
+
+.study-nav .user-chip,
+.study-nav .streak-pill-btn,
+.study-nav .btn-open-aisa-dict,
+.study-nav .auth-btn-pill,
+.study-nav .theme-toggle-btn,
+.study-nav .mobile-drawer-toggle {
+  backdrop-filter: blur(10px);
+}
+
+/* Phase IV — page-specific overrides */
+body.lyrics-theme {
+  background: var(--study-bg) !important;
+  color: var(--study-text) !important;
+}
+.lyrics-page-wrapper,
+.lyrics-hero,
+.lyrics-workspace,
+.lyrics-left-column,
+.lyrics-right-column {
+  color: var(--study-text);
+}
+.lyrics-hero {
+  background: var(--study-surface) !important;
+  border: 1px solid var(--study-card-border) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--study-shadow-sm) !important;
+}
+.lyrics-hero::before {
+  background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 55%) !important;
+}
+.lyrics-hero-title-box h1,
+.track-title,
+.calibrator-title,
+.lyrics-viewport-header h3,
+.shared-hero h1,
+.community-header h2,
+.community-header h3 {
+  color: var(--study-text) !important;
+}
+.lyrics-hero-title-box p,
+.track-artist,
+.playback-time-labels,
+.calibrator-val-badge,
+#sharedDeckDesc,
+.shared-deck-card p,
+.word-chip,
+.preview-box {
+  color: var(--study-text-muted) !important;
+}
+.lyrics-player-card,
+.lyrics-calibrator-card,
+.player-controls-box,
+.lyrics-viewport-card,
+.track-media-container,
+.shared-hero,
+.shared-deck-card,
+.preview-box,
+.auth-card,
+.login-box,
+.register-box,
+.auth-box {
+  background: var(--study-surface) !important;
+  border: 1px solid var(--study-card-border) !important;
+  box-shadow: var(--study-shadow-sm) !important;
+}
+.track-lang-badge,
+.brand-sub-badge,
+.lang-pill.active,
+.deck-tab-btn.active {
+  background: var(--study-pill-bg) !important;
+  color: var(--study-accent) !important;
+  border-color: rgba(56, 189, 248, 0.25) !important;
+}
+.media-toolbar-btn,
+.btn-offset-step,
+.btn-offset-reset,
+.btn-change-video,
+.btn-toggle-media-mode,
+.deck-tab-btn,
+.word-chip,
+#btn-import-deck,
+#btn-browse-songs,
+.lyrics-search-btn,
+.btn-direct {
+  border-radius: 12px !important;
+}
+.media-toolbar-btn,
+.btn-offset-step,
+.btn-offset-reset,
+.btn-change-video,
+.btn-toggle-media-mode,
+.deck-tab-btn {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: var(--study-text) !important;
+  border: 1px solid var(--study-card-border) !important;
+}
+.media-toolbar-btn:hover,
+.btn-offset-step:hover,
+.btn-offset-reset:hover,
+.btn-change-video:hover,
+.btn-toggle-media-mode:hover,
+.deck-tab-btn:hover {
+  background: var(--study-pill-bg) !important;
+  color: var(--study-accent) !important;
+  border-color: rgba(56, 189, 248, 0.25) !important;
+}
+.playback-progress-bar {
+  accent-color: var(--study-accent);
+}
+.tv-size-warning-badge {
+  background: rgba(245, 158, 11, 0.14) !important;
+  color: #fbbf24 !important;
+  border: 1px solid rgba(245, 158, 11, 0.25) !important;
+}
+
+/* Login / auth */
+.btn-mhent-sso,
+.btn-google,
+.btn-email-login,
+.btn-email-register,
+#btn-login-google,
+#btn-login-email,
+#btn-register-email {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: var(--study-text) !important;
+  border: 1px solid var(--study-card-border) !important;
+  box-shadow: none !important;
+}
+.btn-mhent-sso:hover,
+.btn-google:hover,
+.btn-email-login:hover,
+.btn-email-register:hover,
+#btn-login-google:hover,
+#btn-login-email:hover,
+#btn-register-email:hover {
+  background: var(--study-pill-bg) !important;
+  color: var(--study-accent) !important;
+  border-color: rgba(56, 189, 248, 0.25) !important;
+}
+.btn-mhent-sso,
+#btn-login-email,
+#btn-register-email {
+  background: linear-gradient(135deg, #0284c7, #38bdf8) !important;
+  color: #fff !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+}
+.auth-tab-btn {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: var(--study-text-muted) !important;
+  border: 1px solid var(--study-card-border) !important;
+}
+.auth-tab-btn.active {
+  background: var(--study-pill-bg) !important;
+  color: var(--study-accent) !important;
+  border-color: rgba(56, 189, 248, 0.25) !important;
+}
+
+/* Download redirect */
+body .redirect-card {
+  background: rgba(15, 23, 42, 0.72) !important;
+  border: 1px solid var(--study-card-border) !important;
+  box-shadow: var(--study-shadow-sm) !important;
+  backdrop-filter: blur(12px);
+}
+body .redirect-card h1,
+body .redirect-card p,
+body .redirect-card strong {
+  color: var(--study-text) !important;
+  -webkit-text-fill-color: initial !important;
+  background: none !important;
+}
+body .redirect-card p {
+  color: var(--study-text-muted) !important;
+}
+.btn-direct {
+  background: linear-gradient(135deg, #0284c7, #38bdf8) !important;
+  color: #fff !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  box-shadow: 0 8px 22px rgba(56, 189, 248, 0.2) !important;
+}
+
+/* Shared / general cards */
+.shared-deck-card,
+.word-chip,
+.preview-box {
+  background: var(--study-surface) !important;
+  border: 1px solid var(--study-card-border) !important;
+}
+.shared-deck-card:hover {
+  border-color: rgba(56, 189, 248, 0.3) !important;
+}
+.deck-tab-btn {
+  border-radius: 9999px !important;
+}
+
+/* Phase V — practice/exam/vocab/alphabet polish + responsive */
+.vocab-stats-board,
+.vocab-container .stats-box,
+.vocab-container .vocab-toolbar,
+.vocab-container .sheet-wrap,
+.vocab-container .table-wrap,
+.practice-card,
+.quiz-card,
+.exam-card,
+.flashcard,
+.mode-card,
+.question-card,
+.answer-card,
+.result-card,
+.alphabet-card,
+.kana-card,
+.hangul-card,
+.hanzi-card,
+.char-card {
+  background: var(--study-surface) !important;
+  border: 1px solid var(--study-card-border) !important;
+  box-shadow: var(--study-shadow-sm) !important;
+}
+.vocab-stats-board::before {
+  background: linear-gradient(90deg, #38bdf8, #0284c7, #7dd3fc) !important;
+}
+.stat-label,
+.vocab-meta,
+.practice-subtitle,
+.quiz-subtitle,
+.exam-subtitle,
+.mode-desc,
+.question-meta,
+.result-meta,
+.hint-text,
+.empty-state,
+.empty-note {
+  color: var(--study-text-muted) !important;
+}
+.stat-value,
+.practice-title,
+.quiz-title,
+.exam-title,
+.mode-title,
+.question-text,
+.result-title,
+.char-main,
+.kana-main,
+.hangul-main,
+.hanzi-main {
+  color: var(--study-text) !important;
+}
+.progress-track,
+.progress-bar-bg,
+.quiz-progress-bg,
+.exam-progress-bg {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+.progress-fill,
+.progress-bar-fill,
+.quiz-progress-fill,
+.exam-progress-fill,
+#progress-fill,
+.meter-fill {
+  background: linear-gradient(135deg, #0284c7, #38bdf8) !important;
+}
+
+.vocab-container table,
+.vocab-sheet table,
+.practice-table,
+.data-table,
+table.sheet-table {
+  background: transparent !important;
+  color: var(--study-text) !important;
+}
+.vocab-container th,
+.vocab-container td,
+.vocab-sheet th,
+.vocab-sheet td,
+.practice-table th,
+.practice-table td,
+.data-table th,
+.data-table td {
+  border-color: var(--study-card-border) !important;
+}
+.vocab-container th,
+.vocab-sheet th,
+.practice-table th,
+.data-table th {
+  background: rgba(255, 255, 255, 0.03) !important;
+  color: var(--study-text-muted) !important;
+}
+.vocab-container tr:hover td,
+.vocab-sheet tr:hover td,
+.practice-table tr:hover td,
+.data-table tr:hover td {
+  background: rgba(56, 189, 248, 0.04) !important;
+}
+
+.choice-btn,
+.option-btn,
+.answer-btn,
+.mode-btn,
+.quiz-option,
+.exam-option,
+.practice-option,
+.btn-choice,
+.filter-chip,
+.tag-chip,
+.pill-btn {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: var(--study-text) !important;
+  border: 1px solid var(--study-card-border) !important;
+}
+.choice-btn:hover,
+.option-btn:hover,
+.answer-btn:hover,
+.mode-btn:hover,
+.quiz-option:hover,
+.exam-option:hover,
+.practice-option:hover,
+.btn-choice:hover,
+.filter-chip:hover,
+.tag-chip:hover,
+.pill-btn:hover {
+  background: var(--study-pill-bg) !important;
+  color: var(--study-accent) !important;
+  border-color: rgba(56, 189, 248, 0.25) !important;
+}
+.choice-btn.correct,
+.option-btn.correct,
+.answer-btn.correct,
+.quiz-option.correct,
+.exam-option.correct,
+.practice-option.correct,
+.is-correct {
+  background: rgba(16, 185, 129, 0.14) !important;
+  border-color: rgba(16, 185, 129, 0.35) !important;
+  color: #86efac !important;
+}
+.choice-btn.wrong,
+.option-btn.wrong,
+.answer-btn.wrong,
+.quiz-option.wrong,
+.exam-option.wrong,
+.practice-option.wrong,
+.is-wrong {
+  background: rgba(239, 68, 68, 0.14) !important;
+  border-color: rgba(239, 68, 68, 0.35) !important;
+  color: #fca5a5 !important;
+}
+
+.search-box,
+.toolbar,
+.vocab-toolbar,
+.practice-toolbar,
+.quiz-toolbar,
+.exam-toolbar,
+.filter-bar,
+.action-bar {
+  background: transparent !important;
+}
+.search-box input,
+.toolbar input,
+.vocab-toolbar input,
+.practice-toolbar input,
+.filter-bar input {
+  background: rgba(15, 23, 42, 0.72) !important;
+  color: var(--study-text) !important;
+  border: 1px solid var(--study-card-border) !important;
+}
+
+@media (max-width: 900px) {
+  .language-selector-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .workspace-header,
+  .lyrics-hero-top,
+  .track-info-box,
+  .calibrator-top-row {
+    flex-direction: column;
+    align-items: flex-start !important;
+  }
+  .track-media-toolbar,
+  .calibrator-buttons-row,
+  .nav-study-actions {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 640px) {
+  .language-selector-tabs {
+    grid-template-columns: 1fr !important;
+  }
+  .study-nav {
+    padding: 10px 14px !important;
+  }
+  .study-nav .brand-main-title {
+    font-size: 15px !important;
+  }
+  .lyrics-search-form {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+  .lyrics-search-btn,
+  .btn-browse-library {
+    width: 100%;
+    justify-content: center;
+  }
+}
