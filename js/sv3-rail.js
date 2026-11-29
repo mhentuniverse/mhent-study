@@ -180,7 +180,7 @@
 
     var WIDTH_KEY = 'mhent_sidebar_w';
     var DEFAULT_WIDTH = 252;
-    var MIN_WIDTH = 200;
+    var MIN_WIDTH = 180;
     var MAX_WIDTH = 420;
     var railWidth = DEFAULT_WIDTH;
 
@@ -265,6 +265,12 @@
         if (!resizing) return;
         resizing = false;
         document.body.classList.remove('is-resizing-sidebar');
+        // Thả gần bề rộng mặc định thì hút về đúng mặc định
+        if (Math.abs(railWidth - DEFAULT_WIDTH) <= 8) {
+            railWidth = DEFAULT_WIDTH;
+            aside.style.width = DEFAULT_WIDTH + 'px';
+            applyPadding();
+        }
         if (e && e.pointerId != null && railResizer.releasePointerCapture) {
             try { railResizer.releasePointerCapture(e.pointerId); } catch (err) { }
         }
@@ -273,6 +279,25 @@
 
     railResizer.addEventListener('pointerup', stopResizing);
     railResizer.addEventListener('pointercancel', stopResizing);
+    // Dự phòng: nhả chuột ở ngoài thanh bên vẫn kết thúc kéo
+    window.addEventListener('pointerup', stopResizing);
+    window.addEventListener('blur', function () { stopResizing(); });
+
+    // Nhấp đúp vào logo cũng đưa bề rộng về mặc định
+    var railBrand = aside.querySelector('.sv3-sidebar-brand');
+    if (railBrand) {
+        railBrand.addEventListener('dblclick', function () {
+            railWidth = DEFAULT_WIDTH;
+            aside.style.width = isOpen ? DEFAULT_WIDTH + 'px' : '';
+            applyPadding();
+            try { localStorage.setItem(WIDTH_KEY, String(DEFAULT_WIDTH)); } catch (err) { }
+        });
+    }
+    // Buông chuột ở ngoài khung (hoặc mất focus cửa sổ) vẫn phải kết thúc kéo,
+    // nếu không sidebar sẽ tiếp tục bám theo con trỏ dù đã nhả chuột.
+    window.addEventListener('pointerup', stopResizing);
+    window.addEventListener('pointercancel', stopResizing);
+    window.addEventListener('blur', function () { stopResizing(null); });
 
     railResizer.addEventListener('dblclick', function () {
         railWidth = DEFAULT_WIDTH;

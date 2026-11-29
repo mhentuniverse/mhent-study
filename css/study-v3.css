@@ -2309,3 +2309,94 @@ body.is-resizing-sidebar {
     display: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   SIDEBAR: gọn khi thu nhỏ, không cuộn/kéo dư, không lọt chi tiết ra ngoài
+   -------------------------------------------------------------------------- */
+.sv3-sidebar,
+.study-app-sidebar {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sv3-sidebar.collapsed {
+  overflow-x: clip;
+}
+
+.sv3-sidebar.collapsed .sv3-sidebar-foot>*,
+.sv3-sidebar.collapsed .sv3-account>* {
+  max-width: 100%;
+}
+
+.sv3-sidebar.collapsed .sv3-streak,
+.sv3-sidebar.collapsed .sv3-account,
+.sv3-sidebar.collapsed .sv3-sidebar-item {
+  justify-content: center;
+}
+
+.sv3-sidebar.collapsed .sv3-switch {
+  margin-inline: auto;
+}
+
+/* Vòng focus gọn gàng thay vì khung trắng to */
+.sv3-rail-toggle:focus-visible,
+.sv3-rail-resizer:focus-visible,
+.sidebar-toggle-btn:focus-visible,
+.sidebar-resizer:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.sv3-rail-toggle:focus:not(:focus-visible),
+.sidebar-toggle-btn:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   SIDEBAR: không hiện thanh cuộn (để icon luôn cân giữa) + thu gọn gọn gàng
+   Khi sidebar vượt vài px, thanh cuộn mỏng xuất hiện làm toàn bộ icon lệch
+   trái và tạo cảm giác "kéo được xuống chỗ trống". Ẩn hẳn thanh cuộn, chỉ
+   cuộn bằng lăn chuột khi nội dung thật sự dài.
+   -------------------------------------------------------------------------- */
+.sv3-sidebar,
+.study-app-sidebar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior: contain;
+}
+
+.sv3-sidebar::-webkit-scrollbar,
+.study-app-sidebar::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* Portal: thu gọn thì ẩn nút đăng xuất bị cắt ở mép, căn giữa avatar */
+.study-app-sidebar.collapsed .sidebar-user-box {
+  justify-content: center;
+  gap: 0;
+  padding: 6px 0;
+}
+
+.study-app-sidebar.collapsed .sidebar-user-box .btn-icon-round {
+  display: none;
+}
+
+.study-app-sidebar.collapsed .sidebar-user-avatar {
+  margin: 0 auto;
+}
+
+.study-app-sidebar.collapsed .sidebar-footer {
+  align-items: stretch;
+}
+
+.study-app-sidebar.collapsed .theme-row {
+  justify-content: center;
+  padding: 8px 0;
+}
+
+.study-app-sidebar.collapsed .theme-row svg {
+  margin: 0 auto;
+}
