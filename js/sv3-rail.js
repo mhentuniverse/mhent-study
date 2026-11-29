@@ -222,9 +222,8 @@
         }
     }
 
-    var saved = null;
-    try { saved = localStorage.getItem(STORE_KEY); } catch (e) { }
-    setOpen(saved === '1', false);
+    // Trang con: luôn bắt đầu ở trạng thái thu gọn (index root mới mở sẵn)
+    setOpen(false, false);
 
     toggle.addEventListener('click', function (e) {
         e.preventDefault();
@@ -336,4 +335,112 @@
             setOpen(!isOpen, true);
         }
     });
+})();
+
+/* --------------------------------------------------------------------------
+   Dropdown tự tạo cho ô chọn bộ bài (#deckSwitcherSelect): giữ nguyên select
+   gốc để logic cũ chạy, chỉ thay phần hiển thị bằng menu theo design system.
+   -------------------------------------------------------------------------- */
+(function () {
+    function upgradeDeckSelect() {
+        var sel = document.getElementById('deckSwitcherSelect');
+        if (!sel || sel.dataset.sv3Select === '1') return;
+        sel.dataset.sv3Select = '1';
+
+        var wrap = document.createElement('div');
+        wrap.className = 'sv3-select';
+        sel.parentNode.insertBefore(wrap, sel);
+        wrap.appendChild(sel);
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'sv3-select-btn';
+        btn.setAttribute('aria-haspopup', 'listbox');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.innerHTML = '<span class="sv3-select-value"></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i>';
+
+        var menu = document.createElement('div');
+        menu.className = 'sv3-select-menu';
+        menu.setAttribute('role', 'listbox');
+        menu.hidden = true;
+
+        wrap.appendChild(btn);
+        wrap.appendChild(menu);
+
+        var valueEl = btn.querySelector('.sv3-select-value');
+
+        function currentText() {
+            var opt = sel.options[sel.selectedIndex];
+            return opt ? opt.textContent : 'Chưa có bài học nào';
+        }
+
+        function render() {
+            valueEl.textContent = currentText();
+            btn.title = currentText();
+            menu.innerHTML = '';
+            Array.prototype.forEach.call(sel.options, function (opt, i) {
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'sv3-select-opt' + (i === sel.selectedIndex ? ' is-selected' : '');
+                b.setAttribute('role', 'option');
+                b.setAttribute('aria-selected', i === sel.selectedIndex ? 'true' : 'false');
+                b.textContent = opt.textContent;
+                b.addEventListener('click', function () { choose(i); });
+                menu.appendChild(b);
+            });
+        }
+
+        function open() {
+            render();
+            menu.hidden = false;
+            wrap.classList.add('is-open');
+            btn.setAttribute('aria-expanded', 'true');
+        }
+
+        function close() {
+            menu.hidden = true;
+            wrap.classList.remove('is-open');
+            btn.setAttribute('aria-expanded', 'false');
+        }
+
+        function choose(i) {
+            if (!sel.options[i]) return;
+            sel.selectedIndex = i;
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+            render();
+            close();
+            btn.focus();
+        }
+
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (menu.hidden) open(); else close();
+        });
+
+        document.addEventListener('click', function (e) {
+            if (!wrap.contains(e.target)) close();
+        });
+
+        wrap.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') { close(); btn.focus(); }
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (menu.hidden) { open(); return; }
+                var next = sel.selectedIndex + (e.key === 'ArrowDown' ? 1 : -1);
+                if (next >= 0 && next < sel.options.length) choose(next);
+            }
+        });
+
+        sel.addEventListener('change', render);
+        if (window.MutationObserver) {
+            new MutationObserver(render).observe(sel, { childList: true, subtree: true, attributes: true });
+        }
+        render();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', upgradeDeckSelect);
+    } else {
+        upgradeDeckSelect();
+    }
 })();

@@ -2462,3 +2462,183 @@ body.is-resizing-sidebar {
   min-height: 34px;
   padding: 8px 0;
 }
+
+/* --------------------------------------------------------------------------
+   MEGA FOOTER trong layout có sidebar
+   -------------------------------------------------------------------------- */
+.study-app-main>.study-mega-footer {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   ANIMATION: thu gọn / mở rộng thanh bên
+   -------------------------------------------------------------------------- */
+.sv3-sidebar {
+  transition:
+    width .26s cubic-bezier(.4, 0, .2, 1),
+    padding-left .26s cubic-bezier(.4, 0, .2, 1),
+    padding-right .26s cubic-bezier(.4, 0, .2, 1),
+    background-color .2s ease;
+}
+
+.study-app-sidebar {
+  transition:
+    width .26s cubic-bezier(.4, 0, .2, 1),
+    padding-left .26s cubic-bezier(.4, 0, .2, 1),
+    padding-right .26s cubic-bezier(.4, 0, .2, 1),
+    background-color .2s ease;
+}
+
+.study-app-layout {
+  transition: grid-template-columns .26s cubic-bezier(.4, 0, .2, 1);
+}
+
+body.sv3-sidebar-on {
+  transition: padding-left .26s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* Khi đang kéo giãn thì không animate để bám chuột */
+body.is-resizing-sidebar,
+body.is-resizing-sidebar .sv3-sidebar,
+body.is-resizing-sidebar .study-app-sidebar,
+body.is-resizing-sidebar .study-app-layout {
+  transition: none !important;
+}
+
+@keyframes sv3LabelIn {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.sv3-sidebar:not(.collapsed) .sv3-brand-title,
+.sv3-sidebar:not(.collapsed) .sv3-sidebar-item .sv3-label,
+.sv3-sidebar:not(.collapsed) .sv3-account-name,
+.study-app-sidebar:not(.collapsed) .sidebar-brand-title,
+.study-app-sidebar:not(.collapsed) .sidebar-item>span,
+.study-app-sidebar:not(.collapsed) .sidebar-user-name {
+  animation: sv3LabelIn .22s ease both;
+}
+
+/* --------------------------------------------------------------------------
+   DROPDOWN tự tạo cho select chọn bộ bài (thay hộp chọn mặc định của HĐH)
+   -------------------------------------------------------------------------- */
+.sv3-select {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+}
+
+.sv3-select .deck-select-dropdown {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sv3-select-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 210px;
+  max-width: min(520px, 62vw);
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.sv3-select-btn:hover,
+.sv3-select.is-open .sv3-select-btn {
+  border-color: var(--accent);
+}
+
+.sv3-select-btn>i {
+  margin-left: auto;
+  color: var(--ink-faint);
+  font-size: 10.5px;
+  transition: transform .18s ease;
+}
+
+.sv3-select.is-open .sv3-select-btn>i {
+  transform: rotate(180deg);
+}
+
+.sv3-select-value {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sv3-select-menu {
+  position: absolute;
+  z-index: 80;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 100%;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  box-shadow: 0 18px 40px rgba(15, 18, 34, .16);
+  animation: sv3LabelIn .16s ease both;
+}
+
+.sv3-select-menu[hidden] {
+  display: none;
+}
+
+.sv3-select-opt {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--r-xs);
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: background .12s ease, color .12s ease;
+}
+
+.sv3-select-opt:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.sv3-select-opt.is-selected {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Mega footer: nền giấy để tách khỏi nội dung (biến glass của theme cũ không có) */
+.study-mega-footer {
+  background-color: var(--paper-2);
+  border-top: 1px solid var(--line);
+  color: var(--ink-muted);
+}
