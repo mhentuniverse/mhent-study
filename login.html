@@ -59,7 +59,7 @@
     <link rel="stylesheet" href="/css/mhent-ui.css">
     <link rel="stylesheet" href="/css/mhent-mobile.css">
     
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="/js/config.js"></script>
     <style>
@@ -105,22 +105,25 @@
             box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
         }
     </style>
-    <link rel="stylesheet" href="/css/mhent-link-theme.css">
+    <!-- Hệ thống thiết kế V3 (màu thương hiệu MHEnt) -->
+    <link rel="stylesheet" href="/css/study-v3.css?v=3.8.0">
+    <link rel="stylesheet" href="/css/study-v3-legacy.css?v=3.8.0">
+    <link rel="stylesheet" href="/css/study-v3-apps.css?v=3.8.0">
 </head>
 <body class="theme-edu gradient-bg">
 
     <!-- NAVBAR CHUẨN MHENT UNIVERSE -->
     <nav class="navbar">
         <div class="nav-left">
-            <a href="/" style="cursor: pointer; display: flex; align-items: center; gap: 10px; text-decoration: none;">
+            <a href="/" style="display: flex; gap: 10px">
                 <img src="/assets/study-logo.png" alt="MHEnt Study Logo" class="avt-img" onerror="this.src='/assets/icon-web.png'">
                 <span class="logo-name">MHEnt. Study</span>
             </a>
         </div>
 
         <ul class="nav-links" id="nav-links">
-            <li><a onclick="window.location.href='/index.html'" style="cursor: pointer; color: var(--theme-accent);">Study Hub</a></li>
-            <li><a onclick="window.open('https://www.mhentuniverse.com', '_blank')" style="cursor: pointer;">Đại Sảnh MHEnt</a></li>
+            <li><a onclick="window.location.href='/index.html'">Study Hub</a></li>
+            <li><a onclick="window.open('https://www.mhentuniverse.com', '_blank')">Đại Sảnh MHEnt</a></li>
         </ul>
 
         <div class="nav-right">
@@ -131,10 +134,10 @@
     </nav>
 
     <!-- LOADING OVERLAY -->
-    <div id="loading-overlay" class="popup-overlay" style="display: none;">
+    <div id="loading-overlay" class="popup-overlay" style="display: none">
         <div class="spinner-loader"></div>
-        <h2 id="loading-text" style="color: var(--theme-accent); margin-top: 20px; font-weight: 800; text-align: center; font-size: 20px;">Đang kết nối mây...</h2>
-        <button type="button" onclick="hideLoading()" style="margin-top: 18px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); color: #94a3b8; padding: 7px 20px; border-radius: 9999px; font-size: 13px; font-weight: 700; cursor: pointer;">
+        <h2 id="loading-text">Đang kết nối mây...</h2>
+        <button type="button" onclick="hideLoading()">
             <i class="fa-solid fa-xmark"></i> Hủy thao tác
         </button>
     </div>
@@ -142,20 +145,20 @@
     <!-- KHUNG ĐĂNG NHẬP -->
     <div class="login-page">
         <div class="login-box">
-            <img src="/assets/study-logo.png" alt="MHEnt Study Logo" style="width: 80px; border-radius: 20px; margin-bottom: 15px; border: 2px solid var(--theme-accent);" onerror="this.src='/assets/icon-web.png'">
-            <h1 style="color: var(--theme-accent); font-size: 28px; margin: 0 0 5px 0;">CỔNG ĐỊNH DANH</h1>
-            <p style="color: var(--text-secondary); font-weight: bold; margin-bottom: 25px;">Đăng nhập để lưu tiến độ và bộ giáo trình của bạn!</p>
+            <img src="/assets/study-logo.png" alt="MHEnt Study Logo" style="width: 80px" onerror="this.src='/assets/icon-web.png'">
+            <h1>CỔNG ĐỊNH DANH</h1>
+            <p>Đăng nhập để lưu tiến độ và bộ giáo trình của bạn!</p>
             
             <!-- NÚT ĐĂNG NHẬP NHANH TỪ MHENT UNIVERSE -->
             <button class="btn-mhent-sso" onclick="loginWithMHEntUniverse()">
-                <img src="/assets/study-logo.png" alt="MHEnt Study Logo" style="width: 22px; height: 22px; border-radius: 6px;" onerror="this.src='/assets/icon-web.png'">
+                <img src="/assets/study-logo.png" alt="MHEnt Study Logo" style="width: 22px; height: 22px" onerror="this.src='/assets/icon-web.png'">
                 Đăng nhập từ MHEnt. Universe
             </button>
 
-            <div class="auth-divider" style="margin: 15px 0;">Hoặc dùng tài khoản</div>
+            <div class="auth-divider">Hoặc dùng tài khoản</div>
 
-            <p style="font-size: 13px; color: var(--text-secondary); margin: -5px 0 15px 0; line-height: 1.5; text-align: center;">
-                💡 <i>Bạn có thể đăng nhập hoặc tạo tài khoản Email trực tiếp ngay trong app bên dưới.</i>
+            <p>
+                 <i>Bạn có thể đăng nhập hoặc tạo tài khoản Email trực tiếp ngay trong app bên dưới.</i>
             </p>
 
             <div class="auth-tabs">
@@ -173,12 +176,12 @@
                         <i class="fa-solid fa-eye toggle-password" onclick="togglePassword('login-password', this)"></i>
                     </div>
 
-                    <div style="text-align: right; margin-top: -5px; margin-bottom: 15px;">
-                        <a href="#" onclick="forgotPassword(); return false;" style="font-size: 13px; color: var(--theme-accent); font-weight: 800; text-decoration: none;">Quên mật khẩu?</a>
+                    <div>
+                        <a href="#" onclick="forgotPassword(); return false;">Quên mật khẩu?</a>
                     </div>
 
                     <button id="btn-login-email" class="btn-email-login">
-                        <i class="fa-solid fa-right-to-bracket" style="margin-right: 5px;"></i> Đăng Nhập
+                        <i class="fa-solid fa-right-to-bracket"></i> Đăng Nhập
                     </button>
                 </div>
             </div>
@@ -199,7 +202,7 @@
                     </div>
 
                     <button id="btn-register-email" class="btn-email-register">
-                        <i class="fa-solid fa-passport" style="margin-right: 5px;"></i> Tạo Tài Khoản
+                        <i class="fa-solid fa-passport"></i> Tạo Tài Khoản
                     </button>
                 </div>
             </div>
@@ -207,12 +210,12 @@
             <div class="auth-divider">Hoặc</div>
             
             <button id="btn-login-google" class="btn-google" type="button">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" style="width: 20px;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" style="width: 20px">
                 Tiếp tục với Google
             </button>
 
-            <div style="text-align: center; margin-top: 20px;">
-                <a onclick="window.location.href='/index.html'" class="btn-back-login" style="cursor: pointer;">
+            <div>
+                <a onclick="window.location.href='/index.html'" class="btn-back-login">
                     <i class="fa-solid fa-arrow-left"></i> Quay lại Study Hub
                 </a>
             </div>
@@ -245,19 +248,19 @@
 
                 <!-- Cột 2: Các Phòng Học Ngoại Ngữ -->
                 <div class="footer-col">
-                    <h3 class="footer-col-heading">📚 Không Gian Học Tập</h3>
+                    <h3 class="footer-col-heading"> Không Gian Học Tập</h3>
                     <ul class="footer-links-list">
-                        <li><a href="/ja" class="footer-nav-link">🇯🇵 Tiếng Nhật (JLPT N5-N1)</a></li>
-                        <li><a href="/ko" class="footer-nav-link">🇰🇷 Tiếng Hàn (Hangeul & TOPIK)</a></li>
-                        <li><a href="/zh" class="footer-nav-link">🇨🇳 Tiếng Trung (HSK & Pinyin)</a></li>
-                        <li><a href="/en" class="footer-nav-link">🇬🇧 Tiếng Anh (44 Âm IPA)</a></li>
-                        <li><a href="/shared" class="footer-nav-link">📂 Kho Bộ Thẻ Chia Sẻ</a></li>
+                        <li><a href="/ja" class="footer-nav-link"> Tiếng Nhật (JLPT N5-N1)</a></li>
+                        <li><a href="/ko" class="footer-nav-link"> Tiếng Hàn (Hangeul & TOPIK)</a></li>
+                        <li><a href="/zh" class="footer-nav-link"> Tiếng Trung (HSK & Pinyin)</a></li>
+                        <li><a href="/en" class="footer-nav-link"> Tiếng Anh (44 Âm IPA)</a></li>
+                        <li><a href="/shared" class="footer-nav-link"> Kho Bộ Thẻ Chia Sẻ</a></li>
                     </ul>
                 </div>
 
                 <!-- Cột 3: Đại Sảnh & Giải Trí -->
                 <div class="footer-col">
-                    <h3 class="footer-col-heading">🎬 Đại Sảnh & Giải Trí</h3>
+                    <h3 class="footer-col-heading"> Đại Sảnh & Giải Trí</h3>
                     <ul class="footer-links-list">
                         <li><a href="https://www.mhentuniverse.com" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Đại Sảnh MHEnt Universe</a></li>
                         <li><a href="https://www.mhentuniverse.com/cinema" target="_blank" rel="noopener noreferrer" class="footer-nav-link">MHEnt Cinema (Anime & Movie)</a></li>
@@ -269,7 +272,7 @@
 
                 <!-- Cột 4: Hệ Thống & Pháp Lý -->
                 <div class="footer-col">
-                    <h3 class="footer-col-heading">⚖️ Pháp Lý & Hỗ Trợ</h3>
+                    <h3 class="footer-col-heading"> Pháp Lý & Hỗ Trợ</h3>
                     <ul class="footer-links-list">
                         <li><a href="https://docs.mhentuniverse.com/terms" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Điều khoản dịch vụ</a></li>
                         <li><a href="https://docs.mhentuniverse.com/privacy" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Chính sách bảo mật</a></li>
@@ -294,7 +297,7 @@
                         <i class="fa-solid fa-users"></i> Community
                     </a>
                     <span>•</span>
-                    <span style="opacity: 0.65;">Study v2.0</span>
+                    <span style="opacity: 0.65">Study v2.0</span>
                 </div>
             </div>
         </div>

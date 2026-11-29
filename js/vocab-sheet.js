@@ -1,7 +1,7 @@
 /**
  * MHENT STUDY - INTERACTIVE VOCABULARY NOTE SHEET ENGINE
  * Nâng cấp toàn diện:
- * - Hệ thống Linh vật AI AISA: Bộ đôi Harmony 🌸 & Echo 😈 tương tác giọng nói & phản xạ
+ * - Hệ thống Linh vật AI AISA: Bộ đôi Harmony  & Echo  tương tác giọng nói & phản xạ
  * - Chế độ Thử Thách & Ẩn Cột (Blind Mode / Active Recall)
  * - Tự động mở khóa (Unmask) khi gõ đúng từ
  * - Tự tăng độ khó (Auto Level-Up) khi đạt mốc thuộc bài
@@ -12,112 +12,112 @@
 
 const AISA_DIALOGUES = {
     harmony: {
-        speaker: '🌸 Harmony • Cổ vũ',
+        speaker: ' Harmony • Cổ vũ',
         welcome: [
-            "Chào cậu! Tớ đã sẵn sàng đồng hành cùng cậu chinh phục bài học hôm nay nà! ✨",
-            "Cậu hôm nay chăm chỉ quá! Tớ tin chắc cậu sẽ tiến bộ vượt bậc luôn! 💖",
-            "Mỗi từ vựng là một bước tiến đến ước mơ của cậu! Cố lên nhé! 🌸"
+            "Chào cậu! Tớ đã sẵn sàng đồng hành cùng cậu chinh phục bài học hôm nay nà! ",
+            "Cậu hôm nay chăm chỉ quá! Tớ tin chắc cậu sẽ tiến bộ vượt bậc luôn! ",
+            "Mỗi từ vựng là một bước tiến đến ước mơ của cậu! Cố lên nhé! "
         ],
         correct: [
-            "Oa tuyệt đỉnh quá cậu ơi! Gõ chuẩn xác từng chữ luôn nè! 🌸🎉",
-            "Trí nhớ của cậu siêu đỉnh luôn! Chữ đã được mở khóa rồi nè! 💖",
-            "Giỏi quá đi à! Tớ tự hào về cậu lắm đó nha! ✨",
-            "Chuẩn không cần chỉnh! Cậu giữ phong độ thế này là đỉnh nóc kịch trần luôn! 🌟"
+            "Oa tuyệt đỉnh quá cậu ơi! Gõ chuẩn xác từng chữ luôn nè! ",
+            "Trí nhớ của cậu siêu đỉnh luôn! Chữ đã được mở khóa rồi nè! ",
+            "Giỏi quá đi à! Tớ tự hào về cậu lắm đó nha! ",
+            "Chuẩn không cần chỉnh! Cậu giữ phong độ thế này là đỉnh nóc kịch trần luôn! "
         ],
         wrong: [
-            "Đừng lo lắng cậu ơi, sai một lần để nhớ lâu hơn thôi nà! 🌸",
-            "Thử nhìn lại phiên âm một chút rồi gõ lại nhé, tớ tin cậu làm được mà! 💖",
-            "Không sao đâu nè! Hít một hơi sâu rồi gõ lại nhé cậu! 🍵"
+            "Đừng lo lắng cậu ơi, sai một lần để nhớ lâu hơn thôi nà! ",
+            "Thử nhìn lại phiên âm một chút rồi gõ lại nhé, tớ tin cậu làm được mà! ",
+            "Không sao đâu nè! Hít một hơi sâu rồi gõ lại nhé cậu! "
         ],
         milestones: {
-            25: "Khởi đầu tuyệt vời! Cậu đã hoàn tất chu kỳ ôn tập đầu tiên! ✨",
-            50: "Được 50% rồi! Não bộ cậu đang ghi nhớ từ vựng cực kỳ sâu sắc! 🌸",
-            75: "75% rồi cậu ơi! Chỉ còn một chút nữa là làm chủ hoàn toàn từ này! 🔥",
-            100: "WAAA CẬU XUẤT SẮC QUÁ! Từ vựng đã đạt 100% rồi nè! Xứng đáng nhận 1000 điểm cưng chiều! 🎉👑"
+            25: "Khởi đầu tuyệt vời! Cậu đã hoàn tất chu kỳ ôn tập đầu tiên! ",
+            50: "Được 50% rồi! Não bộ cậu đang ghi nhớ từ vựng cực kỳ sâu sắc! ",
+            75: "75% rồi cậu ơi! Chỉ còn một chút nữa là làm chủ hoàn toàn từ này! ",
+            100: "WAAA CẬU XUẤT SẮC QUÁ! Từ vựng đã đạt 100% rồi nè! Xứng đáng nhận 1000 điểm cưng chiều! "
         },
-        blindModeOn: "Cậu dũng cảm quá! Bật chế độ thử thách ẩn chữ là cách học đỉnh cao nhất đó! 🌸",
-        blindModeOff: "Đã mở lại các cột hiển thị chuẩn cho cậu dễ học rồi nha! 💖",
+        blindModeOn: "Cậu dũng cảm quá! Bật chế độ thử thách ẩn chữ là cách học đỉnh cao nhất đó! ",
+        blindModeOff: "Đã mở lại các cột hiển thị chuẩn cho cậu dễ học rồi nha! ",
         interact: [
-            "Cậu nhớ uống chút nước rồi học tiếp nhé, sức khỏe là quan trọng nhất đó! 🍵",
-            "Tớ lúc nào cũng ở đây cạnh cậu hết á, có gì khó cứ gọi tớ nha! 🌸",
-            "Học ngoại ngữ như trồng một cái cây, mỗi ngày tưới một chút là sẽ nở hoa tuyệt đẹp! 🌷"
+            "Cậu nhớ uống chút nước rồi học tiếp nhé, sức khỏe là quan trọng nhất đó! ",
+            "Tớ lúc nào cũng ở đây cạnh cậu hết á, có gì khó cứ gọi tớ nha! ",
+            "Học ngoại ngữ như trồng một cái cây, mỗi ngày tưới một chút là sẽ nở hoa tuyệt đẹp! "
         ],
         autofill: [
-            "Tớ đã tra cứu phiên âm, nghĩa và đặt câu ví dụ xịn xò cho từ này rồi nè! 🌸✨",
-            "Woa từ này hay quá! Tớ đã điền đầy đủ ví dụ và Romaji cho cậu rồi nhé! 💖",
-            "AISA đã tự động điền xong hết các ô rồi! Cậu xem qua rồi bấm Lưu từ nhé! ✨"
+            "Tớ đã tra cứu phiên âm, nghĩa và đặt câu ví dụ xịn xò cho từ này rồi nè! ",
+            "Woa từ này hay quá! Tớ đã điền đầy đủ ví dụ và Romaji cho cậu rồi nhé! ",
+            "AISA đã tự động điền xong hết các ô rồi! Cậu xem qua rồi bấm Lưu từ nhé! "
         ]
     },
     echo: {
-        speaker: '😈 Echo • Thách thức',
+        speaker: ' Echo • Thách thức',
         welcome: [
-            "Hừ, lại đến học à? Echo ngồi đây giám sát cậu đấy, liệu mà tập trung vào! 😤",
-            "Đừng có lướt lướt rồi chuồn nha! Echo đếm đủ số từ mới cho nghỉ đấy! 😈",
-            "Có mặt rồi thì mau khởi động ngón tay đi! Đừng để Echo chê đấy! 😼"
+            "Hừ, lại đến học à? Echo ngồi đây giám sát cậu đấy, liệu mà tập trung vào! ",
+            "Đừng có lướt lướt rồi chuồn nha! Echo đếm đủ số từ mới cho nghỉ đấy! ",
+            "Có mặt rồi thì mau khởi động ngón tay đi! Đừng để Echo chê đấy! "
         ],
         correct: [
-            "Hừm... đúng rồi đấy. Coi như cậu cũng có chút bản lĩnh! 😼",
-            "Từ này dễ ợt mà, có gì mà vội mừng! Xem từ tiếp theo cậu có gõ nổi không! 😈",
-            "Ồ, gõ chuẩn phết nhỉ? Tạm duyệt cho cậu 1 điểm cộng! ✨",
-            "Nhớ được chữ này là khá rồi đấy... Nhưng đừng có mà tự mãn nha đồ ngốc! 💜"
+            "Hừm... đúng rồi đấy. Coi như cậu cũng có chút bản lĩnh! ",
+            "Từ này dễ ợt mà, có gì mà vội mừng! Xem từ tiếp theo cậu có gõ nổi không! ",
+            "Ồ, gõ chuẩn phết nhỉ? Tạm duyệt cho cậu 1 điểm cộng! ",
+            "Nhớ được chữ này là khá rồi đấy... Nhưng đừng có mà tự mãn nha đồ ngốc! "
         ],
         wrong: [
-            "Lêu lêu gõ sai bét kìa! Coi chừng Echo cười cho thúi mũi bây giờ! 😜",
-            "Ủa ủa gõ gì kì vậy nè? Mắt để đi đâu rồi hả? Nhìn kĩ lại coi! 😤",
-            "Sai rồi nha! Đã bảo là phải tập trung mà không chịu nghe Echo! 😈"
+            "Lêu lêu gõ sai bét kìa! Coi chừng Echo cười cho thúi mũi bây giờ! ",
+            "Ủa ủa gõ gì kì vậy nè? Mắt để đi đâu rồi hả? Nhìn kĩ lại coi! ",
+            "Sai rồi nha! Đã bảo là phải tập trung mà không chịu nghe Echo! "
         ],
         milestones: {
-            25: "Mới được có 25% thôi, còn non và xanh lắm cậu ơi! 😜",
-            50: "Nửa đường rồi đấy! Đừng có bỏ dở giữa chừng rồi kêu Echo cứu nha! 😼",
-            75: "75% rồi kìa, ráng lên chút nữa xem có lấy được 100% của Echo không! 🔥",
-            100: "Hừ... cũng được đấy... 100% rồi à. Tạm công nhận cậu có cố gắng! 💜✨"
+            25: "Mới được có 25% thôi, còn non và xanh lắm cậu ơi! ",
+            50: "Nửa đường rồi đấy! Đừng có bỏ dở giữa chừng rồi kêu Echo cứu nha! ",
+            75: "75% rồi kìa, ráng lên chút nữa xem có lấy được 100% của Echo không! ",
+            100: "Hừ... cũng được đấy... 100% rồi à. Tạm công nhận cậu có cố gắng! "
         },
-        blindModeOn: "Ồ, gan dạ dữ ta? Dám bật chế độ ẩn chữ luôn cơ à! Coi chừng gõ sai tè le nha! 😈",
-        blindModeOff: "Hứ, chịu thua độ khó cao rồi à? Thôi mở lại cho cậu đỡ khóc! 😜",
+        blindModeOn: "Ồ, gan dạ dữ ta? Dám bật chế độ ẩn chữ luôn cơ à! Coi chừng gõ sai tè le nha! ",
+        blindModeOff: "Hứ, chịu thua độ khó cao rồi à? Thôi mở lại cho cậu đỡ khóc! ",
         interact: [
-            "Nhìn cái gì mà nhìn? Lo gõ từ tiếp theo đi chứ, chọc tui quài! 😤",
-            "Cậu mà gõ sai 3 lần là Echo ghi vào danh sách đen phạt học thêm 20 từ đấy nhé! 😈",
-            "Hừ, đừng tưởng Echo không biết cậu đang lén lút click vào avatar tui để trốn học nha! 😜"
+            "Nhìn cái gì mà nhìn? Lo gõ từ tiếp theo đi chứ, chọc tui quài! ",
+            "Cậu mà gõ sai 3 lần là Echo ghi vào danh sách đen phạt học thêm 20 từ đấy nhé! ",
+            "Hừ, đừng tưởng Echo không biết cậu đang lén lút click vào avatar tui để trốn học nha! "
         ],
         autofill: [
-            "Echo điền mẫu cho rồi đấy! Lo mà học từ mới đi, đừng có lười nha! 😈",
-            "Ví dụ sắc lẹm luôn! Đọc kỹ rồi thuộc bài cho Echo nhờ! 😼",
-            "Hừm... từ này cũng tạm. Echo viết sẵn ví dụ cho cậu luôn rồi đấy! ✨"
+            "Echo điền mẫu cho rồi đấy! Lo mà học từ mới đi, đừng có lười nha! ",
+            "Ví dụ sắc lẹm luôn! Đọc kỹ rồi thuộc bài cho Echo nhờ! ",
+            "Hừm... từ này cũng tạm. Echo viết sẵn ví dụ cho cậu luôn rồi đấy! "
         ]
     },
     duo: {
-        speaker: '✨ Harmony & Echo • Song Hành',
+        speaker: ' Harmony & Echo • Song Hành',
         welcome: [
-            "Harmony: 'Chào cậu nè!' • Echo: 'Mau học đi, đừng để tụi này đợi lâu!' 🌸😈",
-            "Harmony: 'Hôm nay học vui vẻ nha!' • Echo: 'Học nghiêm túc vào, Echo soi đấy!' ✨",
-            "Bộ đôi AISA đã vào vị trí sẵn sàng hỗ trợ cậu chiến đấu với kho từ vựng! 🔥"
+            "Harmony: 'Chào cậu nè!' • Echo: 'Mau học đi, đừng để tụi này đợi lâu!' ",
+            "Harmony: 'Hôm nay học vui vẻ nha!' • Echo: 'Học nghiêm túc vào, Echo soi đấy!' ",
+            "Bộ đôi AISA đã vào vị trí sẵn sàng hỗ trợ cậu chiến đấu với kho từ vựng! "
         ],
         correct: [
-            "Harmony: 'Cậu đúng rồi kìa Echo ơi!' • Echo: 'Hứ, từ này dễ, từ sau mới biết tay!' 🌸😈",
-            "Harmony: 'Cậu nhớ siêu quá!' • Echo: 'Tạm được thôi, chưa bằng AI tụi tui đâu!' ✨",
-            "Echo: 'Ủa gõ đúng thiệt kìa...' • Harmony: 'Thấy chưa, tớ đã bảo cậu ấy giỏi lắm mà!' 💖"
+            "Harmony: 'Cậu đúng rồi kìa Echo ơi!' • Echo: 'Hứ, từ này dễ, từ sau mới biết tay!' ",
+            "Harmony: 'Cậu nhớ siêu quá!' • Echo: 'Tạm được thôi, chưa bằng AI tụi tui đâu!' ",
+            "Echo: 'Ủa gõ đúng thiệt kìa...' • Harmony: 'Thấy chưa, tớ đã bảo cậu ấy giỏi lắm mà!' "
         ],
         wrong: [
-            "Echo: 'Sai rồi kìa lêu lêu!' • Harmony: 'Echo đừng trêu nữa, bạn ấy làm lại được mà!' 🥺",
-            "Harmony: 'Cậu bình tĩnh gõ lại nha!' • Echo: 'Nhớ soi kỹ phiên âm vào đấy đồ ngốc!' 😈",
-            "Echo: 'Haha sai một từ!' • Harmony: 'Cố lên nào, sai một lần là nhớ thêm một chút nè!' 🌸"
+            "Echo: 'Sai rồi kìa lêu lêu!' • Harmony: 'Echo đừng trêu nữa, bạn ấy làm lại được mà!' ",
+            "Harmony: 'Cậu bình tĩnh gõ lại nha!' • Echo: 'Nhớ soi kỹ phiên âm vào đấy đồ ngốc!' ",
+            "Echo: 'Haha sai một từ!' • Harmony: 'Cố lên nào, sai một lần là nhớ thêm một chút nè!' "
         ],
         milestones: {
-            25: "Harmony: '25% rồi nè!' • Echo: 'Mới 1/4 chặng đường thôi, gõ tiếp đi!' ✨",
-            50: "Harmony: 'Nửa chặng đường rồi cậu ơi!' • Echo: 'Tốc độ cũng tạm, cố lên coi!' 🚀",
-            75: "Harmony: 'Sắp 100% rồi!' • Echo: 'Cố mà làm nốt 1 lần cuối cho trọn vẹn đấy!' 🔥",
-            100: "Harmony & Echo: 'XUẤT SẮC 100% RỒI! CẢ HAI ĐỀU CÔNG NHẬN CẬU NHA!' 🎉👑"
+            25: "Harmony: '25% rồi nè!' • Echo: 'Mới 1/4 chặng đường thôi, gõ tiếp đi!' ",
+            50: "Harmony: 'Nửa chặng đường rồi cậu ơi!' • Echo: 'Tốc độ cũng tạm, cố lên coi!' ",
+            75: "Harmony: 'Sắp 100% rồi!' • Echo: 'Cố mà làm nốt 1 lần cuối cho trọn vẹn đấy!' ",
+            100: "Harmony & Echo: 'XUẤT SẮC 100% RỒI! CẢ HAI ĐỀU CÔNG NHẬN CẬU NHA!' "
         },
-        blindModeOn: "Echo: 'Chơi lớn vậy à?' • Harmony: 'Cậu cố lên nhé, tớ tin tưởng cậu!' 🌸😈",
-        blindModeOff: "Harmony: 'Trở về chế độ bình thường rồi nè!' • Echo: 'Nhẹ gánh hơn chưa cậu?' 🍵",
+        blindModeOn: "Echo: 'Chơi lớn vậy à?' • Harmony: 'Cậu cố lên nhé, tớ tin tưởng cậu!' ",
+        blindModeOff: "Harmony: 'Trở về chế độ bình thường rồi nè!' • Echo: 'Nhẹ gánh hơn chưa cậu?' ",
         interact: [
-            "Harmony: 'Cậu dễ thương ghê, cứ click vào tụi em suốt!' • Echo: 'Lười học thì có, lo làm bài đi cậu ơi!' 🌸😈",
-            "Echo: 'Nè, Harmony hiền chứ Echo dữ lắm đó nha!' • Harmony: 'Đừng sợ, có tớ bảo vệ cậu nè!' 💖",
-            "Song kiếm hợp bích! Harmony tiếp năng lượng, Echo đốc thúc học tập cho cậu! ✨"
+            "Harmony: 'Cậu dễ thương ghê, cứ click vào tụi em suốt!' • Echo: 'Lười học thì có, lo làm bài đi cậu ơi!' ",
+            "Echo: 'Nè, Harmony hiền chứ Echo dữ lắm đó nha!' • Harmony: 'Đừng sợ, có tớ bảo vệ cậu nè!' ",
+            "Song kiếm hợp bích! Harmony tiếp năng lượng, Echo đốc thúc học tập cho cậu! "
         ],
         autofill: [
-            "Harmony: 'Tớ điền nghĩa và ví dụ rồi nè!' • Echo: 'Mau học đi đấy đồ ngốc!' 🌸😈",
-            "Song kiếm hợp bích! Bộ đôi AISA đã tự động hoàn thành mọi thông tin từ vựng cho cậu! ✨"
+            "Harmony: 'Tớ điền nghĩa và ví dụ rồi nè!' • Echo: 'Mau học đi đấy đồ ngốc!' ",
+            "Song kiếm hợp bích! Bộ đôi AISA đã tự động hoàn thành mọi thông tin từ vựng cho cậu! "
         ]
     }
 };
@@ -191,7 +191,7 @@ class VocabSheetApp {
                     this.currentDeck = freshCurrent;
                     this.renderAll();
                     if (window.studyUI) {
-                        window.studyUI.showToast(`☁️ Đã đồng bộ thêm ${freshCurrent.words.length - currentWordsLen} từ từ Cloud!`, 'success');
+                        window.studyUI.showToast(` Đã đồng bộ thêm ${freshCurrent.words.length - currentWordsLen} từ từ Cloud!`, 'success');
                     }
                 } 
                 // 2. Nếu người dùng không chỉ định deck trên URL và bài hiện tại đang là bài mẫu mặc định
@@ -203,7 +203,7 @@ class VocabSheetApp {
                 if (!hasExplicitDeckParam && isCurrentSample && userPersonalDeck) {
                     this.switchDeck(userPersonalDeck.id);
                     if (window.studyUI) {
-                        window.studyUI.showToast(`☁️ Đã tự động mở bài học "${userPersonalDeck.title}" của bạn!`, 'success');
+                        window.studyUI.showToast(` Đã tự động mở bài học "${userPersonalDeck.title}" của bạn!`, 'success');
                     }
                 }
             }
@@ -399,7 +399,7 @@ class VocabSheetApp {
             this.triggerMascotSpeak('welcome');
 
             if (window.studyUI) {
-                window.studyUI.showToast(`📖 Đã chuyển sang: ${newDeck.title}`, 'info');
+                window.studyUI.showToast(` Đã chuyển sang: ${newDeck.title}`, 'info');
             }
         }
     }
@@ -544,13 +544,13 @@ class VocabSheetApp {
 
     getStatusLabel(status) {
         const map = {
-            en: { correct: 'Correct • Đúng ✨', wrong: 'Incorrect • Chưa đúng ❌' },
-            ja: { correct: '正解 • Đúng ✨', wrong: '不正解 • Chưa đúng ❌' },
-            ko: { correct: '맞음 • Đúng ✨', wrong: '틀림 • Chưa đúng ❌' },
-            zh: { correct: '正确 • Đúng ✨', wrong: '错误 • Chưa đúng ❌' }
+            en: { correct: 'Correct • Đúng ', wrong: 'Incorrect • Chưa đúng ' },
+            ja: { correct: '正解 • Đúng ', wrong: '不正解 • Chưa đúng ' },
+            ko: { correct: '맞음 • Đúng ', wrong: '틀림 • Chưa đúng ' },
+            zh: { correct: '正确 • Đúng ', wrong: '错误 • Chưa đúng ' }
         };
-        const langMap = map[this.lang] || { correct: 'Đúng ✨', wrong: 'Chưa đúng ❌' };
-        return langMap[status] || (status === 'correct' ? 'Đúng ✨' : 'Chưa đúng ❌');
+        const langMap = map[this.lang] || { correct: 'Đúng ', wrong: 'Chưa đúng ' };
+        return langMap[status] || (status === 'correct' ? 'Đúng ' : 'Chưa đúng ');
     }
 
     updateHeaderToggleButtons() {
@@ -641,7 +641,7 @@ class VocabSheetApp {
             tbody.innerHTML = `
                 <tr>
                     <td colspan="11" style="text-align: center; padding: 3rem; color: var(--study-text-muted);">
-                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📖</div>
+                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;"></div>
                         <p style="font-weight: 700;">Chưa có từ vựng nào trong danh sách này.</p>
                         <button class="btn-primary" style="margin-top: 1rem; border-radius: 9999px; padding: 8px 20px;" onclick="window.sheetApp.openAddWordModal()">+ Thêm từ đầu tiên</button>
                     </td>
@@ -695,9 +695,9 @@ class VocabSheetApp {
                     <div class="cell-mask-wrap" id="cell_word_${item.id}">
                         <div class="cell-masked-overlay" onclick="window.sheetApp.peekCell('${item.id}', 'word')" title="Bấm để hé xem 2.5s">
                             <span>••••••</span>
-                            <span class="peek-hint">🔒 Click hé</span>
+                            <span class="peek-hint"> Click hé</span>
                         </div>
-                        <button class="btn-speaker" title="Nghe phát âm" onclick="window.studySpeech.speak('${item.word}', '${this.lang}')" style="margin-left: 6px;">🔊</button>
+                        <button class="btn-speaker" title="Nghe phát âm" onclick="window.studySpeech.speak('${item.word}', '${this.lang}')" style="margin-left: 6px;"></button>
                     </div>
                 `;
             } else {
@@ -711,7 +711,7 @@ class VocabSheetApp {
                         <span>${item.word}</span>
                         ${unmaskedTag}
                         <button class="btn-speaker" title="Nghe phát âm" onclick="window.studySpeech.speak('${item.word}', '${this.lang}')">
-                            🔊
+                            
                         </button>
                     </div>
                 `;
@@ -722,7 +722,7 @@ class VocabSheetApp {
             if (isPhoneticMasked && !isPeekingPhonetic) {
                 phoneticCellHtml = `
                     <div class="cell-masked-overlay" onclick="window.sheetApp.peekCell('${item.id}', 'phonetic')" title="Bấm để hé xem">
-                        <span>••••••</span> <span class="peek-hint">🔒</span>
+                        <span>••••••</span> <span class="peek-hint"></span>
                     </div>
                 `;
             } else {
@@ -734,7 +734,7 @@ class VocabSheetApp {
             if (isMeaningMasked && !isPeekingMeaning) {
                 meaningCellHtml = `
                     <div class="cell-masked-overlay" onclick="window.sheetApp.peekCell('${item.id}', 'meaning')" title="Bấm để hé xem">
-                        <span>•••••••••</span> <span class="peek-hint">🔒</span>
+                        <span>•••••••••</span> <span class="peek-hint"></span>
                     </div>
                 `;
             } else {
@@ -812,7 +812,7 @@ class VocabSheetApp {
     formatWordFamilyBadge(wf) {
         if (!wf) return '';
         if (typeof wf === 'string') {
-            return `<div class="word-family-badge" title="Gia đình từ (Word Formation)"><span class="wf-title">👨‍👩‍👧 Family:</span> ${wf}</div>`;
+            return `<div class="word-family-badge" title="Gia đình từ (Word Formation)"><span class="wf-title">‍‍ Family:</span> ${wf}</div>`;
         }
         const parts = [];
         if (wf.noun) parts.push(`<span class="wf-item"><b>N:</b> ${wf.noun}</span>`);
@@ -820,7 +820,7 @@ class VocabSheetApp {
         if (wf.adj) parts.push(`<span class="wf-item"><b>Adj:</b> ${wf.adj}</span>`);
         if (wf.adv) parts.push(`<span class="wf-item"><b>Adv:</b> ${wf.adv}</span>`);
         if (!parts.length) return '';
-        return `<div class="word-family-badge" title="Gia đình từ (Word Formation)"><span class="wf-title">👨‍👩‍👧 Family:</span> ${parts.join(' ')}</div>`;
+        return `<div class="word-family-badge" title="Gia đình từ (Word Formation)"><span class="wf-title">‍‍ Family:</span> ${parts.join(' ')}</div>`;
     }
 
     /* ==========================================================================
@@ -1059,7 +1059,7 @@ class VocabSheetApp {
                         <span>${wordObj.word}</span>
                         <span class="unmasked-badge"><i class="fa-solid fa-lock-open"></i> Đã mở</span>
                         <button class="btn-speaker" title="Nghe phát âm" onclick="window.studySpeech.speak('${wordObj.word}', '${this.lang}')">
-                            🔊
+                            
                         </button>
                     `;
                 }
@@ -1216,11 +1216,11 @@ class VocabSheetApp {
         } else {
             const statusEl = document.getElementById('aiModalStatusText');
             if (statusEl) {
-                statusEl.textContent = '⚠️ Cậu hãy nhập ít nhất Từ vựng hoặc Nghĩa tiếng Việt rồi nhấn Enter ↵ hoặc bấm nút nhé!';
+                statusEl.textContent = ' Cậu hãy nhập ít nhất Từ vựng hoặc Nghĩa tiếng Việt rồi nhấn Enter ↵ hoặc bấm nút nhé!';
                 statusEl.className = 'ai-assist-status is-loading';
                 setTimeout(() => {
                     statusEl.className = 'ai-assist-status';
-                    statusEl.textContent = '💡 Gõ từ xong, cậu hãy nhấn Enter ↵ hoặc bấm "AISA Điền Hộ Tớ" để tự động điền nhé! 🌸';
+                    statusEl.textContent = ' Gõ từ xong, cậu hãy nhấn Enter ↵ hoặc bấm "AISA Điền Hộ Tớ" để tự động điền nhé! ';
                 }, 2500);
             }
         }
@@ -1251,11 +1251,11 @@ class VocabSheetApp {
         if (assistBox) assistBox.classList.add('is-loading');
         if (statusEl) {
             statusEl.className = 'ai-assist-status is-loading';
-            statusEl.textContent = `🌸 AISA đang tra cứu nghĩa, phiên âm và ví dụ cho "${query}"... ✨`;
+            statusEl.textContent = ` AISA đang tra cứu nghĩa, phiên âm và ví dụ cho "${query}"... `;
         }
         if (triggerBtn) {
             triggerBtn.disabled = true;
-            triggerBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> ✨ Đang điền...';
+            triggerBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>  Đang điền...';
         }
 
         const targets = [
@@ -1356,7 +1356,7 @@ class VocabSheetApp {
 
                 if (statusEl) {
                     statusEl.className = 'ai-assist-status is-success';
-                    statusEl.textContent = '✨ Đã tự động điền xong! Cậu có thể tự do sửa, hoặc bấm "AISA Điền Hộ Tớ" nếu muốn tạo lại nhé. 🌸';
+                    statusEl.textContent = ' Đã tự động điền xong! Cậu có thể tự do sửa, hoặc bấm "AISA Điền Hộ Tớ" nếu muốn tạo lại nhé. ';
                 }
 
                 this.triggerMascotSpeak('autofill');
@@ -1365,21 +1365,21 @@ class VocabSheetApp {
                 // Không khóa hasAutoFilledOnce để người dùng gõ tiếp vẫn có thể tra cứu
                 if (statusEl) {
                     statusEl.className = 'ai-assist-status';
-                    statusEl.textContent = '💡 AISA chưa tìm thấy từ này, cậu có thể gõ tiếp hoặc tự bổ sung nhen!';
+                    statusEl.textContent = ' AISA chưa tìm thấy từ này, cậu có thể gõ tiếp hoặc tự bổ sung nhen!';
                 }
             }
         } catch (err) {
             console.warn('[AISA AutoFill Warning]:', err);
             if (statusEl) {
                 statusEl.className = 'ai-assist-status';
-                statusEl.textContent = '💡 Cậu có thể tự điền hoặc bấm "AISA Điền Hộ Tớ" để thử lại nhé!';
+                statusEl.textContent = ' Cậu có thể tự điền hoặc bấm "AISA Điền Hộ Tớ" để thử lại nhé!';
             }
         } finally {
             this.isAutoFilling = false;
             if (assistBox) assistBox.classList.remove('is-loading');
             if (triggerBtn) {
                 triggerBtn.disabled = false;
-                triggerBtn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i> ✨ AISA Điền Hộ Tớ';
+                triggerBtn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i>  AISA Điền Hộ Tớ';
             }
             targets.forEach(t => {
                 if (t.el) t.el.classList.remove('ai-generating');
@@ -1764,14 +1764,14 @@ Trả về DUY NHẤT một chuỗi JSON hợp lệ:
 
         if (titleEl) {
             const langNames = { ja: 'tiếng Nhật', ko: 'tiếng Hàn', zh: 'tiếng Trung', en: 'tiếng Anh' };
-            titleEl.textContent = `✨ Thêm từ vựng ${langNames[this.lang] || ''} mới`;
+            titleEl.textContent = ` Thêm từ vựng ${langNames[this.lang] || ''} mới`;
         }
         if (submitBtn) {
             submitBtn.textContent = '+ Lưu từ';
         }
         if (statusEl) {
             statusEl.className = 'ai-assist-status';
-            statusEl.textContent = '💡 Gõ từ xong, cậu hãy nhấn Enter ↵ hoặc bấm "AISA Điền Hộ Tớ" để tự động điền nhé! 🌸';
+            statusEl.textContent = ' Gõ từ xong, cậu hãy nhấn Enter ↵ hoặc bấm "AISA Điền Hộ Tớ" để tự động điền nhé! ';
         }
 
         document.getElementById('newWord').value = '';
@@ -1815,14 +1815,14 @@ Trả về DUY NHẤT một chuỗi JSON hợp lệ:
         const selectPos = document.getElementById('newPos');
 
         if (titleEl) {
-            titleEl.textContent = `✏️ Chỉnh sửa từ vựng: ${wordObj.word}`;
+            titleEl.textContent = ` Chỉnh sửa từ vựng: ${wordObj.word}`;
         }
         if (submitBtn) {
-            submitBtn.textContent = '💾 Cập nhật từ';
+            submitBtn.textContent = ' Cập nhật từ';
         }
         if (statusEl) {
             statusEl.className = 'ai-assist-status';
-            statusEl.textContent = '💡 Cậu có thể tự do chỉnh sửa, hoặc bấm "AISA Điền Hộ Tớ" nếu muốn tạo lại thông tin nhé!';
+            statusEl.textContent = ' Cậu có thể tự do chỉnh sửa, hoặc bấm "AISA Điền Hộ Tớ" nếu muốn tạo lại thông tin nhé!';
         }
 
         document.getElementById('newWord').value = wordObj.word || '';
@@ -1862,7 +1862,7 @@ Trả về DUY NHẤT một chuỗi JSON hợp lệ:
             this.currentDeck.words = this.currentDeck.words.filter(w => w.id !== wordId);
             this.saveCurrentDeck();
             this.renderAll();
-            if (window.studyUI) window.studyUI.showToast(`🗑️ Đã xóa từ "${wordObj.word}" thành công!`, 'info');
+            if (window.studyUI) window.studyUI.showToast(` Đã xóa từ "${wordObj.word}" thành công!`, 'info');
         };
 
         if (typeof window.showConfirmPopup === 'function') {
@@ -1918,7 +1918,7 @@ Trả về DUY NHẤT một chuỗi JSON hợp lệ:
             this.closeAddWordModal();
 
             if (window.studyUI) {
-                window.studyUI.showToast('✨ Đã cập nhật từ vựng thành công!', 'success');
+                window.studyUI.showToast(' Đã cập nhật từ vựng thành công!', 'success');
                 window.studyUI.playDing();
             }
         } else {
@@ -1943,7 +1943,7 @@ Trả về DUY NHẤT một chuỗi JSON hợp lệ:
             this.closeAddWordModal();
 
             if (window.studyUI) {
-                window.studyUI.showToast('✨ Đã thêm từ vựng thành công!', 'success');
+                window.studyUI.showToast(' Đã thêm từ vựng thành công!', 'success');
                 window.studyUI.playDing();
             }
         }
@@ -1968,7 +1968,7 @@ Trả về DUY NHẤT một chuỗi JSON hợp lệ:
         if (input) {
             input.select();
             navigator.clipboard.writeText(input.value);
-            if (window.studyUI) window.studyUI.showToast('📋 Đã sao chép link chia sẻ vào bộ nhớ tạm!', 'success');
+            if (window.studyUI) window.studyUI.showToast(' Đã sao chép link chia sẻ vào bộ nhớ tạm!', 'success');
         }
     }
 }

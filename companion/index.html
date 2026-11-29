@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
@@ -8,6 +8,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
+    head, style, script, title, meta, link {
+      display: none !important;
+    }
+
     :root {
       --bg-dark: #070b13;
       --sidebar-bg: #090e18;
@@ -887,6 +891,7 @@
       padding: 0 4px;
     }
   </style>
+    <link rel="stylesheet" href="/css/mhent-link-theme.css">
 </head>
 <body>
 
@@ -898,13 +903,12 @@
       <img src="assets/icon-logo.png" alt="MH" class="titlebar-logo">
       <div class="titlebar-title">
         MHEnt. Link
-        <span class="titlebar-tag">Universe Hub</span>
       </div>
     </div>
 
     <div class="titlebar-center">
-      <div class="titlebar-pill green" id="tb-badge-port">
-        <i class="fa-solid fa-bolt"></i> Cổng 14128 Sẵn Sàng
+      <div class="titlebar-pill green" id="tb-badge-port" style="display: none;">
+        <i class="fa-solid fa-circle-check"></i> Đang hoạt động
       </div>
       <div class="titlebar-pill discord" id="tb-badge-discord">
         <i class="fa-brands fa-discord"></i> Discord: Đang kết nối...
@@ -926,33 +930,33 @@
     <!-- LEFT NAVIGATION SIDEBAR -->
     <aside class="app-sidebar">
       <div class="sidebar-brand-box">
-        <div class="brand-eyebrow">Miyazaki Haruto Ent.</div>
+        <div class="brand-eyebrow">Trợ lý kết nối</div>
         <div class="brand-main-text">
-          <i class="fa-solid fa-atom"></i> Ecosystem Suite
+          <i class="fa-solid fa-link"></i> MHEnt. Link
         </div>
       </div>
 
       <nav class="sidebar-nav">
-        <div class="nav-label">Không Gian</div>
+        <div class="nav-label">Menu</div>
 
         <div class="nav-item active" id="nav-dashboard" onclick="switchTab('dashboard')">
-          <i class="fa-solid fa-compass"></i>
-          <span>Tổng Quan</span>
+          <i class="fa-solid fa-house"></i>
+          <span>Trang Chủ</span>
         </div>
 
         <div class="nav-item" id="nav-apps" onclick="switchTab('apps')">
-          <i class="fa-solid fa-rocket"></i>
-          <span>Kho Ứng Dụng</span>
-          <span class="nav-badge-pill" id="sidebar-app-count">3</span>
+          <i class="fa-solid fa-cubes"></i>
+          <span>Ứng Dụng</span>
+          <span class="nav-badge-pill" id="sidebar-app-count">1</span>
         </div>
 
         <div class="nav-item" id="nav-discord" onclick="switchTab('discord')">
           <i class="fa-brands fa-discord"></i>
-          <span>Discord Hub</span>
+          <span>Kết Nối Discord</span>
         </div>
 
         <div class="nav-item" id="nav-settings" onclick="switchTab('settings')">
-          <i class="fa-solid fa-sliders"></i>
+          <i class="fa-solid fa-gear"></i>
           <span>Cài Đặt</span>
         </div>
       </nav>
@@ -967,7 +971,7 @@
           <div class="user-name" id="user-name">Đang tải...</div>
           <div class="user-role-text" id="user-role">
             <i class="fa-solid fa-circle-check" style="color: var(--accent);"></i>
-            <span id="user-role-name">Thành Viên MHEnt ID</span>
+            <span id="user-role-name">Tài khoản MHEnt</span>
           </div>
         </div>
         <button class="user-btn-action" id="btn-user-action" title="Tùy chọn tài khoản">
@@ -980,7 +984,7 @@
     <main class="app-stage">
 
       <!-- ====================================================
-           TAB 1: TỔNG QUAN (DASHBOARD)
+           TAB 1: TRANG CHỦ (DASHBOARD)
            ==================================================== -->
       <section class="view-pane active" id="view-dashboard">
         
@@ -988,10 +992,10 @@
         <div class="stage-header-row">
           <div>
             <h1 class="stage-title">
-              <i class="fa-solid fa-sparkles" style="color: var(--accent);"></i>
-              Tổng Quan Hệ Sinh Thái
+              <i class="fa-solid fa-house" style="color: var(--accent);"></i>
+              Trang Chủ
             </h1>
-            <p class="stage-desc">Trung tâm điều phối & đồng bộ danh tính, ứng dụng và trạng thái Discord thời gian thực</p>
+            <p class="stage-desc">Tự động kết nối và chia sẻ bài học hoặc bài hát bạn đang nghe lên Discord</p>
           </div>
           <div class="stage-header-actions">
             <button class="btn-prompt-dismiss" id="btn-refresh-status" style="border-radius: 12px; padding: 8px 16px;">
@@ -1007,18 +1011,18 @@
           </div>
           <div class="prompt-content">
             <div class="prompt-title">
-              <span>Phát hiện Discord Desktop:</span>
+              <span>Phát hiện Discord:</span>
               <strong id="prompt-discord-user" style="color: #a5b4fc;">@user</strong>
             </div>
             <div class="prompt-desc">
-              Tài khoản MHEnt ID của bạn chưa liên kết với Discord này. Bạn có muốn kích hoạt liên kết để tự động hiển thị huy hiệu và đồng bộ tiến trình học/nghe nhạc vào hồ sơ cá nhân không?
+              Bạn có muốn liên kết Discord này với tài khoản MHEnt để lưu lịch sử học tập và nhận huy hiệu không?
             </div>
             <div class="prompt-actions">
               <button class="btn-prompt-link" id="btn-prompt-link-discord">
                 <i class="fa-solid fa-link"></i> Liên Kết Ngay
               </button>
               <button class="btn-prompt-dismiss" id="btn-prompt-dismiss-discord">
-                Bỏ qua
+                Để sau
               </button>
             </div>
           </div>
@@ -1028,11 +1032,11 @@
         <div class="stats-row">
           <div class="stat-mini-card">
             <div class="stat-icon green">
-              <i class="fa-solid fa-network-wired"></i>
+              <i class="fa-solid fa-circle-check"></i>
             </div>
             <div class="stat-text">
-              <div class="stat-label">Cổng Local Bridge</div>
-              <div class="stat-val" id="stat-port">14128 (Hoạt động)</div>
+              <div class="stat-label">Trạng Thái Kết Nối</div>
+              <div class="stat-val" id="stat-port">Đang hoạt động tốt</div>
             </div>
           </div>
 
@@ -1041,17 +1045,17 @@
               <i class="fa-brands fa-discord"></i>
             </div>
             <div class="stat-text">
-              <div class="stat-label">Cầu Nối Discord</div>
+              <div class="stat-label">Tài Khoản Discord</div>
               <div class="stat-val" id="stat-discord">Chờ kết nối...</div>
             </div>
           </div>
 
           <div class="stat-mini-card">
             <div class="stat-icon blue">
-              <i class="fa-solid fa-id-card"></i>
+              <i class="fa-solid fa-user"></i>
             </div>
             <div class="stat-text">
-              <div class="stat-label">Danh Tính Universe ID</div>
+              <div class="stat-label">Tài Khoản MHEnt</div>
               <div class="stat-val" id="stat-profile">Chưa Đăng Nhập</div>
             </div>
           </div>
@@ -1066,14 +1070,14 @@
           <div class="presence-details">
             <div class="presence-eyebrow">
               <i class="fa-solid fa-signal-stream"></i>
-              <span id="presence-eyebrow-text">DISCORD RICH PRESENCE (ZERO-IDLE)</span>
+              <span id="presence-eyebrow-text">TRẠNG THÁI DISCORD CỦA BẠN</span>
             </div>
-            <div class="presence-track-title" id="presence-title">Đang chờ tín hiệu phát nhạc hoặc học tập...</div>
-            <div class="presence-track-sub" id="presence-sub">Spotify-Style: Tự động phát khi bạn sử dụng Web/Apps và xóa sạch tức thì khi dừng.</div>
+            <div class="presence-track-title" id="presence-title">Chưa có bài hát hoặc bài học nào đang phát</div>
+            <div class="presence-track-sub" id="presence-sub">Khi bạn nghe nhạc hoặc học bài trên MHEnt, trạng thái sẽ xuất hiện tại đây và trên Discord.</div>
           </div>
           <div class="presence-actions">
             <button id="btn-quick-clear-discord" style="padding: 8px 16px; border-radius: 10px; border: 1px solid rgba(239, 68, 68, 0.3); background: rgba(239, 68, 68, 0.1); color: #f87171; font-weight: 800; cursor: pointer; font-size: 12px; font-family: 'Nunito', sans-serif; display: flex; align-items: center; gap: 6px;">
-              <i class="fa-solid fa-broom"></i> Xóa Activity
+              <i class="fa-solid fa-eye-slash"></i> Tắt hiển thị
             </button>
           </div>
         </div>
@@ -1082,17 +1086,17 @@
         <div class="glass-card">
           <div class="card-title-bar">
             <div class="card-title">
-              <i class="fa-solid fa-cubes"></i> Ứng Dụng Trong Hệ Sinh Thái
+              <i class="fa-solid fa-cubes"></i> Ứng Dụng Của Bạn
             </div>
             <button class="btn-prompt-dismiss" id="btn-rescan-apps-dash" style="padding: 4px 12px; font-size: 11.5px;">
-              <i class="fa-solid fa-magnifying-glass" id="icon-dash-rescan"></i> Quét Lại Máy Tính
+              <i class="fa-solid fa-magnifying-glass" id="icon-dash-rescan"></i> Kiểm tra lại
             </button>
           </div>
 
           <div class="apps-horizontal-grid">
             
             <!-- STUDY -->
-            <div class="app-card">
+            <div class="app-card" style="max-width: 520px;">
               <div>
                 <div class="app-header-box">
                   <div class="app-icon-wrap study">
@@ -1103,65 +1107,17 @@
                       <span class="app-name">MHEnt. Study</span>
                       <span class="app-tag" id="dash-badge-study" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3);">Phiên Bản Web</span>
                     </div>
-                    <div class="app-desc">Khám phá Vũ Trụ Ngôn Ngữ (Anh, Nhật, Hàn, Trung), luyện thẻ 3D, nghe nhạc Karaoke Song ngữ trực quan.</div>
+                    <div class="app-desc">Học từ vựng tiếng Anh, Nhật, Hàn, Trung qua Flashcard 3D và nghe nhạc song ngữ.</div>
                   </div>
                 </div>
               </div>
               <div class="app-card-footer" style="display: flex; gap: 8px;">
                 <button class="btn-launch study" id="btn-dash-launch-study" style="flex: 1;">
-                  <i class="fa-solid fa-globe" id="icon-dash-study"></i>
-                  <span id="text-dash-study">Mở Study (Bản Web)</span>
+                  <i class="fa-solid fa-play" id="icon-dash-study"></i>
+                  <span id="text-dash-study">Mở MHEnt Study</span>
                 </button>
-                <button class="btn-prompt-dismiss" id="btn-dash-download-study" style="padding: 0 12px; height: 38px; border-radius: 8px; font-size: 13px; white-space: nowrap;" title="Tải bản cài đặt Desktop (.exe) từ MHEnt Apps" onclick="window.MHEntLink.openExternal('https://apps.mhentuniverse.com/study?download=true')">
-                  <i class="fa-solid fa-download"></i> Tải Desktop
-                </button>
-              </div>
-            </div>
-
-            <!-- HORIZON -->
-            <div class="app-card">
-              <div>
-                <div class="app-header-box">
-                  <div class="app-icon-wrap horizon">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i>
-                  </div>
-                  <div class="app-meta">
-                    <div class="app-title-line">
-                      <span class="app-name">MHEnt. Horizon</span>
-                      <span class="app-tag" id="dash-badge-horizon" style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3);">Sẵn Sàng (Studio)</span>
-                    </div>
-                    <div class="app-desc">Môi trường sáng tạo và Studio Trợ lý AI AISA. Tương tác giọng nói thời gian thực & Mô hình VTuber.</div>
-                  </div>
-                </div>
-              </div>
-              <div class="app-card-footer">
-                <button class="btn-launch horizon" id="btn-dash-launch-horizon">
-                  <i class="fa-solid fa-wand-sparkles" id="icon-dash-horizon"></i>
-                  <span id="text-dash-horizon">Mở Horizon Studio</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- ORBIT -->
-            <div class="app-card">
-              <div>
-                <div class="app-header-box">
-                  <div class="app-icon-wrap orbit">
-                    <i class="fa-solid fa-meteor"></i>
-                  </div>
-                  <div class="app-meta">
-                    <div class="app-title-line">
-                      <span class="app-name">AISA Orbit</span>
-                      <span class="app-tag" id="dash-badge-orbit" style="background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3);">Đã Cài Đặt (v1.0.0)</span>
-                    </div>
-                    <div class="app-desc">Trợ lý AI vũ trụ và không gian tương tác thông minh thế hệ mới thuộc Miyazaki Haruto Entertainment.</div>
-                  </div>
-                </div>
-              </div>
-              <div class="app-card-footer">
-                <button class="btn-launch orbit" id="btn-dash-launch-orbit">
-                  <i class="fa-solid fa-rocket" id="icon-dash-orbit"></i>
-                  <span id="text-dash-orbit">Mở AISA Orbit</span>
+                <button class="btn-prompt-dismiss" id="btn-dash-download-study" style="padding: 0 14px; height: 38px; border-radius: 8px; font-size: 13px; white-space: nowrap; border-color: rgba(56, 189, 248, 0.4); color: #38bdf8;" title="Tải bản cài đặt Desktop (.exe) từ MHEnt Apps" onclick="window.MHEntLink.openExternal('https://apps.mhentuniverse.com/study?download=true')">
+                  <i class="fa-solid fa-download"></i> Tải bản cài đặt
                 </button>
               </div>
             </div>
@@ -1172,20 +1128,20 @@
       </section>
 
       <!-- ====================================================
-           TAB 2: KHO ỨNG DỤNG (APPS WORKSPACE)
+           TAB 2: ỨNG DỤNG (APPS WORKSPACE)
            ==================================================== -->
       <section class="view-pane" id="view-apps">
         <div class="stage-header-row">
           <div>
             <h1 class="stage-title">
-              <i class="fa-solid fa-rocket" style="color: var(--accent);"></i>
-              Kho Ứng Dụng MHEnt Universe
+              <i class="fa-solid fa-cubes" style="color: var(--accent);"></i>
+              Ứng Dụng
             </h1>
-            <p class="stage-desc">Quản lý đường dẫn, cài đặt và mở nhanh toàn bộ ứng dụng thuộc hệ sinh thái trên máy tính</p>
+            <p class="stage-desc">Các ứng dụng bạn có thể mở và sử dụng cùng MHEnt. Link</p>
           </div>
           <div class="stage-header-actions">
             <button class="btn-prompt-dismiss" id="btn-rescan-apps-full" style="border-radius: 12px; padding: 8px 16px;">
-              <i class="fa-solid fa-arrows-rotate" id="icon-full-rescan"></i> Quét Lại Hệ Thống
+              <i class="fa-solid fa-arrows-rotate" id="icon-full-rescan"></i> Kiểm Tra Lại
             </button>
           </div>
         </div>
@@ -1193,7 +1149,7 @@
         <div class="glass-card">
           <div class="card-title-bar">
             <div class="card-title">
-              <i class="fa-solid fa-list-check"></i> Danh Sách Ứng Dụng Phát Hiện
+              <i class="fa-solid fa-list-check"></i> Danh Sách Ứng Dụng
             </div>
           </div>
 
@@ -1206,69 +1162,21 @@
               </div>
               <div style="flex: 1;">
                 <div style="display: flex; align-items: center; justify-content: space-between;">
-                  <h3 style="font-size: 17px; font-weight: 800; color: #fff;">MHEnt. Study — Vũ Trụ Học Ngoại Ngữ</h3>
+                  <h3 style="font-size: 17px; font-weight: 800; color: #fff;">MHEnt. Study</h3>
                   <span class="app-tag" id="app-status-tag-study" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3);">Phiên Bản Web</span>
                 </div>
                 <p style="font-size: 13px; color: #94a3b8; margin: 6px 0 14px 0;">
-                  Nền tảng học tập 3D song ngữ, luyện nghe tương tác, hát Karaoke hiển thị lời thời gian thực và đồng bộ Discord Rich Presence tức thì.
+                  Ứng dụng học ngoại ngữ (Anh, Nhật, Hàn, Trung) kết hợp nghe nhạc song ngữ và luyện thẻ nhớ Flashcard.
                 </p>
                 <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                   <button class="btn-launch study" id="btn-app-launch-study" style="width: auto; padding: 8px 24px;">
-                    <i class="fa-solid fa-globe"></i> Khởi Chạy
+                    <i class="fa-solid fa-play"></i> Mở ứng dụng
                   </button>
                   <button class="btn-prompt-dismiss" onclick="window.MHEntLink.openExternal('https://study.mhentuniverse.com')">
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Mở Web
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Mở trên Web
                   </button>
                   <button class="btn-prompt-dismiss" id="btn-app-download-study" onclick="window.MHEntLink.openExternal('https://apps.mhentuniverse.com/study?download=true')" style="border-color: rgba(56, 189, 248, 0.4); color: #38bdf8;">
-                    <i class="fa-solid fa-download"></i> Tải Bản Desktop
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- HORIZON DETAIL -->
-            <div class="stat-mini-card" style="padding: 20px; align-items: flex-start;">
-              <div class="app-icon-wrap horizon" style="width: 56px; height: 56px; font-size: 26px;">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-              </div>
-              <div style="flex: 1;">
-                <div style="display: flex; align-items: center; justify-content: space-between;">
-                  <h3 style="font-size: 17px; font-weight: 800; color: #fff;">MHEnt. Horizon — Studio Trợ Lý & Sáng Tạo</h3>
-                  <span class="app-tag" id="app-status-tag-horizon" style="background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3);">Sẵn Sàng (Studio)</span>
-                </div>
-                <p style="font-size: 13px; color: #94a3b8; margin: 6px 0 14px 0;">
-                  Môi trường làm việc AI Studio, điều khiển tương tác mô hình VTuber 2D/3D và trợ lý trí tuệ nhân tạo AISA hỗ trợ sáng tạo nội dung.
-                </p>
-                <div style="display: flex; gap: 10px;">
-                  <button class="btn-launch horizon" id="btn-app-launch-horizon" style="width: auto; padding: 8px 24px;">
-                    <i class="fa-solid fa-wand-sparkles"></i> Khởi Chạy Horizon
-                  </button>
-                  <button class="btn-prompt-dismiss" onclick="window.MHEntLink.openExternal('https://www.mhentuniverse.com')">
-                    Trang Chủ MHEnt
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- ORBIT DETAIL -->
-            <div class="stat-mini-card" style="padding: 20px; align-items: flex-start;">
-              <div class="app-icon-wrap orbit" style="width: 56px; height: 56px; font-size: 26px;">
-                <i class="fa-solid fa-meteor"></i>
-              </div>
-              <div style="flex: 1;">
-                <div style="display: flex; align-items: center; justify-content: space-between;">
-                  <h3 style="font-size: 17px; font-weight: 800; color: #fff;">AISA Orbit — Trợ Lý AI Vũ Trụ</h3>
-                  <span class="app-tag" id="app-status-tag-orbit" style="background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3);">Đã Cài Đặt (v1.0.0)</span>
-                </div>
-                <p style="font-size: 13px; color: #94a3b8; margin: 6px 0 14px 0;">
-                  Ứng dụng Desktop tương tác AI thời gian thực, quản lý không gian làm việc và đồng hành thông minh cho các nhà sáng tạo trong vũ trụ MHEnt.
-                </p>
-                <div style="display: flex; gap: 10px;">
-                  <button class="btn-launch orbit" id="btn-app-launch-orbit" style="width: auto; padding: 8px 24px;">
-                    <i class="fa-solid fa-rocket"></i> Khởi Chạy Orbit
-                  </button>
-                  <button class="btn-prompt-dismiss" onclick="window.MHEntLink.openExternal('https://www.mhentuniverse.com')">
-                    Tìm hiểu thêm
+                    <i class="fa-solid fa-download"></i> Tải bản cài đặt
                   </button>
                 </div>
               </div>
@@ -1279,20 +1187,20 @@
       </section>
 
       <!-- ====================================================
-           TAB 3: DISCORD HUB
+           TAB 3: KẾT NỐI DISCORD
            ==================================================== -->
       <section class="view-pane" id="view-discord">
         <div class="stage-header-row">
           <div>
             <h1 class="stage-title">
               <i class="fa-brands fa-discord" style="color: #818cf8;"></i>
-              Cầu Nối Discord Rich Presence
+              Kết Nối Discord
             </h1>
-            <p class="stage-desc">Quản lý giao thức IPC kết nối tới Discord Desktop Client & hiển thị hoạt động người dùng</p>
+            <p class="stage-desc">Tự động hiển thị bài học hoặc bài hát bạn đang nghe lên hồ sơ cá nhân Discord</p>
           </div>
           <div class="stage-header-actions">
             <button class="btn-prompt-dismiss" id="btn-discord-tab-clear" style="border-radius: 12px; padding: 8px 16px; color: #f87171; border-color: rgba(239, 68, 68, 0.3);">
-              <i class="fa-solid fa-broom"></i> Xóa Hoạt Động Hiện Tại
+              <i class="fa-solid fa-eye-slash"></i> Tắt Hiển Thị Hiện Tại
             </button>
           </div>
         </div>
@@ -1303,7 +1211,7 @@
           <div class="glass-card" style="margin-bottom: 0;">
             <div class="card-title-bar">
               <div class="card-title">
-                <i class="fa-solid fa-circle-nodes"></i> Trạng Thái Kết Nối Discord
+                <i class="fa-solid fa-circle-nodes"></i> Thông Tin Kết Nối
               </div>
             </div>
 
@@ -1311,34 +1219,34 @@
               <div class="stat-mini-card">
                 <div class="stat-icon purple"><i class="fa-brands fa-discord"></i></div>
                 <div class="stat-text">
-                  <div class="stat-label">Discord Client Đang Mở</div>
+                  <div class="stat-label">Tài Khoản Discord</div>
                   <div class="stat-val" id="discord-client-user">Đang kiểm tra...</div>
                 </div>
               </div>
 
               <div class="stat-mini-card">
-                <div class="stat-icon blue"><i class="fa-solid fa-key"></i></div>
+                <div class="stat-icon blue"><i class="fa-solid fa-globe"></i></div>
                 <div class="stat-text">
-                  <div class="stat-label">Application Client ID</div>
-                  <div class="stat-val">1570699759319126037 (MHEnt. Universe)</div>
+                  <div class="stat-label">Ứng Dụng Hiển Thị</div>
+                  <div class="stat-val">MHEnt. Universe</div>
                 </div>
               </div>
 
               <div class="stat-mini-card">
-                <div class="stat-icon green"><i class="fa-solid fa-shield-halved"></i></div>
+                <div class="stat-icon green"><i class="fa-solid fa-user-check"></i></div>
                 <div class="stat-text">
-                  <div class="stat-label">Trạng Thái Liên Kết MHEnt ID</div>
+                  <div class="stat-label">Tài Khoản MHEnt</div>
                   <div class="stat-val" id="discord-link-full-status">Đang kiểm tra...</div>
                 </div>
               </div>
             </div>
 
             <div style="padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.05);">
-              <h4 style="font-size: 14px; font-weight: 800; color: #fff; margin-bottom: 6px;">Quy Tắc Quản Lý Hiện Diện (Spotify-Style):</h4>
-              <p style="font-size: 12.5px; color: #94a3b8; line-height: 1.5;">
-                • Chỉ hiển thị khi bạn đang thực sự phát nhạc hoặc học tập trên Web & Apps.<br>
-                • Tự động xóa sạch tức thì khi bạn bấm Pause, đóng trình duyệt hoặc tắt ứng dụng.<br>
-                • Không để lại bóng mờ (zombie presence) khi bạn không sử dụng.
+              <h4 style="font-size: 14px; font-weight: 800; color: #fff; margin-bottom: 6px;">Cách hoạt động:</h4>
+              <p style="font-size: 12.5px; color: #94a3b8; line-height: 1.6;">
+                • Tự động hiển thị khi bạn đang nghe nhạc hoặc học bài trên MHEnt.<br>
+                • Tự động tắt ngay khi bạn tạm dừng hoặc đóng ứng dụng/trình duyệt.<br>
+                • Hoàn toàn tự động, bạn không cần cài đặt gì thêm.
               </p>
             </div>
           </div>
@@ -1346,7 +1254,7 @@
           <!-- RIGHT COLUMN: DISCORD PROFILE SIMULATOR -->
           <div style="display: flex; flex-direction: column; gap: 14px; align-items: center;">
             <div style="font-size: 12px; font-weight: 800; text-transform: uppercase; color: #64748b; letter-spacing: 0.6px; width: 100%; text-align: left;">
-              Mô Phỏng Thẻ Discord Của Bạn
+              Xem trước trên Discord
             </div>
 
             <div class="discord-profile-preview">
@@ -1394,24 +1302,24 @@
         <div class="stage-header-row">
           <div>
             <h1 class="stage-title">
-              <i class="fa-solid fa-sliders" style="color: var(--accent);"></i>
-              Cài Đặt Hệ Thống
+              <i class="fa-solid fa-gear" style="color: var(--accent);"></i>
+              Cài Đặt
             </h1>
-            <p class="stage-desc">Tùy chỉnh hành vi khởi động, thu nhỏ khay hệ thống và thông số kết nối</p>
+            <p class="stage-desc">Tùy chỉnh cách MHEnt. Link hoạt động trên máy tính của bạn</p>
           </div>
         </div>
 
         <div class="glass-card">
           <div class="card-title-bar">
             <div class="card-title">
-              <i class="fa-solid fa-gear"></i> Hành Vi Ứng Dụng & Windows
+              <i class="fa-solid fa-sliders"></i> Tùy Chọn Chung
             </div>
           </div>
 
           <div class="setting-item-row">
             <div class="setting-info">
-              <div class="setting-title">Khởi động cùng Windows (Chạy ngầm ở Khay Hệ Thống)</div>
-              <div class="setting-desc">Tự động khởi động dưới nền góc đồng hồ khi bạn bật máy để duy trì cầu nối Discord cho Web & Apps mà không mở bung cửa sổ.</div>
+              <div class="setting-title">Khởi động cùng máy tính</div>
+              <div class="setting-desc">Tự động chạy ngầm ở góc đồng hồ khi bật máy để luôn sẵn sàng kết nối Discord.</div>
             </div>
             <label class="switch">
               <input type="checkbox" id="toggle-startup">
@@ -1421,38 +1329,26 @@
 
           <div class="setting-item-row">
             <div class="setting-info">
-              <div class="setting-title">Thu nhỏ xuống Khay Hệ Thống khi bấm nút Đóng (✕)</div>
-              <div class="setting-desc">Giữ MHEnt. Link luôn chạy ngầm để tiếp tục duy trì kết nối Discord thay vì thoát hẳn ứng dụng.</div>
+              <div class="setting-title">Ẩn xuống góc màn hình khi bấm nút Đóng ()</div>
+              <div class="setting-desc">Ứng dụng sẽ thu nhỏ xuống khay hệ thống thay vì tắt hẳn để giữ kết nối liên tục.</div>
             </div>
             <label class="switch">
               <input type="checkbox" checked disabled>
               <span class="slider"></span>
             </label>
           </div>
-
-          <div class="setting-item-row">
-            <div class="setting-info">
-              <div class="setting-title">Cổng Giao Thức Cầu Nối Cục Bộ (Local Bridge Port)</div>
-              <div class="setting-desc">Cổng HTTP & WebSocket lắng nghe yêu cầu cập nhật Rich Presence từ trình duyệt web.</div>
-            </div>
-            <div style="font-size: 13px; font-weight: 800; color: var(--accent); background: rgba(56, 189, 248, 0.1); padding: 6px 14px; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.25);">
-              Port 14128 (Mặc Định)
-            </div>
-          </div>
         </div>
 
         <div class="glass-card">
           <div class="card-title-bar">
             <div class="card-title">
-              <i class="fa-solid fa-shield"></i> Thông Tin Ứng Dụng & Bản Quyền
+              <i class="fa-solid fa-circle-info"></i> Thông Tin Ứng Dụng
             </div>
           </div>
 
           <div style="font-size: 13px; color: #94a3b8; line-height: 1.6;">
-            <strong>MHEnt. Link — Universe Hub & Discord Bridge</strong><br>
-            Phiên bản: <strong>v1.0.0 (Native Frameless Shell)</strong><br>
-            Bản quyền thuộc về © 2026 <strong>Miyazaki Haruto Entertainment Co., Ltd.</strong><br>
-            Dự án: <em>Project MHEnt. Universe</em> • Mọi quyền được bảo lưu.
+            <strong>MHEnt. Link</strong> — Phiên bản 1.0.0<br>
+            Bản quyền thuộc về © 2026 <strong>Miyazaki Haruto Entertainment Co., Ltd.</strong>
           </div>
         </div>
 
@@ -1490,58 +1386,53 @@
       if (btnWinMin) btnWinMin.onclick = () => window.MHEntLink.minimizeWindow();
       if (btnWinClose) btnWinClose.onclick = () => window.MHEntLink.closeWindow();
       if (btnWinMax) {
-        btnWinMax.onclick = () => window.MHEntLink.maximizeWindow();
-      }
-
-      if (window.MHEntLink.onMaximizedChange) {
-        window.MHEntLink.onMaximizedChange((isMax) => {
+        btnWinMax.onclick = async () => {
+          const isMax = await window.MHEntLink.maximizeWindow();
           if (iconWinMax) {
-            iconWinMax.className = isMax ? 'fa-regular fa-clone' : 'fa-regular fa-square';
+            iconWinMax.className = isMax ? 'fa-regular fa-window-restore' : 'fa-regular fa-square';
           }
-        });
+        };
       }
 
-      // 2. TẢI TRẠNG THÁI BAN ĐẦU
-      try {
-        latestStatus = await window.MHEntLink.getStatus();
-        renderStatus(latestStatus);
-
-        window.MHEntLink.onStatusChange((data) => {
-          latestStatus = data;
-          renderStatus(data);
-        });
-
-        // Khởi động cùng Windows toggle
-        const startupToggle = document.getElementById('toggle-startup');
-        if (startupToggle && latestStatus && latestStatus.loginSettings) {
-          startupToggle.checked = Boolean(latestStatus.loginSettings.openAtLogin);
-          startupToggle.addEventListener('change', async () => {
-            await window.MHEntLink.setLoginSettings({ openAtLogin: startupToggle.checked });
-          });
-        }
-      } catch (err) {
-        console.error('[MHEnt Link Status Error]:', err);
+      // 2. TOGGLE KHỞI ĐỘNG CÙNG WINDOWS
+      const toggleStartup = document.getElementById('toggle-startup');
+      if (toggleStartup) {
+        toggleStartup.onchange = async () => {
+          const res = await window.MHEntLink.setStartup(toggleStartup.checked);
+          if (res && res.error) {
+            alert('Không thể cập nhật cấu hình khởi động: ' + res.error);
+            toggleStartup.checked = !toggleStartup.checked;
+          }
+        };
       }
 
-      // 3. CÁC NÚT KHỞI CHẠY APP
-      const setupLaunch = (btnId, key) => {
+      // 3. KHỞI CHẠY ỨNG DỤNG TỪ CARD
+      const bindLaunch = (btnId, key) => {
         const btn = document.getElementById(btnId);
         if (btn) {
           btn.onclick = async () => {
-            const res = await window.MHEntLink.launchApp(key);
-            if (res && !res.success && res.message) alert(res.message);
+            btn.style.opacity = '0.6';
+            btn.style.pointerEvents = 'none';
+            try {
+              const res = await window.MHEntLink.launchApp(key);
+              if (!res.success && res.error) {
+                alert('Không thể mở ứng dụng: ' + res.error);
+              }
+            } catch (err) {
+              alert('Lỗi: ' + err.message);
+            } finally {
+              setTimeout(() => {
+                btn.style.opacity = '1';
+                btn.style.pointerEvents = 'auto';
+              }, 1200);
+            }
           };
         }
       };
+      bindLaunch('btn-dash-launch-study', 'study');
+      bindLaunch('btn-app-launch-study', 'study');
 
-      setupLaunch('btn-dash-launch-study', 'study');
-      setupLaunch('btn-app-launch-study', 'study');
-      setupLaunch('btn-dash-launch-horizon', 'horizon');
-      setupLaunch('btn-app-launch-horizon', 'horizon');
-      setupLaunch('btn-dash-launch-orbit', 'orbit');
-      setupLaunch('btn-app-launch-orbit', 'orbit');
-
-      // 4. QUÉT LẠI APP
+      // 4. QUÉT LẠI DANH SÁCH ỨNG DỤNG
       const setupRescan = (btnId, iconId) => {
         const btn = document.getElementById(btnId);
         const icon = document.getElementById(iconId);
@@ -1583,7 +1474,7 @@
       // 6. XÓA DISCORD ACTIVITY
       const handleClearDiscord = async () => {
         await window.MHEntLink.clearDiscordActivity();
-        alert('Đã xóa sạch Activity trên Discord!');
+        alert('Đã tắt trạng thái hiển thị trên Discord!');
       };
       const btnQuickClear = document.getElementById('btn-quick-clear-discord');
       if (btnQuickClear) btnQuickClear.onclick = handleClearDiscord;
@@ -1626,7 +1517,7 @@
           tbDiscord.style.background = 'rgba(239, 68, 68, 0.12)';
           tbDiscord.style.color = '#f87171';
           tbDiscord.style.border = '1px solid rgba(239, 68, 68, 0.3)';
-          tbDiscord.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Discord: Ngắt kết nối`;
+          tbDiscord.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Discord: Chưa kết nối`;
         }
 
         // B. BANNER GỢI Ý
@@ -1642,17 +1533,22 @@
         }
 
         // C. STATS MINI CARDS
+        const statPort = document.getElementById('stat-port');
+        if (statPort) {
+          statPort.textContent = (data.serverPort && !data.portBusy) ? 'Đang hoạt động tốt' : 'Đang khởi động';
+        }
+
         const statDiscord = document.getElementById('stat-discord');
         if (statDiscord) {
           statDiscord.textContent = hasDiscordDesktop 
-            ? `@${data.discord.user.username}` 
+            ? (data.discord.user.global_name || `@${data.discord.user.username}`) 
             : 'Chưa mở Discord';
         }
 
         const statProfile = document.getElementById('stat-profile');
         if (statProfile) {
           statProfile.textContent = hasMHEntAccount 
-            ? (data.profile.displayName || 'Đã Xác Thực') 
+            ? (data.profile.displayName || 'Đã Đăng Nhập') 
             : 'Chưa Đăng Nhập';
         }
 
@@ -1663,22 +1559,22 @@
         const userBtnAction = document.getElementById('btn-user-action');
 
         if (hasMHEntAccount) {
-          userNameEl.textContent = data.profile.displayName || 'Thành Viên MHEnt';
+          userNameEl.textContent = data.profile.displayName || 'Tài khoản MHEnt';
           if (data.profile.photoURL) userAvatarEl.src = data.profile.photoURL;
           const isAdmin = (data.profile.role || 'user').toUpperCase() === 'ADMIN';
-          userRoleEl.textContent = isAdmin ? 'Quản Trị Viên' : 'Thành Viên MHEnt ID';
+          userRoleEl.textContent = isAdmin ? 'Quản Trị Viên' : 'Tài khoản MHEnt';
 
-          userBtnAction.title = 'Đăng xuất MHEnt ID';
+          userBtnAction.title = 'Đăng xuất';
           userBtnAction.innerHTML = '<i class="fa-solid fa-arrow-right-from-bracket"></i>';
           userBtnAction.onclick = async () => {
-            if (confirm('Bạn có muốn đăng xuất tài khoản MHEnt ID khỏi thiết bị này?')) {
+            if (confirm('Bạn có muốn đăng xuất tài khoản MHEnt khỏi ứng dụng này?')) {
               await window.MHEntLink.logoutProfile();
             }
           };
         } else {
           userNameEl.textContent = 'Chưa Đăng Nhập';
           userAvatarEl.src = 'assets/icon-logo.png';
-          userRoleEl.textContent = 'Bấm để đăng nhập ID';
+          userRoleEl.textContent = 'Bấm để đăng nhập';
 
           userBtnAction.title = 'Đăng nhập MHEnt ID';
           userBtnAction.innerHTML = '<i class="fa-solid fa-key" style="color: var(--accent);"></i>';
@@ -1723,16 +1619,16 @@
           }
 
           discLinkStatus.textContent = latestStatus && latestStatus.profile && latestStatus.profile.discord 
-            ? 'Đã Liên Kết Với MHEnt Universe ID' 
-            : 'Chưa Liên Kết (Sẵn Sàng Ghép Nối)';
+            ? 'Đã liên kết tài khoản MHEnt' 
+            : 'Chưa liên kết tài khoản MHEnt';
 
           if (discordData.currentActivity) {
             const act = discordData.currentActivity;
-            eyebrowEl.textContent = `ĐANG PHÁT: ${act.name || 'MHEnt. Universe'}`;
-            titleEl.textContent = act.details || 'Đang hoạt động trong Vũ Trụ MHEnt';
-            subEl.textContent = act.state || 'Chi tiết hoạt động';
+            eyebrowEl.textContent = `ĐANG PHÁT TRÊN DISCORD`;
+            titleEl.textContent = act.details || act.name || 'Đang mở MHEnt';
+            subEl.textContent = act.state || 'Chi tiết bài học hoặc bài hát';
 
-            simTrackTitle.textContent = act.details || 'Hoạt động';
+            simTrackTitle.textContent = act.details || act.name || 'Hoạt động';
             simTrackSub.textContent = act.state || 'MHEnt Universe';
 
             if (act.assets && act.assets.large_image) {
@@ -1749,21 +1645,21 @@
               iconEl.style.display = 'block';
             }
           } else {
-            eyebrowEl.textContent = 'DISCORD RICH PRESENCE (ZERO-IDLE)';
-            titleEl.textContent = 'Đang chờ tín hiệu phát nhạc hoặc học tập...';
-            subEl.textContent = 'Spotify-Style: Tự động phát khi bạn sử dụng Web/Apps và xóa sạch tức thì khi dừng.';
+            eyebrowEl.textContent = 'TRẠNG THÁI HIỂN THỊ TRÊN DISCORD';
+            titleEl.textContent = 'Chưa có hoạt động nào đang phát';
+            subEl.textContent = 'Khi bạn học bài hoặc nghe nhạc trên MHEnt, trạng thái sẽ xuất hiện tại đây và trên Discord.';
             coverEl.style.display = 'none';
             iconEl.style.display = 'block';
 
-            simTrackTitle.textContent = 'Đang nghỉ ngơi (Zero-Idle)';
-            simTrackSub.textContent = 'Không có hoạt động nền làm phiền';
+            simTrackTitle.textContent = 'Chưa có hoạt động';
+            simTrackSub.textContent = 'Sẵn sàng khi bạn sử dụng web hoặc ứng dụng';
           }
         } else {
-          discClientUser.textContent = 'Chưa phát hiện Discord Desktop';
+          discClientUser.textContent = 'Chưa mở Discord trên máy tính';
           discLinkStatus.textContent = 'Chờ kết nối Discord';
           eyebrowEl.textContent = 'DISCORD CHƯA KẾT NỐI';
-          titleEl.textContent = 'Hãy mở ứng dụng Discord Desktop trên máy tính';
-          subEl.textContent = 'MHEnt. Link sẽ tự động nhận diện Pipe cục bộ ngay khi Discord khởi động.';
+          titleEl.textContent = 'Hãy mở Discord trên máy tính của bạn';
+          subEl.textContent = 'MHEnt. Link sẽ tự động nhận diện và kết nối ngay khi bạn bật Discord.';
           coverEl.style.display = 'none';
           iconEl.style.display = 'block';
         }
@@ -1771,7 +1667,7 @@
 
       function renderApps(apps) {
         if (!apps) return;
-        ['study', 'horizon', 'orbit'].forEach(key => {
+        ['study'].forEach(key => {
           const appData = apps[key];
           if (!appData) return;
 
@@ -1784,16 +1680,31 @@
           // Full apps tab tags
           const fullTag = document.getElementById(`app-status-tag-${key}`);
 
-          const badgeText = appData.statusText || (appData.installed ? 'Đã Cài Đặt' : (appData.isWeb ? 'Bản Web' : 'Chưa cài'));
+          const badgeText = appData.statusText || (appData.installed ? 'Đã cài đặt' : (appData.isWeb ? 'Bản Web' : 'Chưa cài đặt'));
           if (dashBadge) {
             dashBadge.textContent = badgeText;
             if (appData.installed) {
               dashBadge.style.background = 'rgba(34, 197, 94, 0.15)';
               dashBadge.style.color = '#4ade80';
               dashBadge.style.border = '1px solid rgba(34, 197, 94, 0.3)';
+            } else {
+              dashBadge.style.background = 'rgba(56, 189, 248, 0.15)';
+              dashBadge.style.color = '#38bdf8';
+              dashBadge.style.border = '1px solid rgba(56, 189, 248, 0.3)';
             }
           }
-          if (fullTag) fullTag.textContent = badgeText;
+          if (fullTag) {
+            fullTag.textContent = badgeText;
+            if (appData.installed) {
+              fullTag.style.background = 'rgba(34, 197, 94, 0.15)';
+              fullTag.style.color = '#4ade80';
+              fullTag.style.border = '1px solid rgba(34, 197, 94, 0.3)';
+            } else {
+              fullTag.style.background = 'rgba(56, 189, 248, 0.15)';
+              fullTag.style.color = '#38bdf8';
+              fullTag.style.border = '1px solid rgba(56, 189, 248, 0.3)';
+            }
+          }
 
           if (downloadBtn) {
             downloadBtn.style.display = appData.installed ? 'none' : 'inline-flex';
@@ -1806,6 +1717,24 @@
         });
       }
 
+      // 9. LẮNG NGHE SỰ KIỆN TỪ MAIN PROCESS
+      if (window.MHEntLink && window.MHEntLink.onStatusUpdate) {
+        window.MHEntLink.onStatusUpdate((status) => {
+          latestStatus = status;
+          renderStatus(status);
+        });
+      }
+
+      // Khởi tạo trạng thái lần đầu
+      try {
+        latestStatus = await window.MHEntLink.getStatus();
+        renderStatus(latestStatus);
+        if (toggleStartup && latestStatus && latestStatus.loginSettings) {
+          toggleStartup.checked = latestStatus.loginSettings.openAtLogin;
+        }
+      } catch (err) {
+        console.error('Không thể nạp trạng thái ban đầu:', err);
+      }
     })();
   </script>
 </body>

@@ -25,7 +25,7 @@
   const LANG_NAME = C.langName || '';
   const BACK_URL = C.backUrl || `/${LANG}/practice/index.html`;
   const MODE_TITLE = C.modeTitle || 'Quiz Tổng Hợp';
-  const MODE_ICON = C.modeIcon || '🎯';
+  const MODE_ICON = C.modeIcon || '';
 
   const ALL_TYPES = [
     'mcq_meaning_word', 'mcq_word_meaning',
@@ -36,14 +36,14 @@
   const USE_TYPES = (C.types && C.types.length) ? C.types : ALL_TYPES;
 
   const TYPE_LABELS = {
-    mcq_meaning_word: '🎯 Nghĩa→Từ',
-    mcq_word_meaning: '🎯 Từ→Nghĩa',
-    mcq_listening: '🔊 Nghe→Chọn',
-    mcq_fill: '📝 Điền từ',
-    mcq_word_form: '👨‍👩‍👧 Dạng từ (Word Form)',
-    type_meaning: '✍️ Nghĩa→Gõ',
-    type_listening: '🔊 Nghe→Gõ',
-    scramble: '🔀 Scramble',
+    mcq_meaning_word: ' Nghĩa→Từ',
+    mcq_word_meaning: ' Từ→Nghĩa',
+    mcq_listening: ' Nghe→Chọn',
+    mcq_fill: ' Điền từ',
+    mcq_word_form: '‍‍ Dạng từ (Word Form)',
+    type_meaning: ' Nghĩa→Gõ',
+    type_listening: ' Nghe→Gõ',
+    scramble: ' Scramble',
   };
 
   /* ── POS & Word Family Helpers ───────────────────────────────────── */
@@ -233,6 +233,112 @@
     @keyframes qeShake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
     @media(max-width:540px){ .qe-options{grid-template-columns:1fr} .qe-word-display{font-size:2.2rem} }
 
+    /* ══════════════════════════════════════════════════════════════
+       V3 BRAND SKIN — bảng màu / typography MHEnt. Study
+       Chỉ đổi màu sắc, bo góc, font, trạng thái hover — không đổi layout.
+       ══════════════════════════════════════════════════════════════ */
+    html { --qa: #4f56e0 !important; --qa-rgb: 79,86,224 !important; }
+    html.dark-mode { --qa: #a9b4ff !important; --qa-rgb: 169,180,255 !important; }
+
+    .qe-main { max-width: 860px !important; padding: 26px 22px 120px !important; }
+
+    .qe-hud { background: var(--surface) !important; border-bottom: 1px solid var(--line) !important; backdrop-filter: none !important; padding: 10px 22px !important; }
+    .qe-hud-prog { height: 4px !important; background: var(--paper-2) !important; border: 0 !important; }
+    .qe-hud-prog-fill { background: var(--brand-gradient-line) !important; }
+    .qe-hud-stat { font-family: var(--font-sans) !important; font-size: 12.5px !important; font-weight: 500 !important; color: var(--ink-muted) !important; }
+    .qe-hud-stat .v { font-family: var(--font-serif) !important; font-size: 15px !important; font-weight: 600 !important; color: var(--ink) !important; }
+    .qe-combo { background: var(--accent-soft) !important; border: 1px solid var(--accent-line) !important; color: var(--accent) !important; font-family: var(--font-sans) !important; font-weight: 500 !important; }
+    .qe-combo.hot { background: var(--pink-soft) !important; border-color: var(--pink) !important; color: var(--pink-deep) !important; }
+    .qe-timer-track { stroke: var(--line) !important; }
+    .qe-timer-arc { stroke: var(--accent) !important; }
+    .qe-timer-num { font-family: var(--font-serif) !important; font-size: 12.5px !important; font-weight: 600 !important; color: var(--ink) !important; }
+
+    .qe-card, .qe-setting-box { background: var(--surface) !important; border: 1px solid var(--line) !important; border-radius: var(--r-md) !important; box-shadow: none !important; }
+    .qe-card { padding: 26px !important; }
+    .qe-card::before { height: 2px !important; background: var(--brand-gradient-line) !important; }
+    .qe-start-hero { background: var(--brand-gradient-soft) !important; border: 1px solid var(--accent-line) !important; border-radius: var(--r-md) !important; text-align: left !important; padding: 26px !important; }
+    .qe-start-hero h1 { font-family: var(--font-serif) !important; font-size: clamp(24px, 3vw, 30px) !important; font-weight: 600 !important; letter-spacing: -.012em !important; line-height: 1.25 !important; margin: 6px 0 10px !important; }
+    .qe-start-hero p { font-family: var(--font-sans) !important; font-size: 14px !important; font-weight: 400 !important; color: var(--ink-muted) !important; max-width: 62ch !important; margin: 0 !important; line-height: 1.65 !important; }
+
+    .qe-setting-lbl { font-family: var(--font-sans) !important; font-size: 11px !important; font-weight: 600 !important; letter-spacing: .12em !important; text-transform: uppercase !important; color: var(--ink-faint) !important; }
+    .qe-select { border: 1px solid var(--line) !important; border-radius: var(--r-sm) !important; background: var(--surface) !important; color: var(--ink) !important; font-family: var(--font-sans) !important; font-size: 13.5px !important; font-weight: 500 !important; padding: 9px 11px !important; }
+    .qe-select:focus { outline: 2px solid var(--accent) !important; outline-offset: 1px; }
+    .qe-mode-chip { background: var(--paper) !important; border: 1px solid var(--line) !important; border-radius: var(--r-xs) !important; font-family: var(--font-sans) !important; font-size: 12.5px !important; font-weight: 500 !important; color: var(--ink-muted) !important; padding: 9px 11px !important; }
+    .qe-btn-start { background: var(--brand-gradient) !important; border-radius: var(--r-sm) !important; font-family: var(--font-sans) !important; font-size: 15px !important; font-weight: 500 !important; padding: 14px !important; letter-spacing: .01em !important; }
+    .qe-btn-start:hover { transform: none !important; opacity: .95 !important; }
+
+    .qe-tools-bar { gap: 8px !important; }
+    .qe-tool-btn { border: 1px solid var(--line) !important; border-radius: var(--r-sm) !important; background: var(--surface) !important; color: var(--ink-muted) !important; font-family: var(--font-sans) !important; font-size: 12.5px !important; font-weight: 500 !important; padding: 8px 14px !important; box-shadow: none !important; }
+    .qe-tool-btn:hover:not(:disabled) { border-color: var(--accent) !important; color: var(--accent) !important; background: var(--accent-soft) !important; transform: none !important; box-shadow: none !important; }
+    .qe-tool-btn:active:not(:disabled) { transform: none !important; }
+    .qe-tool-badge { background: var(--accent-soft) !important; color: var(--accent) !important; font-family: var(--font-sans) !important; font-size: 11px !important; font-weight: 600 !important; }
+    .qe-tool-kbd, .qe-kbd { background: var(--paper) !important; border: 1px solid var(--line) !important; border-radius: var(--r-xs) !important; color: var(--ink-faint) !important; font-family: var(--font-mono) !important; font-size: 10.5px !important; font-weight: 500 !important; }
+    .qe-kbd-hint { font-family: var(--font-sans) !important; font-size: 12px !important; color: var(--ink-faint) !important; }
+
+    .qe-hint-box { background: var(--paper) !important; border: 1px dashed var(--accent-line) !important; border-radius: var(--r-sm) !important; }
+    .qe-hint-badge-hdr { color: var(--accent) !important; font-family: var(--font-sans) !important; font-size: 10.5px !important; font-weight: 600 !important; letter-spacing: .12em !important; }
+    .qe-hint-content { font-family: var(--font-sans) !important; font-size: 14.5px !important; font-weight: 500 !important; color: var(--ink) !important; }
+    .qe-hint-dashes { color: var(--accent) !important; font-family: var(--font-mono) !important; font-size: 22px !important; font-weight: 500 !important; letter-spacing: 6px !important; }
+
+    .qe-type-badge { background: var(--accent-soft) !important; color: var(--accent) !important; border: 1px solid var(--accent-line) !important; font-family: var(--font-sans) !important; font-size: 10.5px !important; font-weight: 600 !important; letter-spacing: .1em !important; padding: 3px 9px !important; }
+    .qe-type-hint { font-family: var(--font-sans) !important; font-size: 12.5px !important; color: var(--ink-faint) !important; }
+    .qe-word-display { font-family: var(--font-serif) !important; font-size: 2.5rem !important; font-weight: 600 !important; color: var(--ink) !important; letter-spacing: -.01em !important; }
+    .qe-word-display.is-sentence { font-weight: 500 !important; }
+    .qe-word-cell { font-family: var(--font-serif) !important; }
+    .qe-blank-fill { border-bottom: 2px solid var(--accent) !important; background: var(--accent-soft) !important; color: var(--accent) !important; font-weight: 600 !important; animation: none !important; box-shadow: none !important; }
+    .qe-blank-pos, .qe-pos-pill, .qe-table-pos-pill { background: var(--accent-soft) !important; color: var(--accent) !important; border: 1px solid var(--accent-line) !important; font-family: var(--font-sans) !important; font-weight: 500 !important; }
+    .qe-phonetic { color: var(--accent) !important; font-family: var(--font-sans) !important; font-size: 14px !important; font-weight: 500 !important; }
+    .qe-context { font-family: var(--font-sans) !important; font-size: 13.5px !important; color: var(--ink-muted) !important; }
+    .qe-context strong { color: var(--accent) !important; font-weight: 600 !important; }
+    .qe-mini-listen, .qe-listen-btn { background: var(--accent-soft) !important; border: 1px solid var(--accent-line) !important; color: var(--accent) !important; font-family: var(--font-sans) !important; font-weight: 500 !important; }
+    .qe-listen-btn:hover, .qe-mini-listen:hover { background: var(--accent-soft) !important; transform: none !important; box-shadow: none !important; }
+
+    .qe-opt { border: 1px solid var(--line) !important; border-radius: var(--r-sm) !important; background: var(--surface) !important; color: var(--ink) !important; font-family: var(--font-sans) !important; font-size: 14px !important; font-weight: 500 !important; padding: 13px 15px !important; }
+    .qe-opt:hover:not(:disabled) { border-color: var(--accent) !important; background: var(--accent-soft) !important; transform: none !important; box-shadow: none !important; }
+    .qe-opt-key { border-radius: var(--r-xs) !important; background: var(--paper) !important; border: 1px solid var(--line) !important; color: var(--ink-faint) !important; font-family: var(--font-mono) !important; font-size: 11.5px !important; font-weight: 500 !important; }
+    .qe-opt:hover:not(:disabled) .qe-opt-key { background: var(--accent-soft) !important; color: var(--accent) !important; }
+    .qe-opt.correct { border-color: #1c9a73 !important; background: rgba(28, 154, 115, .1) !important; color: #14785a !important; }
+    .qe-opt.correct .qe-opt-key { background: rgba(28, 154, 115, .16) !important; color: #14785a !important; }
+    .qe-opt.wrong { border-color: var(--danger) !important; background: rgba(200, 69, 47, .08) !important; color: var(--danger) !important; }
+    .qe-opt.wrong .qe-opt-key { background: rgba(200, 69, 47, .14) !important; color: var(--danger) !important; }
+
+    .qe-type-input { background: var(--surface) !important; border: 1px solid var(--line) !important; border-radius: var(--r-sm) !important; color: var(--ink) !important; font-family: var(--font-sans) !important; font-size: 16px !important; font-weight: 500 !important; }
+    .qe-type-input:focus { outline: 2px solid var(--accent) !important; outline-offset: 1px; border-color: var(--accent) !important; }
+    .qe-type-submit, .qe-scr-submit { background: var(--brand-gradient) !important; border: 0 !important; border-radius: var(--r-sm) !important; color: #fff !important; font-family: var(--font-sans) !important; font-size: 13.5px !important; font-weight: 500 !important; }
+    .qe-scr-tiles { gap: 8px !important; }
+    .qe-scr-tile, .qe-scr-tiles button { border: 1px solid var(--line) !important; border-radius: var(--r-sm) !important; background: var(--surface) !important; color: var(--ink) !important; font-family: var(--font-serif) !important; box-shadow: none !important; }
+    .qe-scr-clear { background: transparent !important; border: 1px solid var(--line) !important; border-radius: var(--r-sm) !important; color: var(--ink-muted) !important; }
+    .qe-scr-answer { border-bottom: 2px solid var(--accent-line) !important; font-family: var(--font-serif) !important; }
+    .qe-scr-placeholder { color: var(--ink-faint) !important; font-family: var(--font-sans) !important; }
+
+    .qe-feedback { background: var(--surface) !important; border-top: 1px solid var(--line) !important; border-left: 2px solid var(--accent) !important; box-shadow: 0 -12px 30px -22px rgba(28,27,23,.35) !important; }
+    .qe-feedback.ok { border-left-color: #1c9a73 !important; }
+    .qe-feedback.ng { border-left-color: var(--danger) !important; }
+    .qe-fb-lbl { font-family: var(--font-sans) !important; font-size: 11px !important; font-weight: 600 !important; letter-spacing: .12em !important; text-transform: uppercase !important; color: var(--ink-faint) !important; }
+    .qe-fb-ans { font-family: var(--font-serif) !important; font-size: 18px !important; font-weight: 600 !important; color: var(--ink) !important; }
+    .qe-fb-body { font-family: var(--font-sans) !important; font-size: 13px !important; color: var(--ink-muted) !important; }
+    .qe-fb-next { background: var(--brand-gradient) !important; border: 0 !important; border-radius: var(--r-sm) !important; font-family: var(--font-sans) !important; font-weight: 500 !important; }
+
+    .qe-result-hero { background: var(--brand-gradient-soft) !important; border: 1px solid var(--accent-line) !important; border-radius: var(--r-md) !important; }
+    .qe-result-title { font-family: var(--font-serif) !important; font-size: 24px !important; font-weight: 600 !important; color: var(--ink) !important; letter-spacing: -.01em !important; }
+    .qe-result-desc { font-family: var(--font-sans) !important; font-size: 13.5px !important; color: var(--ink-muted) !important; }
+    .qe-ring-pct { font-family: var(--font-serif) !important; font-weight: 600 !important; }
+    .qe-ring-lbl { font-family: var(--font-sans) !important; font-size: 10.5px !important; letter-spacing: .12em !important; text-transform: uppercase !important; color: var(--ink-faint) !important; }
+    .qe-stat-box { background: var(--surface) !important; border: 1px solid var(--line) !important; border-radius: var(--r-sm) !important; box-shadow: none !important; }
+    .qe-stat-val { font-family: var(--font-serif) !important; font-weight: 600 !important; }
+    .qe-stat-lbl { font-family: var(--font-sans) !important; font-size: 11px !important; letter-spacing: .06em !important; text-transform: uppercase !important; color: var(--ink-faint) !important; }
+    .qe-btn-retry { background: var(--brand-gradient) !important; border: 0 !important; border-radius: var(--r-sm) !important; font-family: var(--font-sans) !important; font-weight: 500 !important; }
+    .qe-btn-redo, .qe-btn-back { background: transparent !important; border: 1px solid var(--line) !important; border-radius: var(--r-sm) !important; color: var(--ink) !important; font-family: var(--font-sans) !important; font-weight: 500 !important; box-shadow: none !important; }
+    .qe-btn-redo:hover, .qe-btn-back:hover { border-color: var(--accent) !important; color: var(--accent) !important; transform: none !important; }
+    .qe-table-section { background: var(--surface) !important; border: 1px solid var(--line) !important; border-radius: var(--r-md) !important; box-shadow: none !important; }
+    .qe-table-title { font-family: var(--font-serif) !important; font-size: 17px !important; font-weight: 600 !important; color: var(--ink) !important; }
+    .qe-filter-tab { border: 1px solid var(--line) !important; border-radius: var(--r-xs) !important; background: transparent !important; color: var(--ink-muted) !important; font-family: var(--font-sans) !important; font-size: 12px !important; font-weight: 500 !important; }
+    .qe-filter-tab.active { background: var(--accent-soft) !important; border-color: var(--accent-line) !important; color: var(--accent) !important; font-weight: 600 !important; }
+    .qe-table th { font-family: var(--font-sans) !important; font-size: 10.5px !important; font-weight: 600 !important; letter-spacing: .1em !important; text-transform: uppercase !important; color: var(--ink-faint) !important; background: var(--paper) !important; border-bottom: 1px solid var(--line) !important; }
+    .qe-table td { font-family: var(--font-sans) !important; font-size: 13px !important; color: var(--ink) !important; border-bottom: 1px solid var(--line-soft) !important; }
+    .qe-badge { border-radius: var(--r-xs) !important; font-family: var(--font-sans) !important; font-size: 11px !important; font-weight: 600 !important; }
+    .qe-bonus { color: var(--accent) !important; font-family: var(--font-sans) !important; font-weight: 500 !important; }
+
     /* Typing */
     .qe-type-input { width:100%; padding:16px 18px; border-radius:14px; border:2px solid var(--study-border); background:var(--study-surface); color:var(--study-text); font-size:1.25rem; font-family:'Nunito',sans-serif; font-weight:800; outline:none; margin-bottom:12px; box-sizing:border-box; transition:border-color 0.2s,box-shadow 0.2s; }
     .qe-type-input:focus { border-color:var(--qa); box-shadow:0 0 0 3px rgba(var(--qa-rgb),0.15); }
@@ -350,7 +456,7 @@
   <div class="qe-hud" id="qeHud" style="display:none;">
     <div class="qe-hud-stat"><i class="fa-solid fa-circle-question" style="color:var(--qa)"></i><span class="v" id="qeHudQ">1/20</span></div>
     <div class="qe-hud-prog"><div class="qe-hud-prog-fill" id="qeHudFill" style="width:5%"></div></div>
-    <div class="qe-combo" id="qeCombo">🔥 Combo <span id="qeComboN">0</span></div>
+    <div class="qe-combo" id="qeCombo"> Combo <span id="qeComboN">0</span></div>
     <div class="qe-hud-stat"><i class="fa-solid fa-star" style="color:#f59e0b"></i><span class="v" id="qeHudScore">0</span></div>
     <div class="qe-timer" id="qeTimer">
       <svg viewBox="0 0 44 44">
@@ -369,15 +475,15 @@
       <div class="qe-start-hero">
         <span style="font-size:13px;font-weight:800;color:var(--qa);text-transform:uppercase;">QUIZ ARENA</span>
         <h1>${MODE_ICON} ${MODE_TITLE}${LANG_NAME ? ' — ' + LANG_NAME : ''}</h1>
-        <p>Trả lời đúng liên tiếp để tăng <strong>combo 🔥</strong>, trả lời nhanh để nhận <strong>⚡ x2 bonus</strong>!</p>
+        <p>Trả lời đúng liên tiếp để tăng <strong>combo </strong>, trả lời nhanh để nhận <strong> x2 bonus</strong>!</p>
       </div>
       <div class="qe-setting-box">
-        <label class="qe-setting-lbl">📚 CHỌN BỘ TỪ VỰNG</label>
+        <label class="qe-setting-lbl"> CHỌN BỘ TỪ VỰNG</label>
         <select id="qeDeckSel" class="qe-select"></select>
       </div>
       <div class="qe-settings-grid">
         <div class="qe-setting-box" style="margin-bottom:0">
-          <label class="qe-setting-lbl">🎲 SỐ CÂU HỎI</label>
+          <label class="qe-setting-lbl"> SỐ CÂU HỎI</label>
           <select id="qeCountSel" class="qe-select">
             <option value="10">10 câu — Nhanh</option>
             <option value="20" selected>20 câu — Tiêu chuẩn</option>
@@ -386,7 +492,7 @@
           </select>
         </div>
         <div class="qe-setting-box" style="margin-bottom:0">
-          <label class="qe-setting-lbl">⏱️ THỜI GIAN MỖI CÂU</label>
+          <label class="qe-setting-lbl"> THỜI GIAN MỖI CÂU</label>
           <select id="qeTimerSel" class="qe-select">
             <option value="0">Không giới hạn</option>
             <option value="10">10 giây (Thử thách)</option>
@@ -397,7 +503,7 @@
         </div>
       </div>
       <div class="qe-setting-box">
-        <label class="qe-setting-lbl" style="margin-bottom:10px;">📋 CÁC DẠNG CÂU HỎI TRONG BÀI</label>
+        <label class="qe-setting-lbl" style="margin-bottom:10px;"> CÁC DẠNG CÂU HỎI TRONG BÀI</label>
         <div class="qe-mode-chips">${modeChips}</div>
       </div>
       <button class="qe-btn-start" onclick="QE.startQuiz()"><i class="fa-solid fa-play"></i> Bắt Đầu Quiz!</button>
@@ -407,24 +513,24 @@
     <div id="qeQuestion" style="display:none;">
       <div class="qe-tools-bar">
         <button class="qe-tool-btn" id="qeBtnSkip" onclick="QE.useSkip()" title="Bỏ qua câu này (Phím S hoặc Alt+S)">
-          <span class="qe-tool-icon">⏭️</span>
+          <span class="qe-tool-icon">⏭</span>
           <span>Bỏ qua</span>
           <kbd class="qe-tool-kbd">S</kbd>
         </button>
         <button class="qe-tool-btn" id="qeBtnHint" onclick="QE.useHint()" title="Gợi ý 3 cấp độ (Phím H hoặc Alt+H)">
-          <span class="qe-tool-icon">💡</span>
+          <span class="qe-tool-icon"></span>
           <span>Gợi ý</span>
           <span class="qe-tool-badge" id="qeHintBadge">0/3</span>
           <kbd class="qe-tool-kbd">H</kbd>
         </button>
         <button class="qe-tool-btn" id="qeBtnListen" onclick="QE.useListen()" title="Nghe phát âm (Phím L hoặc Alt+L)">
-          <span class="qe-tool-icon">🔊</span>
+          <span class="qe-tool-icon"></span>
           <span>Nghe</span>
           <kbd class="qe-tool-kbd">L</kbd>
         </button>
       </div>
       <div class="qe-card" id="qeCard">
-        <div class="qe-type-badge" id="qeBadge">🎯 Trắc Nghiệm</div>
+        <div class="qe-type-badge" id="qeBadge"> Trắc Nghiệm</div>
         <div class="qe-word-display" id="qeDisplay"></div>
         <div class="qe-phonetic" id="qePhonetic"></div>
         <div class="qe-context" id="qeContext"></div>
@@ -451,7 +557,7 @@
           <div class="qe-scr-answer" id="qeScrAnswer"></div>
           <div class="qe-scr-tiles" id="qeScrTiles"></div>
           <div class="qe-scr-btns">
-            <button class="qe-scr-clear" onclick="QE.clearScramble()" title="Phím Esc">↩️ Xóa hết <kbd class="qe-kbd" style="font-size:10px;margin-left:3px;">Esc</kbd></button>
+            <button class="qe-scr-clear" onclick="QE.clearScramble()" title="Phím Esc">↩ Xóa hết <kbd class="qe-kbd" style="font-size:10px;margin-left:3px;">Esc</kbd></button>
             <button class="qe-scr-clear" onclick="QE.removeLastTile()" style="max-width:130px;" title="Phím Backspace">⌫ Xóa chữ <kbd class="qe-kbd" style="font-size:10px;margin-left:3px;">⌫</kbd></button>
             <button class="qe-scr-submit" onclick="QE.submitScramble()"><i class="fa-solid fa-check"></i> Xác nhận <kbd class="qe-kbd" style="color:rgba(255,255,255,0.8);background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.3);font-size:10px;">Enter</kbd></button>
           </div>
@@ -476,7 +582,7 @@
     <!-- Result Screen -->
     <div class="qe-result" id="qeResult" style="display:none;">
       <div class="qe-result-hero">
-        <div class="qe-result-emoji" id="qeResEmoji">🎉</div>
+        <div class="qe-result-emoji" id="qeResEmoji"></div>
         <h2 class="qe-result-title" id="qeResTitle">Hoàn thành!</h2>
         <p class="qe-result-desc" id="qeResDesc"></p>
       </div>
@@ -491,28 +597,28 @@
           <div class="qe-ring-text"><div class="qe-ring-pct" id="qeResPct">0%</div><div class="qe-ring-lbl">ĐỘ CHÍNH XÁC</div></div>
         </div>
         <div class="qe-stat-boxes">
-          <div class="qe-stat-box"><div class="qe-stat-val" id="qeResC" style="color:#10b981">0</div><div class="qe-stat-lbl">✅ Đúng</div></div>
-          <div class="qe-stat-box"><div class="qe-stat-val" id="qeResW" style="color:#ef4444">0</div><div class="qe-stat-lbl">❌ Sai</div></div>
-          <div class="qe-stat-box"><div class="qe-stat-val" id="qeResS" style="color:#f59e0b">0</div><div class="qe-stat-lbl">⭐ Điểm</div></div>
-          <div class="qe-stat-box"><div class="qe-stat-val" id="qeResCB">0</div><div class="qe-stat-lbl">🔥 Combo Max</div></div>
+          <div class="qe-stat-box"><div class="qe-stat-val" id="qeResC" style="color:#10b981">0</div><div class="qe-stat-lbl"> Đúng</div></div>
+          <div class="qe-stat-box"><div class="qe-stat-val" id="qeResW" style="color:#ef4444">0</div><div class="qe-stat-lbl"> Sai</div></div>
+          <div class="qe-stat-box"><div class="qe-stat-val" id="qeResS" style="color:#f59e0b">0</div><div class="qe-stat-lbl"> Điểm</div></div>
+          <div class="qe-stat-box"><div class="qe-stat-val" id="qeResCB">0</div><div class="qe-stat-lbl"> Combo Max</div></div>
         </div>
       </div>
 
       <!-- Action buttons -->
       <div class="qe-result-actions">
-        <button class="qe-btn-retry" id="qeRetryWrongBtn" onclick="QE.retryWrong()">🔁 Ôn lại từ sai <span id="qeWrongN"></span></button>
-        <button class="qe-btn-redo" onclick="QE.startQuiz()">↺ Làm lại</button>
+        <button class="qe-btn-retry" id="qeRetryWrongBtn" onclick="QE.retryWrong()"> Ôn lại từ sai <span id="qeWrongN"></span></button>
+        <button class="qe-btn-redo" onclick="QE.startQuiz()"> Làm lại</button>
         <a class="qe-btn-back" href="${BACK_URL}">← Về luyện tập</a>
       </div>
 
       <!-- Detail table -->
       <div class="qe-table-section">
         <div class="qe-table-hdr">
-          <h3 class="qe-table-title">📊 Chi Tiết Từng Từ</h3>
+          <h3 class="qe-table-title"> Chi Tiết Từng Từ</h3>
           <div class="qe-filter-tabs">
             <button class="qe-filter-tab active" id="qeFAll" onclick="QE.filterResult('all')">Tất cả</button>
-            <button class="qe-filter-tab" id="qeFC" onclick="QE.filterResult('correct')">✅ Đã thuộc</button>
-            <button class="qe-filter-tab" id="qeFW" onclick="QE.filterResult('wrong')">❌ Chưa thuộc</button>
+            <button class="qe-filter-tab" id="qeFC" onclick="QE.filterResult('correct')"> Đã thuộc</button>
+            <button class="qe-filter-tab" id="qeFW" onclick="QE.filterResult('wrong')"> Chưa thuộc</button>
           </div>
         </div>
         <div class="qe-table-wrap">
@@ -528,7 +634,7 @@
 
   <!-- Feedback bar -->
   <div class="qe-feedback" id="qeFeedback">
-    <div class="qe-fb-icon" id="qeFbIcon">✅</div>
+    <div class="qe-fb-icon" id="qeFbIcon"></div>
     <div class="qe-fb-body">
       <div class="qe-fb-lbl" id="qeFbLbl">Chính xác!</div>
       <div class="qe-fb-ans" id="qeFbAns"></div>
@@ -537,7 +643,7 @@
   </div>
 
   <!-- Bonus pop -->
-  <div class="qe-bonus" id="qeBonus">⚡ x2 BONUS!</div>
+  <div class="qe-bonus" id="qeBonus"> x2 BONUS!</div>
   `;
   }
 
@@ -723,13 +829,13 @@
 
     switch (type) {
       case 'mcq_meaning_word': {
-        if (word.pos === 'phrasal_verb') badge.textContent = '🔗 Nghĩa → Cụm Động Từ (ABCD)';
-        else if (word.pos === 'collocation') badge.textContent = '🤝 Nghĩa → Collocation (ABCD)';
-        else badge.textContent = '🎯 Nghĩa → Từ (ABCD)';
+        if (word.pos === 'phrasal_verb') badge.textContent = ' Nghĩa → Cụm Động Từ (ABCD)';
+        else if (word.pos === 'collocation') badge.textContent = ' Nghĩa → Collocation (ABCD)';
+        else badge.textContent = ' Nghĩa → Từ (ABCD)';
         display.style.fontSize = '1.7rem'; display.textContent = word.meaning;
         const posBadge = getPosBadgeLabel(word);
         if (posBadge) {
-          $('qeContext').innerHTML = `<span class="qe-pos-pill">🏷️ Loại từ: <strong>${esc(posBadge)}</strong></span>`;
+          $('qeContext').innerHTML = `<span class="qe-pos-pill"> Loại từ: <strong>${esc(posBadge)}</strong></span>`;
         }
         renderOpts(shuffle([word.word, ...distractors.map(d => d.word)]), word.word);
         $('qeKbdHint').style.display = 'flex';
@@ -737,15 +843,15 @@
       }
 
       case 'mcq_word_meaning': {
-        if (word.pos === 'phrasal_verb') badge.textContent = '🔗 Cụm Động Từ → Nghĩa (ABCD)';
-        else if (word.pos === 'collocation') badge.textContent = '🤝 Collocation → Nghĩa (ABCD)';
-        else badge.textContent = '🎯 Từ → Nghĩa (ABCD)';
+        if (word.pos === 'phrasal_verb') badge.textContent = ' Cụm Động Từ → Nghĩa (ABCD)';
+        else if (word.pos === 'collocation') badge.textContent = ' Collocation → Nghĩa (ABCD)';
+        else badge.textContent = ' Từ → Nghĩa (ABCD)';
         display.style.fontSize = '2.8rem';
-        display.innerHTML = `${esc(word.word)} <button class="qe-listen-btn" onclick="QE.speakPulse(this,'${ea(word.word)}')" title="Nghe">🔊</button>`;
+        display.innerHTML = `${esc(word.word)} <button class="qe-listen-btn" onclick="QE.speakPulse(this,'${ea(word.word)}')" title="Nghe"></button>`;
         $('qePhonetic').textContent = word.phonetic || '';
         const posBadge = getPosBadgeLabel(word);
         if (posBadge) {
-          $('qeContext').innerHTML = `<span class="qe-pos-pill">🏷️ Loại từ: <strong>${esc(posBadge)}</strong></span>`;
+          $('qeContext').innerHTML = `<span class="qe-pos-pill"> Loại từ: <strong>${esc(posBadge)}</strong></span>`;
         }
         renderOpts(shuffle([word.meaning, ...distractors.map(d => d.meaning)]), word.meaning);
         $('qeKbdHint').style.display = 'flex';
@@ -753,20 +859,20 @@
       }
 
       case 'mcq_listening':
-        badge.textContent = '🔊 Nghe → Chọn Từ (ABCD)';
+        badge.textContent = ' Nghe → Chọn Từ (ABCD)';
         display.style.fontSize = '1rem';
-        display.innerHTML = `<button class="qe-listen-btn" id="qeBigListen" onclick="QE.speakPulse(this,'${ea(word.word)}')" style="font-size:1rem;padding:14px 28px;">🔊 Nhấn để nghe lại</button>`;
+        display.innerHTML = `<button class="qe-listen-btn" id="qeBigListen" onclick="QE.speakPulse(this,'${ea(word.word)}')" style="font-size:1rem;padding:14px 28px;"> Nhấn để nghe lại</button>`;
         renderOpts(shuffle([word.word, ...distractors.map(d => d.word)]), word.word);
         $('qeKbdHint').style.display = 'flex'; break;
 
       case 'mcq_fill': {
         const posBadge = getPosBadgeLabel(word);
         if (word.pos === 'phrasal_verb') {
-          badge.textContent = '🔗 Điền Cụm Động Từ (Phrasal Verb)';
+          badge.textContent = ' Điền Cụm Động Từ (Phrasal Verb)';
         } else if (word.pos === 'collocation') {
-          badge.textContent = '🤝 Điền Collocation (Cụm Cố Định)';
+          badge.textContent = ' Điền Collocation (Cụm Cố Định)';
         } else {
-          badge.textContent = '📝 Điền Từ Vào Câu (ABCD)';
+          badge.textContent = ' Điền Từ Vào Câu (ABCD)';
         }
         display.classList.add('is-sentence');
         const blankObj = makeFillBlank(word.example, word);
@@ -774,7 +880,7 @@
 
         let ctx = '';
         if (posBadge) {
-          ctx += `<div style="margin-bottom:6px;"><span class="qe-pos-pill">🏷️ Loại từ cần điền: <strong>${esc(posBadge)}</strong></span></div>`;
+          ctx += `<div style="margin-bottom:6px;"><span class="qe-pos-pill"> Loại từ cần điền: <strong>${esc(posBadge)}</strong></span></div>`;
         }
         if (word.exampleTrans) {
           ctx += `<div style="font-size:14px;color:var(--study-text-muted);font-weight:600;">${esc(word.exampleTrans)}</div>`;
@@ -785,13 +891,13 @@
       }
 
       case 'mcq_word_form': {
-        badge.textContent = '👨‍👩‍👧 Biến Đổi Dạng Từ (Word Form)';
+        badge.textContent = '‍‍ Biến Đổi Dạng Từ (Word Form)';
         display.style.fontSize = '2.4rem';
         display.innerHTML = `
         <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
           <div style="display:flex;align-items:center;gap:10px;">
             <span>${esc(word.word)}</span>
-            <button class="qe-listen-btn" onclick="QE.speakPulse(this,'${ea(word.word)}')" title="Nghe từ gốc">🔊</button>
+            <button class="qe-listen-btn" onclick="QE.speakPulse(this,'${ea(word.word)}')" title="Nghe từ gốc"></button>
           </div>
           <div style="font-size:14px;color:var(--study-text-muted);font-weight:700;">Từ gốc nghĩa là: <em>"${esc(word.meaning)}"</em></div>
         </div>
@@ -808,25 +914,25 @@
       }
 
       case 'type_meaning': {
-        if (word.pos === 'phrasal_verb') badge.textContent = '🔗 Nghĩa → Gõ Cụm Động Từ';
-        else if (word.pos === 'collocation') badge.textContent = '🤝 Nghĩa → Gõ Collocation';
-        else badge.textContent = '✍️ Nghĩa → Gõ Từ';
+        if (word.pos === 'phrasal_verb') badge.textContent = ' Nghĩa → Gõ Cụm Động Từ';
+        else if (word.pos === 'collocation') badge.textContent = ' Nghĩa → Gõ Collocation';
+        else badge.textContent = ' Nghĩa → Gõ Từ';
         display.style.fontSize = '1.8rem'; display.textContent = word.meaning;
         const posBadge = getPosBadgeLabel(word);
         if (posBadge) {
-          $('qeContext').innerHTML = `<span class="qe-pos-pill">🏷️ Loại từ: <strong>${esc(posBadge)}</strong></span>`;
+          $('qeContext').innerHTML = `<span class="qe-pos-pill"> Loại từ: <strong>${esc(posBadge)}</strong></span>`;
         }
         showTyping(); $('qeKbdHint').style.display = 'none'; break;
       }
 
       case 'type_listening':
-        badge.textContent = '🔊 Nghe → Gõ Từ';
+        badge.textContent = ' Nghe → Gõ Từ';
         display.style.fontSize = '1rem';
-        display.innerHTML = `<button class="qe-listen-btn" onclick="QE.speakPulse(this,'${ea(word.word)}')" style="font-size:1rem;padding:14px 28px;">🔊 Nhấn để nghe lại</button>`;
+        display.innerHTML = `<button class="qe-listen-btn" onclick="QE.speakPulse(this,'${ea(word.word)}')" style="font-size:1rem;padding:14px 28px;"> Nhấn để nghe lại</button>`;
         showTyping(); $('qeKbdHint').style.display = 'none'; break;
 
       case 'scramble':
-        badge.textContent = '🔀 Sắp Xếp Chữ Cái';
+        badge.textContent = ' Sắp Xếp Chữ Cái';
         display.style.fontSize = '1.7rem'; display.textContent = word.meaning;
         $('qeOptions').style.display = 'none';
         $('qeScramble').style.display = 'block';
@@ -1058,8 +1164,8 @@
   function showFeedback(ok, word, msg) {
     const bar = $('qeFeedback');
     bar.className = 'qe-feedback show ' + (ok ? 'ok' : 'ng');
-    $('qeFbIcon').textContent = ok ? '✅' : '❌';
-    $('qeFbLbl').textContent = ok ? '🎉 Chính xác!' : '😢 Chưa đúng rồi';
+    $('qeFbIcon').textContent = ok ? '' : '';
+    $('qeFbLbl').textContent = ok ? ' Chính xác!' : ' Chưa đúng rồi';
     $('qeFbAns').textContent = msg;
   }
   function hideFeedback() { $('qeFeedback').className = 'qe-feedback'; }
@@ -1197,8 +1303,8 @@
     const inp = $('qeTypeInput'); if (inp) inp.disabled = true;
 
     const correctMsg = q.type === 'mcq_word_form'
-      ? `⏭️ Đã bỏ qua — Đáp án đúng: ${q.correctAns} (${q.targetCatLabel})`
-      : `⏭️ Đã bỏ qua — Đáp án đúng: ${q.word.word}`;
+      ? `⏭ Đã bỏ qua — Đáp án đúng: ${q.correctAns} (${q.targetCatLabel})`
+      : `⏭ Đã bỏ qua — Đáp án đúng: ${q.word.word}`;
     showFeedback(false, q.word, correctMsg);
     sessionLog.push({ word: q.word, type: q.type, result: 'skip', pts: 0 });
     updateToolsUI();
@@ -1238,22 +1344,22 @@
 
     if (hintTier === 1) {
       if (q.type === 'mcq_word_form') {
-        hintHdr = '💡 Gợi Ý 1/3: Dạng Từ & Ngữ Cảnh';
+        hintHdr = ' Gợi Ý 1/3: Dạng Từ & Ngữ Cảnh';
         hintBody = `
         <div class="qe-hint-content">Cần tìm dạng: <span class="qe-pos-pill">${esc(q.targetCatLabel)}</span> của từ <strong>"${esc(q.word.word)}"</strong></div>
         <div style="font-size:13px;color:var(--study-text-muted);margin-top:6px;">Từ gốc nghĩa là: "${esc(q.word.meaning)}"</div>
       `;
       } else {
-        hintHdr = '💡 Gợi Ý 1/3: Ngữ Cảnh & Loại Từ (Part of Speech)';
+        hintHdr = ' Gợi Ý 1/3: Ngữ Cảnh & Loại Từ (Part of Speech)';
         const posLabel = getPosBadgeLabel(q.word);
         const wfEntries = getValidWordFamily(q.word);
         let extraHint = '';
         if (posLabel) {
-          extraHint += `<div style="margin-top:6px;"><span class="qe-pos-pill">🏷️ Loại từ: <strong>${esc(posLabel)}</strong></span></div>`;
+          extraHint += `<div style="margin-top:6px;"><span class="qe-pos-pill"> Loại từ: <strong>${esc(posLabel)}</strong></span></div>`;
         }
         if (wfEntries && wfEntries.length) {
           const familyStr = wfEntries.map(e => `${getCatShort(e.cat)}: <strong>${esc(e.val)}</strong>`).join(' · ');
-          extraHint += `<div style="margin-top:5px;font-size:12px;color:var(--study-text-muted);">👨‍👩‍👧 Gia đình từ: ${familyStr}</div>`;
+          extraHint += `<div style="margin-top:5px;font-size:12px;color:var(--study-text-muted);">‍‍ Gia đình từ: ${familyStr}</div>`;
         }
 
         if (q.word.example) {
@@ -1273,7 +1379,7 @@
       }
     } else if (hintTier === 2) {
       // Lần 2: Blank word mà mỗi ký tự là một dấu gạch dưới _
-      hintHdr = '💡 Gợi Ý 2/3: Cấu Trúc Ký Tự (Mỗi _ Là Một Chữ Cái)';
+      hintHdr = ' Gợi Ý 2/3: Cấu Trúc Ký Tự (Mỗi _ Là Một Chữ Cái)';
       const blankWord = rawWord.split('').map(c => {
         if (c.trim() === '') return '&nbsp;&nbsp;';
         return '_';
@@ -1285,7 +1391,7 @@
     `;
     } else if (hintTier === 3) {
       // Lần 3: Mở ngẫu nhiên 1/3 ký tự tại vị trí bất kỳ
-      hintHdr = '💡 Gợi Ý 3/3: Mở Ngẫu Nhiên Ký Tự Gợi Ý';
+      hintHdr = ' Gợi Ý 3/3: Mở Ngẫu Nhiên Ký Tự Gợi Ý';
       const chars = rawWord.split('');
       const nonSpaceIndices = [];
       chars.forEach((c, idx) => { if (c.trim() !== '') nonSpaceIndices.push(idx); });
@@ -1338,10 +1444,10 @@
 
     // Emoji/message
     let emoji, title, desc;
-    if (pct >= 90) { emoji = '🏆'; title = 'Xuất sắc!'; desc = 'Cậu đã làm chủ tất cả từ này rồi!'; }
-    else if (pct >= 70) { emoji = '🌟'; title = 'Tốt lắm!'; desc = 'Tiếp tục ôn để đạt hoàn hảo nhé!'; }
-    else if (pct >= 50) { emoji = '💪'; title = 'Cố lên!'; desc = 'Còn vài từ cần ôn thêm chút nữa!'; }
-    else { emoji = '📚'; title = 'Cần ôn thêm'; desc = 'Luyện đều đặn mỗi ngày sẽ tốt hơn!'; }
+    if (pct >= 90) { emoji = ''; title = 'Xuất sắc!'; desc = 'Cậu đã làm chủ tất cả từ này rồi!'; }
+    else if (pct >= 70) { emoji = ''; title = 'Tốt lắm!'; desc = 'Tiếp tục ôn để đạt hoàn hảo nhé!'; }
+    else if (pct >= 50) { emoji = ''; title = 'Cố lên!'; desc = 'Còn vài từ cần ôn thêm chút nữa!'; }
+    else { emoji = ''; title = 'Cần ôn thêm'; desc = 'Luyện đều đặn mỗi ngày sẽ tốt hơn!'; }
     $('qeResEmoji').textContent = emoji;
     $('qeResTitle').textContent = title;
     $('qeResDesc').textContent = desc;
@@ -1362,7 +1468,7 @@
     setFilterTab('all');
 
     $('qeResult').style.display = 'block';
-    window.studyUI?.showToast(`🎯 Kết quả: ${pct}% — ${score} điểm!`, 'success', 4000);
+    window.studyUI?.showToast(` Kết quả: ${pct}% — ${score} điểm!`, 'success', 4000);
 
     // Ghi nhận phiên học thực tế để duy trì/tăng chuỗi Streak
     if (window.studyStorage && typeof window.studyStorage.recordStudy === 'function') {
@@ -1377,15 +1483,15 @@
       const { word, type, result, pts } = entry;
       const isOk = result === 'correct';
       const badge =
-        result === 'correct' ? '<span class="qe-badge ok">✅ Đã thuộc</span>' :
+        result === 'correct' ? '<span class="qe-badge ok"> Đã thuộc</span>' :
           result === 'timeout' ? '<span class="qe-badge tm">⏰ Hết giờ</span>' :
-            result === 'skip' ? '<span class="qe-badge sk">⏭️ Bỏ qua</span>' :
-              '<span class="qe-badge ng">❌ Chưa thuộc</span>';
+            result === 'skip' ? '<span class="qe-badge sk">⏭ Bỏ qua</span>' :
+              '<span class="qe-badge ng"> Chưa thuộc</span>';
       const posLabel = getPosBadgeLabel(word);
       const wfEntries = getValidWordFamily(word);
       let wfSummary = '';
       if (wfEntries && wfEntries.length) {
-        wfSummary = `<div class="qe-table-wf">👨‍👩‍👧 ${wfEntries.map(e => `${getCatShort(e.cat)}: ${esc(e.val)}`).join(' · ')}</div>`;
+        wfSummary = `<div class="qe-table-wf">‍‍ ${wfEntries.map(e => `${getCatShort(e.cat)}: ${esc(e.val)}`).join(' · ')}</div>`;
       }
       const tr = document.createElement('tr');
       tr.className = isOk ? 'row-correct' : 'row-wrong';
@@ -1393,7 +1499,7 @@
       tr.innerHTML = `
       <td style="color:var(--study-text-muted);font-weight:700;">${i + 1}</td>
       <td>
-        <div class="qe-word-cell">${esc(word.word)}<button class="qe-mini-listen" onclick="QE.speak('${ea(word.word)}')" title="Nghe">🔊</button></div>
+        <div class="qe-word-cell">${esc(word.word)}<button class="qe-mini-listen" onclick="QE.speak('${ea(word.word)}')" title="Nghe"></button></div>
         ${posLabel ? `<div><span class="qe-table-pos-pill">${esc(posLabel)}</span></div>` : ''}
         ${word.phonetic ? `<div style="font-size:11px;color:var(--qa);margin-top:2px;">${esc(word.phonetic)}</div>` : ''}
         ${wfSummary}
@@ -1430,8 +1536,8 @@
     const ok = sessionLog.filter(r => r.result === 'correct').length;
     const ng = total - ok;
     $('qeFAll').textContent = `Tất cả (${total})`;
-    $('qeFC').textContent = `✅ Đã thuộc (${ok})`;
-    $('qeFW').textContent = `❌ Chưa thuộc (${ng})`;
+    $('qeFC').textContent = ` Đã thuộc (${ok})`;
+    $('qeFW').textContent = ` Chưa thuộc (${ng})`;
   }
 
   function retryWrong() {

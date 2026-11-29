@@ -1,0 +1,941 @@
+/* ==========================================================================
+   MHENT. STUDY — V3 LEGACY SKIN
+   Lớp phủ cho các trang cũ (practice, vocab, flashcards, quiz, alphabet,
+   lyrics, login, shared) để chúng dùng chung token, typography và gradient
+   thương hiệu của study-v3.css mà không phải đổi cấu trúc DOM/JS.
+   Chỉ đặt màu sắc, khoảng cách, đường kẻ — không đổi hành vi.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. SHELL: TOP NAV
+   -------------------------------------------------------------------------- */
+body.theme-edu .study-nav,
+body .study-nav,
+.study-navbar {
+  position: sticky !important;
+  top: 0;
+  z-index: 60;
+  display: flex !important;
+  align-items: center !important;
+  gap: 22px !important;
+  min-height: 62px !important;
+  height: auto !important;
+  padding: 10px 26px !important;
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--line) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.study-nav .nav-brand-box {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  text-decoration: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.study-nav .brand-avatar {
+  width: 24px !important;
+  height: 24px !important;
+  border-radius: 5px !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: var(--paper-2) !important;
+  object-fit: contain !important;
+}
+
+.study-nav .brand-title-wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+}
+
+.study-nav .brand-main-title {
+  font-family: var(--font-serif) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: -.01em !important;
+  color: var(--ink) !important;
+  text-shadow: none !important;
+}
+
+.study-nav .brand-sub-badge {
+  font-family: var(--font-sans) !important;
+  font-size: 9.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+  color: var(--ink-faint) !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+.study-nav .nav-study-links {
+  display: flex !important;
+  align-items: center !important;
+  gap: 1px !important;
+  overflow-x: auto !important;
+  scrollbar-width: none;
+}
+
+.study-nav .study-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 7px 10px !important;
+  border: 0 !important;
+  border-radius: var(--r-xs) !important;
+  background: transparent !important;
+  color: var(--ink-muted) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  box-shadow: none !important;
+}
+
+.study-nav .study-link:hover {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+
+.study-nav .study-link.active {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  font-weight: 600 !important;
+  box-shadow: inset 0 -2px 0 0 var(--accent) !important;
+}
+
+.study-nav .nav-study-actions {
+  margin-left: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.study-nav .theme-toggle-btn {
+  width: 34px !important;
+  height: 34px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-sm) !important;
+  background: transparent !important;
+  color: var(--ink-muted) !important;
+  box-shadow: none !important;
+}
+
+.study-nav .theme-toggle-btn:hover {
+  color: var(--ink) !important;
+  border-color: var(--line-strong) !important;
+  transform: none !important;
+}
+
+.study-nav .auth-btn-pill,
+.study-nav .btn-pwa-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 7px 13px !important;
+  border: 0 !important;
+  border-radius: var(--r-sm) !important;
+  background: var(--brand-gradient) !important;
+  color: #fff !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0 !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.study-nav .auth-btn-pill:hover {
+  background: var(--brand-gradient-strong) !important;
+  color: #fff !important;
+  transform: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. BREADCRUMB + PAGE WRAPPER
+   -------------------------------------------------------------------------- */
+.study-breadcrumb-bar {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.study-breadcrumb-bar .breadcrumb-nav {
+  max-width: 1080px !important;
+  margin: 0 auto !important;
+  padding: 22px 32px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 12px !important;
+  color: var(--ink-faint) !important;
+}
+
+.breadcrumb-nav a {
+  color: var(--ink-muted) !important;
+  text-decoration: none !important;
+  font-weight: 400 !important;
+}
+
+.breadcrumb-nav a:hover {
+  color: var(--ink) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.breadcrumb-nav .current {
+  color: var(--ink-faint) !important;
+  font-weight: 500 !important;
+}
+
+.study-wrapper,
+.alphabet-container,
+.practice-container,
+.vocab-container {
+  max-width: 1080px !important;
+  margin: 0 auto !important;
+  padding: 24px 32px 64px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. TYPOGRAPHY
+   -------------------------------------------------------------------------- */
+.study-wrapper h1,
+.study-wrapper h2,
+.alphabet-container h1,
+.practice-container h1 {
+  font-family: var(--font-serif) !important;
+  font-weight: 600 !important;
+  letter-spacing: -.012em !important;
+  color: var(--ink) !important;
+  text-shadow: none !important;
+}
+
+.study-wrapper h1 {
+  font-size: clamp(26px, 3vw, 32px) !important;
+  line-height: 1.25 !important;
+  margin: 18px 0 10px !important;
+}
+
+.study-wrapper h2 {
+  font-size: 19px !important;
+  line-height: 1.35 !important;
+}
+
+.study-wrapper h3 {
+  font-family: var(--font-sans) !important;
+  font-weight: 600 !important;
+  color: var(--ink) !important;
+}
+
+.study-wrapper p,
+.study-wrapper li,
+.study-wrapper label {
+  color: var(--ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   4. INLINE STYLE NEUTRALISATION (hero cũ, chữ màu neon)
+   -------------------------------------------------------------------------- */
+.study-wrapper div[style*="linear-gradient"],
+.alphabet-container div[style*="linear-gradient"],
+.practice-container div[style*="linear-gradient"] {
+  background: var(--brand-gradient-soft) !important;
+  border: 1px solid var(--accent-line) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+}
+
+.study-wrapper [style*="color: #ef4444"],
+.study-wrapper [style*="color:#ef4444"],
+.study-wrapper [style*="color: #6366f1"],
+.study-wrapper [style*="color:#6366f1"],
+.alphabet-container [style*="color: #ef4444"] {
+  color: var(--accent) !important;
+}
+
+.study-wrapper [style*="color: #a855f7"],
+.study-wrapper [style*="color:#a855f7"],
+.study-wrapper [style*="color: #ec4899"] {
+  color: var(--pink-deep) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. CARDS: practice grid, mode box
+   -------------------------------------------------------------------------- */
+.practice-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important;
+  gap: 1px !important;
+  padding: 1px !important;
+  background: var(--line) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-md) !important;
+  overflow: hidden !important;
+  counter-reset: modecard;
+}
+
+.practice-grid .mode-box {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  padding: 22px 20px 18px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  text-decoration: none !important;
+  color: inherit !important;
+  transition: background .16s var(--ease) !important;
+}
+
+.practice-grid .mode-box::before {
+  counter-increment: modecard;
+  content: counter(modecard, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .04em;
+  color: var(--ink-faint);
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.practice-grid .mode-box:hover {
+  background: var(--brand-gradient-soft) !important;
+  transform: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.practice-grid .mode-icon {
+  display: none !important;
+}
+
+.practice-grid .mode-title {
+  font-family: var(--font-serif) !important;
+  font-size: 16.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+  color: var(--ink) !important;
+  margin: 0 !important;
+}
+
+.practice-grid .mode-desc {
+  font-size: 13px !important;
+  line-height: 1.6 !important;
+  color: var(--ink-muted) !important;
+  margin: 0 !important;
+}
+
+.practice-grid .mode-action {
+  margin-top: auto !important;
+  padding-top: 10px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--accent) !important;
+  letter-spacing: .01em !important;
+}
+
+/* Bỏ dải trang trí "divider emoji" cũ trong trang practice */
+.study-wrapper div[style*="height:1px"] {
+  background: var(--line-soft) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. ALPHABET GRID
+   -------------------------------------------------------------------------- */
+.alphabet-grid,
+.char-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)) !important;
+  gap: 1px !important;
+  padding: 1px !important;
+  background: var(--line) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-md) !important;
+  overflow: hidden !important;
+}
+
+.char-box,
+.alphabet-cell,
+.char-card {
+  background: var(--surface) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 16px 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 4px !important;
+  transform: none !important;
+  transition: background .16s var(--ease) !important;
+}
+
+.char-box:hover,
+.alphabet-cell:hover {
+  background: var(--brand-gradient-soft) !important;
+  transform: none !important;
+}
+
+.char-main {
+  font-family: var(--font-serif) !important;
+  font-size: 26px !important;
+  color: var(--ink) !important;
+  line-height: 1.2 !important;
+}
+
+.char-sub {
+  font-size: 11.5px !important;
+  color: var(--ink-faint) !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. FLASHCARDS
+   -------------------------------------------------------------------------- */
+.flashcard-wrapper {
+  perspective: 1200px;
+}
+
+.card-face {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: 0 18px 40px -28px rgba(28, 27, 23, .45) !important;
+}
+
+body.dark-mode .card-face {
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, .7) !important;
+}
+
+.card-word {
+  font-family: var(--font-serif) !important;
+  color: var(--ink) !important;
+}
+
+.card-meaning,
+.card-phonetic,
+.card-example {
+  color: var(--ink-muted) !important;
+}
+
+.card-phonetic {
+  color: var(--accent) !important;
+}
+
+.btn-grade {
+  border-radius: var(--r-sm) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.btn-grade.btn-good {
+  background: var(--brand-gradient) !important;
+  color: #fff !important;
+  border: 0 !important;
+}
+
+.btn-grade.btn-again {
+  background: transparent !important;
+  border: 1px solid var(--line-strong) !important;
+  color: var(--ink) !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. VOCAB SHEET (sổ từ vựng)
+   -------------------------------------------------------------------------- */
+.sheet-card,
+.vocab-stats-board,
+.stat-box {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+}
+
+.vocab-stats-board {
+  display: grid !important;
+  gap: 1px !important;
+  padding: 1px !important;
+  background: var(--line) !important;
+  overflow: hidden !important;
+}
+
+.stat-box {
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+.stat-value {
+  font-family: var(--font-serif) !important;
+  font-weight: 600 !important;
+  color: var(--ink) !important;
+}
+
+.stat-label {
+  font-size: 11.5px !important;
+  letter-spacing: .02em !important;
+  color: var(--ink-faint) !important;
+}
+
+.progress-track {
+  background: var(--paper-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 999px !important;
+  overflow: hidden !important;
+}
+
+.progress-bar {
+  background: var(--brand-gradient-line) !important;
+  border-radius: 999px !important;
+}
+
+.smart-table {
+  width: 100%;
+  border-collapse: collapse !important;
+  background: var(--surface) !important;
+}
+
+.smart-table th {
+  font-family: var(--font-sans) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+  color: var(--ink-faint) !important;
+  background: var(--paper) !important;
+  border-bottom: 1px solid var(--line) !important;
+  padding: 10px 12px !important;
+}
+
+.smart-table td {
+  border-bottom: 1px solid var(--line-soft) !important;
+  color: var(--ink) !important;
+  padding: 10px 12px !important;
+}
+
+.smart-table tr:hover td {
+  background: var(--paper) !important;
+}
+
+.col-word {
+  font-family: var(--font-serif) !important;
+  color: var(--ink) !important;
+}
+
+.tag-noun,
+.tag-verb,
+.tag-adj,
+.tag-adv,
+.tag-other,
+.tag-badge,
+.tag-collocation,
+.tag-phrasal {
+  border-radius: var(--r-xs) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: .01em !important;
+  border: 1px solid var(--line) !important;
+  background: var(--paper) !important;
+  color: var(--ink-muted) !important;
+}
+
+.review-checkbox,
+.review-percent-badge,
+.status-pill {
+  border-radius: var(--r-xs) !important;
+}
+
+/* Nút và ô nhập trong sổ từ vựng */
+.btn-row-action,
+.btn-speaker,
+.btn-col-toggle,
+.btn-quick-tool,
+.btn-ai-autofill-trigger,
+.btn-icon {
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-sm) !important;
+  background: transparent !important;
+  color: var(--ink-muted) !important;
+  box-shadow: none !important;
+}
+
+.btn-row-action:hover,
+.btn-speaker:hover,
+.btn-quick-tool:hover,
+.btn-icon:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  transform: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   9. FORMS & BUTTONS DÙNG CHUNG
+   -------------------------------------------------------------------------- */
+.btn-primary,
+.btn-main-enter,
+.btn-ai-sparkle {
+  background: var(--brand-gradient) !important;
+  border: 0 !important;
+  border-radius: var(--r-sm) !important;
+  color: #fff !important;
+  font-family: var(--font-sans) !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.btn-primary:hover,
+.btn-main-enter:hover {
+  background: var(--brand-gradient-strong) !important;
+  transform: none !important;
+}
+
+.btn-ghost,
+.btn-sm,
+.btn-deck-action,
+.btn-offline-download {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-sans) !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+.btn-ghost:hover,
+.btn-deck-action:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  background: transparent !important;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+select,
+textarea,
+.modal-input,
+.modal-select,
+.search-input-wrap input {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 13.5px !important;
+  box-shadow: none !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.modal-input:focus,
+.modal-select:focus {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 1px;
+  border-color: var(--accent) !important;
+  box-shadow: none !important;
+}
+
+.deck-selector-bar,
+.deck-select-dropdown {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: none !important;
+  color: var(--ink) !important;
+}
+
+.streak-pill-btn,
+.user-chip,
+.status-pill {
+  background: var(--accent-soft) !important;
+  border: 1px solid var(--accent-line) !important;
+  color: var(--accent) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   10. MODALS (mhent-ui / AI creator) — nền giấy, không gradient tối
+   -------------------------------------------------------------------------- */
+.mhent-ui-overlay,
+.mhent-overlay,
+.offline-modal-overlay,
+.ai-creator-modal {
+  background: rgba(20, 20, 26, .44) !important;
+  backdrop-filter: blur(6px) !important;
+}
+
+.mhent-ui-box,
+.mhent-modal,
+.ai-modal-body,
+.offline-modal-card,
+.modal-ai-assist-box {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow-pop) !important;
+  color: var(--ink) !important;
+}
+
+.mhent-ui-title,
+.modal-header h3,
+.ai-header-title-wrap h3 {
+  font-family: var(--font-serif) !important;
+  font-weight: 600 !important;
+  color: var(--ink) !important;
+}
+
+.mhent-ui-msg,
+.modal-body,
+.ai-header-sub {
+  color: var(--ink-muted) !important;
+}
+
+.mhent-ui-btn-primary {
+  background: var(--brand-gradient) !important;
+  border: 0 !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: none !important;
+}
+
+.mhent-ui-btn-outline,
+.mhent-btn-cancel,
+.btn-modal-close {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   11. MEGA FOOTER
+   -------------------------------------------------------------------------- */
+.study-mega-footer {
+  background: var(--surface) !important;
+  border-top: 1px solid var(--line) !important;
+  color: var(--ink-muted) !important;
+  padding: 0 !important;
+}
+
+.study-mega-footer .footer-container {
+  max-width: 1080px !important;
+  margin: 0 auto !important;
+  padding: 34px 32px 22px !important;
+}
+
+.study-mega-footer .footer-grid {
+  display: grid !important;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr !important;
+  gap: 28px !important;
+}
+
+.study-mega-footer .footer-brand-name,
+.study-mega-footer .footer-brand-title {
+  font-family: var(--font-serif) !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  color: var(--ink) !important;
+}
+
+.study-mega-footer .footer-brand-logo {
+  width: 22px !important;
+  height: 22px !important;
+  border-radius: 5px !important;
+}
+
+.study-mega-footer .footer-brand-slogan,
+.study-mega-footer .footer-corp-meta {
+  font-size: 12.5px !important;
+  line-height: 1.65 !important;
+  color: var(--ink-muted) !important;
+  max-width: 34ch !important;
+}
+
+.study-mega-footer .footer-col-heading {
+  font-family: var(--font-sans) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+  color: var(--ink-faint) !important;
+  margin-bottom: 10px !important;
+}
+
+.study-mega-footer .footer-links-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+}
+
+.study-mega-footer .footer-nav-link {
+  font-size: 12.8px !important;
+  color: var(--ink-muted) !important;
+  text-decoration: none !important;
+}
+
+.study-mega-footer .footer-nav-link:hover {
+  color: var(--ink) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.study-mega-footer .footer-divider {
+  height: 1px !important;
+  background: var(--line-soft) !important;
+  margin: 22px 0 14px !important;
+  border: 0 !important;
+}
+
+.study-mega-footer .footer-bottom-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  flex-wrap: wrap !important;
+  font-size: 12px !important;
+  color: var(--ink-faint) !important;
+}
+
+.study-mega-footer .footer-social-strip a {
+  color: var(--ink-muted) !important;
+  text-decoration: none !important;
+  font-size: 12px !important;
+}
+
+.study-mega-footer .footer-status-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  font-size: 11.5px !important;
+  color: var(--ink-faint) !important;
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 999px !important;
+  padding: 3px 10px !important;
+}
+
+.study-mega-footer .pulse-dot {
+  background: var(--accent) !important;
+}
+
+/* --------------------------------------------------------------------------
+   12. LYRICS HUB — thanh điều hướng hoà vào nền player tối riêng của trang
+   -------------------------------------------------------------------------- */
+body.lyrics-theme .sv3-topbar {
+  background: rgba(11, 15, 25, .94) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .08) !important;
+}
+
+body.lyrics-theme .sv3-topbar .sv3-brand {
+  color: #f2f5ff !important;
+}
+
+body.lyrics-theme .sv3-topbar .sv3-brand img {
+  background: rgba(255, 255, 255, .06) !important;
+}
+
+body.lyrics-theme .sv3-topbar .sv3-topnav a {
+  color: #a8b3cf !important;
+}
+
+body.lyrics-theme .sv3-topbar .sv3-topnav a:hover {
+  background: rgba(255, 255, 255, .06) !important;
+  color: #ffffff !important;
+}
+
+body.lyrics-theme .sv3-topbar .sv3-topnav a.active {
+  background: rgba(255, 255, 255, .07) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 -2px 0 0 var(--pink) !important;
+}
+
+body.lyrics-theme .sv3-topbar .icon-btn {
+  border-color: rgba(255, 255, 255, .14) !important;
+  color: #c7d0e4 !important;
+}
+
+body.lyrics-theme .sv3-topbar .btn-outline {
+  border-color: rgba(255, 255, 255, .16) !important;
+  color: #e6ecff !important;
+}
+
+/* --------------------------------------------------------------------------
+   13. RESPONSIVE
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .study-nav {
+    flex-wrap: wrap !important;
+    padding: 10px 16px !important;
+    gap: 10px !important;
+  }
+
+  .study-nav .nav-study-links {
+    order: 3;
+    width: 100%;
+  }
+
+  .study-wrapper,
+  .alphabet-container,
+  .practice-container,
+  .vocab-container {
+    padding: 18px 16px 48px !important;
+  }
+
+  .study-breadcrumb-bar .breadcrumb-nav {
+    padding: 16px 16px 0 !important;
+  }
+
+  .study-mega-footer .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .practice-grid,
+  .alphabet-grid,
+  .char-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important;
+  }
+
+  .study-mega-footer .footer-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .study-mega-footer .footer-container {
+    padding: 26px 18px 18px !important;
+  }
+}

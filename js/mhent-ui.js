@@ -9,7 +9,7 @@ const svgWarning = `<svg viewBox="0 0 24 24" width="50" height="50" stroke="#f59
 // ==========================================
 // 1. POPUP THÔNG THƯỜNG
 // ==========================================
-window.showPopup = function(message, isError = false) {
+window.showPopup = function (message, isError = false) {
     removeExistingOverlays();
     const overlay = document.createElement('div');
     overlay.className = 'mhent-ui-overlay'; // Bỏ chữ 'show' ở đây
@@ -35,10 +35,10 @@ window.showPopup = function(message, isError = false) {
 // ==========================================
 // 2. POPUP XÁC NHẬN (CONFIRM)
 // ==========================================
-window.showConfirmPopup = function(title, message, onConfirm, onCancel) {
+window.showConfirmPopup = function (title, message, onConfirm, onCancel) {
     removeExistingOverlays();
     const overlay = document.createElement('div');
-    overlay.className = 'mhent-ui-overlay'; 
+    overlay.className = 'mhent-ui-overlay';
     overlay.id = 'mhent-active-confirm';
     overlay.innerHTML = `
         <div class="mhent-ui-box warning">
@@ -67,7 +67,7 @@ window.showConfirmPopup = function(title, message, onConfirm, onCancel) {
 // ==========================================
 // 🚀 TIỆN ÍCH DIALOG ASYNC / PROMISE CHUẨN UI
 // ==========================================
-window.mhentConfirm = function(titleOrMsg, msg) {
+window.mhentConfirm = function (titleOrMsg, msg) {
     return new Promise((resolve) => {
         const title = msg ? titleOrMsg : 'Xác nhận';
         const content = msg ? msg : titleOrMsg;
@@ -75,13 +75,13 @@ window.mhentConfirm = function(titleOrMsg, msg) {
     });
 };
 
-window.mhentPrompt = function(title, placeholder = '', defaultVal = '') {
+window.mhentPrompt = function (title, placeholder = '', defaultVal = '') {
     return new Promise((resolve) => {
         window.showInputPopup(
-            title, 
-            placeholder, 
-            'Xác nhận', 
-            (val) => resolve(val), 
+            title,
+            placeholder,
+            'Xác nhận',
+            (val) => resolve(val),
             () => resolve(null)
         );
         const inputField = document.getElementById('mhent-custom-input');
@@ -97,7 +97,7 @@ window.mhentPrompt = function(title, placeholder = '', defaultVal = '') {
 // ==========================================
 if (typeof window !== 'undefined') {
     const _nativeAlert = window.alert;
-    window.alert = function(msg) {
+    window.alert = function (msg) {
         const text = String(msg !== undefined ? msg : '');
         const isErr = /lỗi|error|thất bại|không thể|sai|chưa chọn|ít nhất|vui lòng/i.test(text);
         if (typeof window.showPopup === 'function') {
@@ -111,7 +111,7 @@ if (typeof window !== 'undefined') {
 
     if (typeof window.confirm === 'function') {
         const _nativeConfirm = window.confirm;
-        window.confirm = function(message) {
+        window.confirm = function (message) {
             console.warn('[MHEnt UI] Trình duyệt đang gọi confirm() nguyên bản đồng bộ. Vui lòng sử dụng window.mhentConfirm hoặc window.showConfirmPopup thay thế.');
             if (typeof window.showToast === 'function') {
                 window.showToast('Xác nhận thao tác', message || '', 'info');
@@ -121,10 +121,10 @@ if (typeof window !== 'undefined') {
     }
 
     if (typeof window.prompt === 'function') {
-        window.prompt = function(message, defaultVal) {
+        window.prompt = function (message, defaultVal) {
             console.warn('[MHEnt UI] Trình duyệt đang gọi prompt() nguyên bản. Vui lòng dùng window.mhentPrompt hoặc window.showInputPopup thay thế.');
             if (typeof window.showInputPopup === 'function') {
-                window.showInputPopup('Nhập thông tin', message || '', 'Xác nhận', () => {});
+                window.showInputPopup('Nhập thông tin', message || '', 'Xác nhận', () => { });
             }
             return defaultVal || null;
         };
@@ -134,7 +134,7 @@ if (typeof window !== 'undefined') {
 // ==========================================
 // HÀM TẮT POPUP CÓ ANIMATION OUT
 // ==========================================
-window.closePopup = function() {
+window.closePopup = function () {
     const popup = document.getElementById('mhent-active-popup');
     if (popup) {
         popup.classList.remove('show');
@@ -143,7 +143,7 @@ window.closePopup = function() {
     }
 };
 
-window.closeConfirmPopup = function() {
+window.closeConfirmPopup = function () {
     const confirm = document.getElementById('mhent-active-confirm');
     if (confirm) {
         confirm.classList.remove('show');
@@ -160,7 +160,7 @@ function removeExistingOverlays() {
 // ==========================================
 // 3. TOAST THÔNG BÁO GÓC MÀN HÌNH
 // ==========================================
-window.showToast = function(title, message, type = 'success') {
+window.showToast = function (title, message, type = 'success') {
     let container = document.getElementById('mhent-toast-container');
     if (!container) {
         container = document.createElement('div');
@@ -170,7 +170,7 @@ window.showToast = function(title, message, type = 'success') {
     const toast = document.createElement('div');
     toast.className = `mhent-toast ${type}`;
     let icon = type === 'error' ? svgError : (type === 'info' ? svgWarning : svgSuccess);
-    
+
     toast.innerHTML = `
         <div class="mhent-toast-icon">${icon}</div>
         <div class="mhent-toast-content">
@@ -179,9 +179,9 @@ window.showToast = function(title, message, type = 'success') {
         </div>
     `;
     container.appendChild(toast);
-    
-    setTimeout(() => { 
-        toast.style.animation = 'toastFadeOut 0.4s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275)'; 
+
+    setTimeout(() => {
+        toast.style.animation = 'toastFadeOut 0.4s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275)';
         setTimeout(() => toast.remove(), 400);
     }, 3000);
 };
@@ -190,20 +190,10 @@ window.showToast = function(title, message, type = 'success') {
 // CÁC HÀM TIỆN ÍCH (Giữ nguyên)
 // ==========================================
 function initializeBackToTopButton() {
-    if (document.getElementById('btn-back-to-top')) return;
-    const button = document.createElement('button');
-    button.id = 'btn-back-to-top';
-    button.type = 'button';
-    button.title = 'Lên đầu trang';
-    button.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>`;
-    button.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-    const toggleVisibility = () => { window.scrollY > 300 ? button.classList.add('visible') : button.classList.remove('visible'); };
-    window.addEventListener('scroll', toggleVisibility, { passive: true });
-    toggleVisibility();
-    document.body.appendChild(button);
+    return; // Disabled in modern app shell to avoid bottom strip overlay
 }
 
-window.openMHEntProfile = function() {
+window.openMHEntProfile = function () {
     const ssoUrl = 'https://accounts.mhentuniverse.com/profile';
     const isDesktop = Boolean(window.MHEntDesktop && window.MHEntDesktop.isDesktop);
     const isNativeApp = Boolean(window.AndroidAuth) || Boolean(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -216,13 +206,13 @@ window.openMHEntProfile = function() {
     }
 };
 
-window.openMHEntLogin = function(redirectUrl = null) {
+window.openMHEntLogin = function (redirectUrl = null) {
     const currentPath = redirectUrl || `${window.location.pathname}${window.location.search}${window.location.hash}`;
     const targetRedirect = currentPath.startsWith('http') ? currentPath : (window.location.origin + currentPath);
     const isDesktop = Boolean(window.MHEntDesktop && window.MHEntDesktop.isDesktop);
     const isNativeApp = Boolean(window.AndroidAuth) || Boolean(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
     const platform = isDesktop ? 'desktop' : (isNativeApp ? 'app' : 'web');
-    const ssoUrl = `https://accounts.mhentuniverse.com/login?source=mhentstudy&platform=${platform}&redirect=${encodeURIComponent(targetRedirect)}`;
+    const ssoUrl = `https://accounts.mhentuniverse.com/login?source=mhentstudy&platform=${platform}&prompt=select_account&redirect=${encodeURIComponent(targetRedirect)}`;
 
     if (isDesktop && window.MHEntDesktop && window.MHEntDesktop.openExternal) {
         window.MHEntDesktop.openExternal(ssoUrl);
@@ -233,13 +223,13 @@ window.openMHEntLogin = function(redirectUrl = null) {
     }
 };
 
-window.buildLoginRedirectUrl = function(defaultPath = null) {
+window.buildLoginRedirectUrl = function (defaultPath = null) {
     const currentPath = defaultPath || `${window.location.pathname}${window.location.search}${window.location.hash}`;
     const targetRedirect = currentPath.startsWith('http') ? currentPath : (window.location.origin + currentPath);
     return `https://accounts.mhentuniverse.com/login?source=mhentstudy&redirect=${encodeURIComponent(targetRedirect)}`;
 };
 
-window.redirectToLogin = function(defaultPath = null) {
+window.redirectToLogin = function (defaultPath = null) {
     window.openMHEntLogin(defaultPath);
 };
 
@@ -262,7 +252,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // ==========================================
 // 4. HIỆU ỨNG GÕ CHỮ (TYPING POPUP)
 // ==========================================
-window.showTypingPopup = function(message = "Đang xử lý...") {
+window.showTypingPopup = function (message = "Đang xử lý...") {
     if (document.getElementById('mhent-typing-overlay')) return;
     const overlay = document.createElement('div');
     overlay.id = 'mhent-typing-overlay';
@@ -276,7 +266,7 @@ window.showTypingPopup = function(message = "Đang xử lý...") {
     setTimeout(() => { overlay.classList.add('show'); }, 10);
 };
 
-window.hideTypingPopup = function() {
+window.hideTypingPopup = function () {
     const overlay = document.getElementById('mhent-typing-overlay');
     if (overlay) {
         overlay.classList.remove('show');
@@ -287,7 +277,7 @@ window.hideTypingPopup = function() {
 // ==========================================
 // 5. HIỆU ỨNG POPUP NHẬP LIỆU (INPUT DIALOG)
 // ==========================================
-window.showInputPopup = function(title, placeholder, confirmText, callback, onCancel) {
+window.showInputPopup = function (title, placeholder, confirmText, callback, onCancel) {
     if (document.getElementById('mhent-input-overlay')) return;
     const overlay = document.createElement('div');
     overlay.id = 'mhent-input-overlay';
@@ -320,7 +310,7 @@ window.showInputPopup = function(title, placeholder, confirmText, callback, onCa
     if (cancelBtn) cancelBtn.onclick = doCancel;
 
     if (inputField) {
-        inputField.addEventListener('keydown', function(e) {
+        inputField.addEventListener('keydown', function (e) {
             if (e.key === 'Enter') {
                 e.preventDefault();
                 document.getElementById('mhent-btn-confirm-input')?.click();
@@ -338,7 +328,7 @@ window.showInputPopup = function(title, placeholder, confirmText, callback, onCa
     });
 };
 
-window.closeInputPopup = function() {
+window.closeInputPopup = function () {
     const overlay = document.getElementById('mhent-input-overlay');
     if (overlay) {
         overlay.classList.remove('show');
@@ -377,10 +367,10 @@ const MHENT_UNIVERSES = {
         adminLabel: 'Admin Edu', studioLabel: 'Admin Edu',
         openCreation: false
     },
-    manga:  { name: 'Manga',  path: '#',       color: '#ec4899', roleKey: 'manga', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>', personalMenu: [], openCreation: false },
-    game: { 
-        name: 'Game', path: '/game', color: '#10b981', roleKey: 'game', 
-        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><circle cx="15.5" cy="15.5" r="1.5"></circle><circle cx="15.5" cy="8.5" r="1.5"></circle><circle cx="8.5" cy="15.5" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>', 
+    manga: { name: 'Manga', path: '#', color: '#ec4899', roleKey: 'manga', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>', personalMenu: [], openCreation: false },
+    game: {
+        name: 'Game', path: '/game', color: '#10b981', roleKey: 'game',
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><circle cx="15.5" cy="15.5" r="1.5"></circle><circle cx="15.5" cy="8.5" r="1.5"></circle><circle cx="8.5" cy="15.5" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>',
         personalMenu: [],
         // 👉 NÂNG CẤP: Dùng mảng adminMenus để chứa không giới hạn các trạm chỉ huy sub-sub-folder:
         adminMenus: [
@@ -388,21 +378,21 @@ const MHENT_UNIVERSES = {
             { title: 'Admin Cờ Tướng', url: '/game/xiangqi/admin', icon: 'fa-chess-knight', roleKey: 'xiangqi' }
             // Sau này làm Caro hay Uno, cậu chỉ cần thêm 1 dòng vào đây là xong!
         ],
-        openCreation: false 
+        openCreation: false
     },
-    music:  { name: 'Music',  path: '#',       color: '#8b5cf6', roleKey: 'music', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>', personalMenu: [] },
-    novel:  { name: 'Novel',  path: '#',       color: '#f43f5e', roleKey: 'novel', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>', personalMenu: [] }
+    music: { name: 'Music', path: '#', color: '#8b5cf6', roleKey: 'music', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>', personalMenu: [] },
+    novel: { name: 'Novel', path: '#', color: '#f43f5e', roleKey: 'novel', icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>', personalMenu: [] }
 };
 
 // 2. HÀM MỞ MENU TRƯỢT NGANG (SIDE DRAWER V6.8 - PERFECT ROOT RBAC & AUTO SYNC)
-window.openSideDrawer = function() {
+window.openSideDrawer = function () {
     let oldDrawer = document.getElementById('mhent-side-drawer-overlay');
     if (oldDrawer) oldDrawer.remove();
 
     // [1] LẤY DỮ LIỆU TỪ BỘ NHỚ CACHE ĐA VŨ TRỤ (localStorage)
     let cachedProfileStr = localStorage.getItem('mhent_user_profile') || '{}';
     let cachedProfile = {};
-    try { cachedProfile = JSON.parse(cachedProfileStr); } catch(e) { cachedProfile = {}; }
+    try { cachedProfile = JSON.parse(cachedProfileStr); } catch (e) { cachedProfile = {}; }
 
     // 👉 CHÌA KHÓA VÀNG: Đưa hết về chữ thường để chống lỗi phân biệt Hoa/Thường (Admin, Root Admin -> admin, root)
     let userRole = (cachedProfile.role || localStorage.getItem('mhent_user_role') || '').toLowerCase();
@@ -413,13 +403,13 @@ window.openSideDrawer = function() {
     let profileEl = document.getElementById('user-profile');
     let nameEl = document.getElementById('user-name') || document.getElementById('creator-name-title');
     let avtEl = document.getElementById('user-avatar');
-    
+
     let isLoginBtnVisible = loginBtn && (window.getComputedStyle(loginBtn).display !== 'none' || loginBtn.style.display === 'block' || loginBtn.style.display === 'inline-block' || loginBtn.style.display === 'flex');
     let isProfileVisible = profileEl && window.getComputedStyle(profileEl).display !== 'none';
-    
+
     let isProtectedPage = currentPath.includes('/admin') || currentPath.includes('/studio');
-    let hasValidMemory = (cachedProfile.email !== undefined && cachedProfile.email !== "") || 
-                         (userRole !== '' && userRole !== 'guest' && userRole !== 'null');
+    let hasValidMemory = (cachedProfile.email !== undefined && cachedProfile.email !== "") ||
+        (userRole !== '' && userRole !== 'guest' && userRole !== 'null');
 
     let isLoggedOut = true;
     if (isLoginBtnVisible && !isProtectedPage) {
@@ -444,12 +434,12 @@ window.openSideDrawer = function() {
     let teamBadgeHTML = "";
 
     // 👉 QUÉT QUYÈN ROOT ADMIN SIÊU NHẠY (Nhận diện mọi từ khóa: admin, root, boss, chủ tịch)
-    let isRootAdmin = currentPath.includes('/admin') || 
-                      userRole.includes('admin') || 
-                      userRole.includes('root') || 
-                      userRole.includes('chủ tịch') || 
-                      userRole.includes('boss') || 
-                      (window.currentUserRole && window.currentUserRole.toLowerCase().includes('admin'));
+    let isRootAdmin = currentPath.includes('/admin') ||
+        userRole.includes('admin') ||
+        userRole.includes('root') ||
+        userRole.includes('chủ tịch') ||
+        userRole.includes('boss') ||
+        (window.currentUserRole && window.currentUserRole.toLowerCase().includes('admin'));
 
     // KHI ĐÃ ĐĂNG NHẬP -> XỬ LÝ QUYỀN LỰC VÀ NHÓM DỊCH ĐA VŨ TRỤ:
     if (!isLoggedOut) {
@@ -507,7 +497,7 @@ window.openSideDrawer = function() {
     let overlay = document.createElement('div');
     overlay.className = 'mhent-drawer-overlay';
     overlay.id = 'mhent-side-drawer-overlay';
-    overlay.onclick = function(e) { if (e.target === overlay) window.closeSideDrawer(); };
+    overlay.onclick = function (e) { if (e.target === overlay) window.closeSideDrawer(); };
 
     // [4] XÂY DỰNG DANH SÁCH MENU:
     let menuHTML = '';
@@ -544,25 +534,25 @@ window.openSideDrawer = function() {
         let studioButtonsHTML = '';
         let localAdminButtonsHTML = '';
         let rootAdminButtonHTML = '';
-        
-        let isRootAdmin = currentPath.includes('/admin') || 
-                          userRole.includes('admin') || 
-                          userRole.includes('root') || 
-                          userRole.includes('chủ tịch') || 
-                          userRole.includes('boss') || 
-                          (window.currentUserRole && window.currentUserRole.toLowerCase().includes('admin'));
+
+        let isRootAdmin = currentPath.includes('/admin') ||
+            userRole.includes('admin') ||
+            userRole.includes('root') ||
+            userRole.includes('chủ tịch') ||
+            userRole.includes('boss') ||
+            (window.currentUserRole && window.currentUserRole.toLowerCase().includes('admin'));
 
         // 1. QUÉT NÚT BẢN ĐỊA (Chỉ vẽ của Phân khu đang đứng)
         Object.keys(MHENT_UNIVERSES).forEach(key => {
             let uni = MHENT_UNIVERSES[key];
             let isCurrentUni = (currentUni && currentUni === uni);
-            
+
             if (isCurrentUni) {
                 // Vẽ nút Studio của phân khu
                 if (uni.studioUrl) {
                     let hasUniRole = userRole.includes(key) || (uni.roleKey && userRole.includes(uni.roleKey));
                     let hasGeneralStudioRole = userRole.includes('studio') || userRole.includes('creator') || userRole.includes('uploader') || userRole.includes('teacher');
-                    
+
                     if (isRootAdmin || hasUniRole || hasGeneralStudioRole || uni.openCreation === true) {
                         let badgeText = uni.openCreation ? "FREE" : "CREATOR";
                         let badgeBg = uni.openCreation ? "#10b98122" : `${uni.color}22`;
@@ -579,13 +569,13 @@ window.openSideDrawer = function() {
 
                 // Vẽ nút Admin riêng của phân khu (Khác /admin tối cao)
                 let canAccessUniAdmin = isRootAdmin || userRole.includes('admin_' + key) || (uni.roleKey && userRole.includes('admin_' + uni.roleKey)) || userRole.includes('game');
-                
+
                 // 👉 TRƯỜNG HỢP 1: Nếu phân khu có nhiều Sub-Admin (Mảng adminMenus như Vũ trụ Game)
                 if (Array.isArray(uni.adminMenus)) {
                     uni.adminMenus.forEach(subAdmin => {
                         // Kiểm tra quyền: Chủ tịch hoặc có quyền chung của Vũ trụ Game, HOẶC có quyền riêng của từng môn (ví dụ: role 'chess')
                         let canAccessSub = canAccessUniAdmin || (subAdmin.roleKey && (userRole.includes(subAdmin.roleKey) || userRole.includes('admin_' + subAdmin.roleKey)));
-                        
+
                         if (canAccessSub) {
                             localAdminButtonsHTML += `
                                 <a onclick="window.location.href='${subAdmin.url}'; closeSideDrawer();" class="drawer-item" style="color: #3b82f6;">
@@ -595,7 +585,7 @@ window.openSideDrawer = function() {
                             `;
                         }
                     });
-                } 
+                }
                 // 👉 TRƯỜNG HỢP 2: Nếu chỉ có 1 Admin duy nhất dạng chuỗi (Như Cinema, Arena, Edu)
                 else if (uni.adminUrl && uni.adminUrl !== '/admin') {
                     if (canAccessUniAdmin) {
@@ -629,7 +619,7 @@ window.openSideDrawer = function() {
             menuHTML += `<div style="font-size: 11px; font-weight: 900; color: var(--text-muted); text-transform: uppercase; margin: 15px 0 5px 10px; letter-spacing: 1px;">Khu Vực Điều Hành</div>`;
             menuHTML += rootAdminButtonHTML;
         }
-        
+
         menuHTML += `
             <div style="height: 1px; background: var(--border-color); margin: 10px 5px;"></div>
             <a onclick="window.openNavCustomizer(); closeSideDrawer();" class="drawer-item">
@@ -704,7 +694,7 @@ window.addEventListener('DOMContentLoaded', () => {
             const { getAuth, onAuthStateChanged } = await import("https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js");
             const { getFirestore, doc, getDoc } = await import("https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js");
             const { getApps } = await import("https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js");
-            
+
             if (getApps().length > 0) {
                 const auth = getAuth();
                 const db = getFirestore();
@@ -729,16 +719,16 @@ window.addEventListener('DOMContentLoaded', () => {
                                     teamEdu: uData.teamEdu || uData.teamTeach || uData.teamName || ''
                                 }));
                             }
-                        } catch(e) {}
+                        } catch (e) { }
                     }
                 });
             }
-        } catch(e) {}
+        } catch (e) { }
     }, 500);
 });
 
 // 3. HÀM ĐÓNG MENU TRƯỢT NGANG
-window.closeSideDrawer = function() {
+window.closeSideDrawer = function () {
     let overlay = document.getElementById('mhent-side-drawer-overlay');
     if (overlay) {
         overlay.classList.remove('show');
@@ -747,7 +737,7 @@ window.closeSideDrawer = function() {
 };
 
 // 4. HÀM MỞ MENU TRƯỢT BÊN TRÁI CHO ADMIN / STUDIO
-window.toggleAdminLeftDrawer = function() {
+window.toggleAdminLeftDrawer = function () {
     let sidebar = document.querySelector('.admin-sidebar');
     if (!sidebar) return;
 
@@ -756,7 +746,7 @@ window.toggleAdminLeftDrawer = function() {
         overlay = document.createElement('div');
         overlay.id = 'admin-left-overlay';
         overlay.className = 'mhent-drawer-overlay';
-        overlay.onclick = function() { window.toggleAdminLeftDrawer(); };
+        overlay.onclick = function () { window.toggleAdminLeftDrawer(); };
         document.body.appendChild(overlay);
     }
 
@@ -776,7 +766,7 @@ window.toggleAdminLeftDrawer = function() {
 // ==========================================
 // 5. HÀM VẼ MENU ĐÁY TỰ ĐỘNG DÀNH CHO STUDY (ĐÃ VÔ HIỆU HÓA HOÀN TOÀN ĐỂ TRẢ LẠI 100% DIỆN TÍCH MÀN HÌNH)
 // ==========================================
-window.renderBottomNav = function() {
+window.renderBottomNav = function () {
     let existingNav = document.getElementById('mhent-bottom-nav');
     if (existingNav) existingNav.remove();
 };
@@ -784,7 +774,7 @@ window.renderBottomNav = function() {
 // ==========================================
 // 6. MENU TRƯỢT TIỆN ÍCH DÀNH CHO STUDY (SIDE DRAWER)
 // ==========================================
-window.closeSideDrawer = function() {
+window.closeSideDrawer = function () {
     let overlay = document.getElementById('mhent-study-drawer-overlay') || document.getElementById('mhent-side-drawer-overlay');
     if (overlay) {
         overlay.classList.remove('show');
@@ -792,12 +782,12 @@ window.closeSideDrawer = function() {
     }
 };
 
-window.openSideDrawer = function() {
+window.openSideDrawer = function () {
     let oldOverlay = document.getElementById('mhent-study-drawer-overlay') || document.getElementById('mhent-side-drawer-overlay');
     if (oldOverlay) oldOverlay.remove();
 
     let cachedProfile = {};
-    try { cachedProfile = JSON.parse(localStorage.getItem('mhent_user_profile') || '{}'); } catch(e) {}
+    try { cachedProfile = JSON.parse(localStorage.getItem('mhent_user_profile') || '{}'); } catch (e) { }
     let nameEl = document.getElementById('user-name');
     let avtEl = document.getElementById('user-avatar');
     let streak = window.studyStorage ? window.studyStorage.getStreak() : (document.getElementById('streakNum')?.innerText || '1');
@@ -824,7 +814,7 @@ window.openSideDrawer = function() {
     let overlay = document.createElement('div');
     overlay.id = 'mhent-study-drawer-overlay';
     overlay.className = 'mhent-drawer-overlay';
-    overlay.onclick = function(e) {
+    overlay.onclick = function (e) {
         if (e.target === overlay) {
             window.closeSideDrawer();
         }
@@ -962,16 +952,9 @@ function renderDesktopTitlebar() {
     titlebar.className = 'mhent-desktop-titlebar';
     titlebar.innerHTML = `
         <div class="titlebar-drag-region" id="titlebarDragArea">
-            <div class="titlebar-left">
-                <img src="/assets/study-logo.png" alt="MHEnt Study Logo" class="titlebar-logo" onerror="this.src='/assets/icon-web.png'">
-                <span class="titlebar-title">MHEnt. Study</span>
-                <span class="titlebar-tag">DESKTOP APP</span>
-            </div>
-            <div class="titlebar-center">
-                <span class="titlebar-pill" id="titlebarDiscordPill">
-                    <span class="pulse-dot"></span> <span id="titlebarDiscordText">Discord: Sẵn sàng</span>
-                </span>
-            </div>
+            <span class="titlebar-pill" id="titlebarDiscordPill">
+                <span class="pulse-dot"></span> <span id="titlebarDiscordText">Discord: Sẵn sàng</span>
+            </span>
         </div>
         <div class="titlebar-window-controls">
             <button class="win-btn win-min" id="winBtnMin" title="Thu nhỏ (Minimize)">
@@ -987,6 +970,8 @@ function renderDesktopTitlebar() {
     `;
 
     document.body.prepend(titlebar);
+    document.body.classList.add('has-titlebar');
+    document.documentElement.classList.add('has-titlebar');
 
     // Event listeners
     const btnMin = document.getElementById('winBtnMin');
@@ -1023,29 +1008,7 @@ function renderDesktopTitlebar() {
 }
 
 function renderAppStatusBar() {
-    if (document.getElementById('mhent-app-status-bar')) return;
-
-    const bar = document.createElement('div');
-    bar.id = 'mhent-app-status-bar';
-    bar.className = 'mhent-app-status-bar';
-    bar.innerHTML = `
-        <div class="status-bar-left">
-            <span class="status-dot"></span>
-            <span class="status-node-label">MHEnt Study Node (Local Core)</span>
-            <span class="status-badge-offline">Offline Ready</span>
-        </div>
-        <div class="status-bar-center">
-            <span id="appStatusActivity"><i class="fa-solid fa-graduation-cap"></i> Không Gian Học Ngoại Ngữ Đa Vũ Trụ</span>
-        </div>
-        <div class="status-bar-right">
-            <span class="status-discord-pill" id="statusBarDiscordPill">
-                <i class="fa-brands fa-discord"></i> <span id="statusBarDiscordText">Discord RPC Sẵn Sàng</span>
-            </span>
-            <span class="status-app-version">v2.2.0</span>
-        </div>
-    `;
-
-    document.body.appendChild(bar);
+    return; // Disabled in modern UI to keep clean layout
 }
 
 // PWA Install Prompt Handler for Web users
@@ -1091,22 +1054,163 @@ document.addEventListener("DOMContentLoaded", () => {
     let avt = document.getElementById('user-avatar');
     if (userProf) {
         userProf.style.cursor = 'pointer';
-        userProf.onclick = function(e) {
+        userProf.onclick = function (e) {
             e.preventDefault();
             window.openSideDrawer();
         };
     } else if (avt) {
         avt.style.cursor = 'pointer';
-        avt.onclick = function(e) {
+        avt.onclick = function (e) {
             e.preventDefault();
             window.openSideDrawer();
         };
     }
 
     // Đóng drawer khi nhấn phím Escape
-    document.addEventListener('keydown', function(e) {
+    document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' || e.code === 'Escape') {
             window.closeSideDrawer();
         }
     });
+
+    // Khởi tạo tính năng co giãn và thu gọn tối giản cho Sidebar
+    initModernSidebar();
 });
+
+// ==========================================
+// 8. MODERN RESIZABLE & COLLAPSIBLE SIDEBAR
+// ==========================================
+function initModernSidebar() {
+    const sidebar = document.querySelector('.study-app-sidebar');
+    if (!sidebar) return;
+
+    // 1. Khôi phục độ rộng và trạng thái thu gọn từ LocalStorage
+    const savedWidth = localStorage.getItem('mhent_sidebar_width');
+    const isCollapsed = localStorage.getItem('mhent_sidebar_collapsed') === '1';
+
+    if (savedWidth && !isCollapsed) {
+        document.documentElement.style.setProperty('--sidebar-width', savedWidth);
+        sidebar.style.setProperty('--sidebar-width', savedWidth);
+    }
+
+    if (isCollapsed) {
+        sidebar.classList.add('collapsed');
+        document.body.classList.add('sidebar-collapsed');
+    }
+
+    // 2. Thêm thanh kéo Resize nếu chưa có
+    let resizer = sidebar.querySelector('.sidebar-resizer');
+    if (!resizer) {
+        resizer = document.createElement('div');
+        resizer.className = 'sidebar-resizer';
+        resizer.title = 'Kéo để chỉnh độ rộng Sidebar (Nhấp đúp để đặt lại)';
+        sidebar.appendChild(resizer);
+    }
+
+    // 3. Thêm nút thu gọn / mở rộng Sidebar ở Brand Header nếu chưa có
+    const brand = sidebar.querySelector('.sidebar-brand');
+    let toggleBtn = sidebar.querySelector('.sidebar-toggle-btn');
+    if (brand && !toggleBtn) {
+        toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'sidebar-toggle-btn';
+        toggleBtn.title = 'Thu gọn / Mở rộng Sidebar (Ctrl+B)';
+        brand.appendChild(toggleBtn);
+    }
+    if (toggleBtn) {
+        toggleBtn.innerHTML = isCollapsed
+            ? '<i class="fa-solid fa-angles-right"></i>'
+            : '<i class="fa-solid fa-angles-left"></i>';
+        toggleBtn.onclick = (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleSidebarCollapse();
+        };
+    }
+
+    // 5. Hàm Toggle Collapse
+    function toggleSidebarCollapse() {
+        const nowCollapsed = sidebar.classList.toggle('collapsed');
+        document.body.classList.toggle('sidebar-collapsed', nowCollapsed);
+        localStorage.setItem('mhent_sidebar_collapsed', nowCollapsed ? '1' : '0');
+
+        if (toggleBtn) {
+            toggleBtn.innerHTML = nowCollapsed
+                ? '<i class="fa-solid fa-angles-right"></i>'
+                : '<i class="fa-solid fa-angles-left"></i>';
+        }
+
+        if (!nowCollapsed) {
+            const restoredWidth = localStorage.getItem('mhent_sidebar_width') || '250px';
+            document.documentElement.style.setProperty('--sidebar-width', restoredWidth);
+        }
+    }
+    window.toggleSidebarCollapse = toggleSidebarCollapse;
+
+    // 6. Xử lý Drag Resize
+    let startX = 0;
+    let startWidth = 0;
+    let isDragging = false;
+
+    function onMouseDown(e) {
+        if (sidebar.classList.contains('collapsed')) return;
+        isDragging = true;
+        startX = e.clientX;
+        startWidth = sidebar.getBoundingClientRect().width;
+        document.body.classList.add('is-resizing-sidebar');
+        resizer.classList.add('is-dragging');
+
+        window.addEventListener('mousemove', onMouseMove);
+        window.addEventListener('mouseup', onMouseUp);
+        e.preventDefault();
+    }
+
+    function onMouseMove(e) {
+        if (!isDragging) return;
+        const delta = e.clientX - startX;
+        let newWidth = Math.round(startWidth + delta);
+        if (newWidth < 200) newWidth = 200;
+        if (newWidth > 450) newWidth = 450;
+
+        document.documentElement.style.setProperty('--sidebar-width', `${newWidth}px`);
+        sidebar.style.setProperty('--sidebar-width', `${newWidth}px`);
+    }
+
+    function onMouseUp() {
+        if (!isDragging) return;
+        isDragging = false;
+        document.body.classList.remove('is-resizing-sidebar');
+        resizer.classList.remove('is-dragging');
+
+        const currentW = sidebar.getBoundingClientRect().width;
+        localStorage.setItem('mhent_sidebar_width', `${Math.round(currentW)}px`);
+
+        window.removeEventListener('mousemove', onMouseMove);
+        window.removeEventListener('mouseup', onMouseUp);
+    }
+
+    resizer.addEventListener('mousedown', onMouseDown);
+
+    // Double-click to reset
+    resizer.addEventListener('dblclick', () => {
+        document.documentElement.style.setProperty('--sidebar-width', '250px');
+        sidebar.style.setProperty('--sidebar-width', '250px');
+        localStorage.setItem('mhent_sidebar_width', '250px');
+    });
+
+    // 7. Shortcut Ctrl+B / Cmd+B
+    document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && (e.key === 'b' || e.key === 'B')) {
+            e.preventDefault();
+            toggleSidebarCollapse();
+        }
+    });
+
+    // 8. Tự động thêm title tooltip cho các sidebar-item để khi thu gọn hover vào vẫn biết là gì
+    sidebar.querySelectorAll('.sidebar-item').forEach(item => {
+        const text = item.querySelector('span')?.textContent?.trim();
+        if (text && !item.hasAttribute('title')) {
+            item.setAttribute('title', text);
+        }
+    });
+}

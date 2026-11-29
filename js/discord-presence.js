@@ -147,8 +147,8 @@
             // Đảm bảo luôn có nút tương tác chuẩn MHEnt Universe
             if (activity && (!activity.buttons || activity.buttons.length === 0)) {
                 activity.buttons = [
-                    { label: 'Học cùng tớ ✨', url: window.location.href.startsWith('http') ? window.location.href : 'https://www.mhentuniverse.com' },
-                    { label: 'MHEnt Universe 🌌', url: 'https://www.mhentuniverse.com' }
+                    { label: 'Học cùng tớ ', url: window.location.href.startsWith('http') ? window.location.href : 'https://www.mhentuniverse.com' },
+                    { label: 'MHEnt Universe ', url: 'https://www.mhentuniverse.com' }
                 ];
             }
 
@@ -220,7 +220,7 @@
         }
 
         // =========================================================
-        // 🎯 CÁC MẪU ACTIVITY CHUYÊN BIỆT CHO MHENT STUDY
+        //  CÁC MẪU ACTIVITY CHUYÊN BIỆT CHO MHENT STUDY
         // =========================================================
 
         /**
@@ -244,8 +244,8 @@
                 smallImage: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/2728.png',
                 smallImageText: langName,
                 buttons: [
-                    { label: 'Học bài này cùng tớ 📖', url: shareUrl },
-                    { label: 'MHEnt Study 🌌', url: 'https://www.mhentuniverse.com' }
+                    { label: 'Học bài này cùng tớ ', url: shareUrl },
+                    { label: 'MHEnt Study ', url: 'https://www.mhentuniverse.com' }
                 ]
             });
         }
@@ -267,8 +267,8 @@
                 smallImage: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f525.png',
                 smallImageText: 'Streak Hot',
                 buttons: [
-                    { label: 'Lật thẻ cùng tớ 🎴', url: window.location.href },
-                    { label: 'MHEnt Study 🌌', url: 'https://www.mhentuniverse.com' }
+                    { label: 'Lật thẻ cùng tớ ', url: window.location.href },
+                    { label: 'MHEnt Study ', url: 'https://www.mhentuniverse.com' }
                 ]
             });
         }
@@ -293,7 +293,7 @@
             }
 
             const langMap = { en: 'Tiếng Anh 🇬🇧', ko: 'Tiếng Hàn 🇰🇷', ja: 'Tiếng Nhật 🇯🇵', zh: 'Tiếng Trung 🇨🇳', vi: 'Tiếng Việt 🇻🇳' };
-            const langLabel = langMap[language] || 'Lyrics Hub 🎵';
+            const langLabel = langMap[language] || 'Lyrics Hub ';
 
             const activity = {
                 details: `${(title || 'Bài Hát').substring(0, 80)}`,
@@ -308,8 +308,8 @@
                     : 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/23f8.png',
                 smallImageText: isPlaying ? 'Đang phát • MHEnt Universe' : 'Tạm dừng • MHEnt Universe',
                 buttons: [
-                    { label: 'Nghe & Học cùng 🎧', url: songId ? `https://study.mhentuniverse.com/lyrics?song=${encodeURIComponent(songId)}` : 'https://study.mhentuniverse.com/lyrics' },
-                    { label: 'MHEnt Universe 🌌', url: 'https://www.mhentuniverse.com' }
+                    { label: 'Nghe & Học cùng ', url: songId ? `https://study.mhentuniverse.com/lyrics?song=${encodeURIComponent(songId)}` : 'https://study.mhentuniverse.com/lyrics' },
+                    { label: 'MHEnt Universe ', url: 'https://www.mhentuniverse.com' }
                 ]
             };
 
@@ -343,8 +343,8 @@
                 smallImage: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4fa.png',
                 smallImageText: 'Watching Movie',
                 buttons: [
-                    { label: 'Xem cùng tớ 🍿', url: window.location.href },
-                    { label: 'MHEnt Cinema 🎬', url: 'https://cinema.mhentuniverse.com' }
+                    { label: 'Xem cùng tớ ', url: window.location.href },
+                    { label: 'MHEnt Cinema ', url: 'https://cinema.mhentuniverse.com' }
                 ]
             };
 
@@ -364,7 +364,7 @@
         setQuizActivity({ gameTitle, score, streak, language }) {
             this.setActivity({
                 details: `Đấu trường: ${gameTitle || 'Trắc nghiệm tốc độ'}`,
-                state: `Điểm: ${score || 0} • Chuỗi ngày: ${streak || 1} 🔥`,
+                state: `Điểm: ${score || 0} • Chuỗi ngày: ${streak || 1} `,
                 type: 0,
                 startTimestamp: this.sessionStartTime,
                 largeImage: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f3af.png',
@@ -477,7 +477,7 @@
         }
 
         // =========================================================
-        // 🎨 GIAO DIỆN NÚT TRẠNG THÁI & MODAL CÀI ĐẶT DISCORD
+        //  GIAO DIỆN NÚT TRẠNG THÁI & MODAL CÀI ĐẶT DISCORD
         // =========================================================
 
         injectDiscordUI() {
@@ -665,7 +665,7 @@
                                 ${act.state || 'Đang ôn từ vựng & luyện thẻ 3D'}
                             </div>
                             <div style="font-size: 11px; color: #64748b; margin-top: 4px;">
-                                ⏱️ 00:15:30 elapsed • 🇬🇧 🇯🇵 🇰🇷 🇨🇳
+                                ⏱ 00:15:30 elapsed • 🇬🇧 🇯🇵 🇰🇷 🇨🇳
                             </div>
                         </div>
                     </div>
@@ -709,14 +709,14 @@
 
             document.getElementById('btn-test-discord').onclick = () => {
                 this.setActivity({
-                    details: 'Đang trải nghiệm MHEnt Study Universe ✨',
+                    details: 'Đang trải nghiệm MHEnt Study Universe ',
                     state: 'Test kết nối Discord Rich Presence cực mượt!',
                     startTimestamp: Math.floor(Date.now() / 1000),
                     largeImage: 'https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f31f.png',
                     largeImageText: 'MHEnt Universe Test',
                     buttons: [
-                        { label: 'Học cùng tớ 🌸', url: 'https://study.mhentuniverse.com' },
-                        { label: 'MHEnt Universe 🌌', url: 'https://www.mhentuniverse.com' }
+                        { label: 'Học cùng tớ ', url: 'https://study.mhentuniverse.com' },
+                        { label: 'MHEnt Universe ', url: 'https://www.mhentuniverse.com' }
                     ]
                 });
                 if (typeof window.showToast === 'function') {

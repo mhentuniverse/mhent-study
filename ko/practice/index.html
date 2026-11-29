@@ -23,7 +23,7 @@
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/icon-web.png">
     
     <link rel="stylesheet" href="/css/study-core.css">
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         
@@ -70,112 +70,111 @@
             gap: 6px;
         }
     </style>
-    <link rel="stylesheet" href="/css/mhent-link-theme.css">
+    <!-- Hệ thống thiết kế V3 (màu thương hiệu MHEnt) -->
+    <link rel="stylesheet" href="/css/study-v3.css?v=3.8.0">
+    <link rel="stylesheet" href="/css/study-v3-legacy.css?v=3.8.0">
+    <link rel="stylesheet" href="/css/study-v3-apps.css?v=3.8.0">
 </head>
 <body class="theme-edu">
 
-    <nav class="study-nav">
-        <a href="/" class="nav-brand-box">
-            <img src="/assets/study-logo.png" alt="MHEnt Study Logo" class="brand-avatar" onerror="this.src=\'/assets/icon-web.png\'">
-            <div class="brand-title-wrap">
-                <span class="brand-main-title">MHEnt. <span>Study</span></span>
-                <span class="brand-sub-badge">KOREAN SPACE</span>
-            </div>
+    <header class="sv3-topbar">
+        <a href="/" class="sv3-brand">
+            <img src="/assets/study-logo.png" alt="" onerror="this.src='/assets/icon-web.png'">
+            <span>MHEnt<span class="dot">.</span> Study</span>
         </a>
-        <div class="nav-study-links">
-            <a href="/" class="study-link">Tổng quan</a>
-            <a href="/ko" class="study-link">🇰🇷 Tiếng Hàn</a>
-            <a href="/ko/alphabet" class="study-link">Bảng Hangeul</a>
-            <a href="/ko/practice/vocab" class="study-link">Sổ từ vựng</a>
-            <a href="/ko/practice/flashcards" class="study-link">Flashcards 3D</a>
-            <a href="/ko/practice/quiz" class="study-link">⚡ Quiz Tổng Hợp</a>
-        </div>
+        <nav class="sv3-topnav" aria-label="Điều hướng Tiếng Hàn">
+            <a href="/">Tổng quan</a>
+            <a href="/ko">Tiếng Hàn</a>
+            <a href="/ko/alphabet">Bảng Hangeul</a>
+            <a href="/ko/practice/vocab">Sổ từ vựng</a>
+            <a href="/ko/practice" class="active" aria-current="page">Luyện tập</a>
+            <a href="/ko/practice/quiz">Quiz</a>
+        </nav>
         <div class="nav-study-actions">
-            <button class="theme-toggle-btn" onclick="toggleDarkMode()"><i class="fa-solid fa-moon"></i></button>
-            <a href="/ko" class="auth-btn-pill" style="background: #ec4899;"><i class="fa-solid fa-arrow-left"></i> Về Hub Hàn</a>
+            <button type="button" class="icon-btn" onclick="toggleDarkMode()" title="Chế độ sáng / tối"
+                aria-label="Chế độ sáng / tối">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <a href="/ko/practice" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-left"></i> Về Hub</a>
         </div>
-    </nav>
+    </header>
 
     <div class="study-breadcrumb-bar">
         <div class="breadcrumb-nav">
             <a href="/">Trang chủ</a> <span>/</span>
-            <a href="/ko">🇰🇷 Tiếng Hàn</a> <span>/</span>
+            <a href="/ko"> Tiếng Hàn</a> <span>/</span>
             <span class="current">Phòng Luyện Tập Đa Năng</span>
         </div>
     </div>
 
     <main class="study-wrapper">
-        <div style="background: linear-gradient(135deg, rgba(236, 72, 153, 0.12), rgba(14, 165, 233, 0.1)); border: 1px solid rgba(236, 72, 153, 0.3); border-radius: var(--radius-card); padding: 24px; margin-bottom: 24px;">
-            <span style="font-size: 13px; font-weight: 800; color: #ec4899; text-transform: uppercase;">PRACTICE ARENA</span>
-            <h1 style="font-size: 26px; font-weight: 900; margin: 4px 0 8px 0;">🏋️ Phòng Luyện Tập Tiếng Hàn Quốc</h1>
-            <p style="font-size: 14.5px; color: var(--study-text-muted); margin: 0;">Lựa chọn phương pháp ôn luyện chủ động để ghi nhớ từ vựng sâu sắc và rèn luyện phản xạ nhanh chóng.</p>
+        <div>
+            <span>PRACTICE ARENA</span>
+            <h1> Phòng Luyện Tập Tiếng Hàn Quốc</h1>
+            <p>Lựa chọn phương pháp ôn luyện chủ động để ghi nhớ từ vựng sâu sắc và rèn luyện phản xạ nhanh chóng.</p>
         </div>
 
         <div class="practice-grid">
-            <div class="mode-box btn-open-ai-creator" data-lang="ko" style="cursor: pointer; border: 2px dashed #ec4899; background: linear-gradient(135deg, rgba(236, 72, 153, 0.05), rgba(14, 165, 233, 0.05));">
-                <div class="mode-icon">✨</div>
-                <h2 class="mode-title" style="color: #ec4899;">Tạo Bài Học Mới (AI / Thủ công)</h2>
+            <div class="mode-box btn-open-ai-creator" data-lang="ko">
+                <div class="mode-icon"></div>
+                <h2 class="mode-title">Tạo Bài Học Mới (AI / Thủ công)</h2>
                 <p class="mode-desc">Quét ảnh chụp giáo trình tiếng Hàn, vở ghi hoặc dán văn bản để AI tự động bóc tách từ vựng Hangeul, phiên âm và nghĩa tiếng Việt.</p>
-                <div class="mode-action" style="color: #ec4899;">Bắt đầu tạo bài ngay →</div>
+                <div class="mode-action">Bắt đầu tạo bài ngay →</div>
             </div>
 
             <a href="/ko/practice/vocab" class="mode-box">
-                <div class="mode-icon">📝</div>
+                <div class="mode-icon"></div>
                 <h2 class="mode-title">Sổ Tay Từ Vựng Thông Minh</h2>
                 <p class="mode-desc">Gõ từ kiểm tra Đúng/Sai tức thì (Active Recall), theo dõi chu kỳ 4 lần ôn tập ngắt quãng khoa học và nghe phát âm chuẩn Seoul.</p>
                 <div class="mode-action">Mở Sổ từ vựng →</div>
             </a>
 
             <a href="/ko/practice/flashcards" class="mode-box">
-                <div class="mode-icon">🎴</div>
+                <div class="mode-icon"></div>
                 <h2 class="mode-title">Flashcards 3D Phản Xạ</h2>
                 <p class="mode-desc">Lật thẻ 3D tốc độ cao, hỗ trợ phím cách [Space] và phím mũi tên [← / →], tự động phát âm và đánh giá mức độ thuộc bài.</p>
                 <div class="mode-action">Luyện thẻ 3D →</div>
             </a>
 
-            <a href="/ko/practice/quiz" class="mode-box" style="border: 2px solid rgba(236,72,153,0.35); background: linear-gradient(135deg, rgba(236,72,153,0.06), rgba(14,165,233,0.06));">
-                <div class="mode-icon">⚡</div>
-                <h2 class="mode-title" style="color: #ec4899;">Đấu Trường Quiz Tổng Hợp</h2>
+            <a href="/ko/practice/quiz" class="mode-box">
+                <div class="mode-icon"></div>
+                <h2 class="mode-title">Đấu Trường Quiz Tổng Hợp</h2>
                 <p class="mode-desc">7 dạng câu hỏi trộn ngẫu nhiên: Điền từ, Nghe chọn, Hangeul ABCD, Gõ từ và Scramble. Có streak, tính giờ, gợi ý 3 cấp độ và bảng phân loại từ!</p>
-                <div class="mode-action" style="color: #ec4899;">Vào Quiz Arena ngay →</div>
+                <div class="mode-action">Vào Quiz Arena ngay →</div>
             </a>
         </div>
 
         <!-- Section: Luyện từng dạng riêng -->
-        <div style="margin-top: 32px; margin-bottom: 16px;">
-            <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
-                <div style="flex:1; height:1px; background: var(--study-border);"></div>
-                <span style="font-size:12px; font-weight:800; color:var(--study-text-muted); text-transform:uppercase; letter-spacing:0.08em; white-space:nowrap;">🎮 Luyện Từng Dạng Câu Hỏi Riêng</span>
-                <div style="flex:1; height:1px; background: var(--study-border);"></div>
-            </div>
-            <p style="font-size:13.5px; color:var(--study-text-muted); margin-bottom:16px; text-align:center;">Tập trung luyện một loại câu hỏi cụ thể. Sau khi hoàn thành sẽ có bảng kết quả từng từ — thuộc hay chưa thuộc.</p>
+        <div>
+            <h2 class="sv3-sub-head"><span>Luyện Từng Dạng Câu Hỏi Riêng</span></h2>
+            <p class="sv3-sub-note">Tập trung luyện một loại câu hỏi cụ thể. Sau khi hoàn thành sẽ có bảng kết quả từng từ — thuộc hay chưa thuộc.</p>
             <div class="practice-grid">
                 <a href="/ko/practice/mode-meaning-abcd" class="mode-box">
-                    <div class="mode-icon">🎯</div>
+                    <div class="mode-icon"></div>
                     <h2 class="mode-title">Trắc Nghiệm Nghĩa ↔ Từ</h2>
                     <p class="mode-desc">Nhìn nghĩa chọn từ và nhìn từ chọn nghĩa. Bài tập ABCD 2 chiều giúp ghi nhớ từ mạnh mẽ nhất.</p>
                     <div class="mode-action">Luyện ngay →</div>
                 </a>
                 <a href="/ko/practice/mode-listening-abcd" class="mode-box">
-                    <div class="mode-icon">🔊</div>
+                    <div class="mode-icon"></div>
                     <h2 class="mode-title">Nghe Chọn Từ (Listening)</h2>
                     <p class="mode-desc">Nghe phát âm, chọn từ đúng trong 4 đáp án. Luyện phản xạ nghe - hiểu như người bản xứ.</p>
                     <div class="mode-action">Luyện ngay →</div>
                 </a>
                 <a href="/ko/practice/mode-fill-abcd" class="mode-box">
-                    <div class="mode-icon">📝</div>
+                    <div class="mode-icon"></div>
                     <h2 class="mode-title">Điền Từ Vào Câu</h2>
                     <p class="mode-desc">Đọc câu ví dụ có chỗ trống, chọn từ phù hợp trong ngữ cảnh thực tế.</p>
                     <div class="mode-action">Luyện ngay →</div>
                 </a>
                 <a href="/ko/practice/mode-typing" class="mode-box">
-                    <div class="mode-icon">✍️</div>
+                    <div class="mode-icon"></div>
                     <h2 class="mode-title">Gõ Từ (Typing)</h2>
                     <p class="mode-desc">Nhìn nghĩa hoặc nghe phát âm rồi tự gõ từ. Luyện viết chính xác không cần gợi ý.</p>
                     <div class="mode-action">Luyện ngay →</div>
                 </a>
                 <a href="/ko/practice/mode-scramble" class="mode-box">
-                    <div class="mode-icon">🔀</div>
+                    <div class="mode-icon"></div>
                     <h2 class="mode-title">Sắp Xếp Chữ Cái (Scramble)</h2>
                     <p class="mode-desc">Các chữ cái bị xáo trộn, ghép lại thành từ đúng. Trò chơi vừa vui vừa rèn nhớ cấu tạo từ.</p>
                     <div class="mode-action">Luyện ngay →</div>
@@ -211,19 +210,19 @@
 
                 <!-- Cột 2: Các Phòng Học Ngoại Ngữ -->
                 <div class="footer-col">
-                    <h3 class="footer-col-heading">📚 Không Gian Học Tập</h3>
+                    <h3 class="footer-col-heading"> Không Gian Học Tập</h3>
                     <ul class="footer-links-list">
-                        <li><a href="/ja" class="footer-nav-link">🇯🇵 Tiếng Nhật (JLPT N5-N1)</a></li>
-                        <li><a href="/ko" class="footer-nav-link">🇰🇷 Tiếng Hàn (Hangeul & TOPIK)</a></li>
-                        <li><a href="/zh" class="footer-nav-link">🇨🇳 Tiếng Trung (HSK & Pinyin)</a></li>
-                        <li><a href="/en" class="footer-nav-link">🇬🇧 Tiếng Anh (44 Âm IPA)</a></li>
-                        <li><a href="/shared" class="footer-nav-link">📂 Kho Bộ Thẻ Chia Sẻ</a></li>
+                        <li><a href="/ja" class="footer-nav-link"> Tiếng Nhật (JLPT N5-N1)</a></li>
+                        <li><a href="/ko" class="footer-nav-link"> Tiếng Hàn (Hangeul & TOPIK)</a></li>
+                        <li><a href="/zh" class="footer-nav-link"> Tiếng Trung (HSK & Pinyin)</a></li>
+                        <li><a href="/en" class="footer-nav-link"> Tiếng Anh (44 Âm IPA)</a></li>
+                        <li><a href="/shared" class="footer-nav-link"> Kho Bộ Thẻ Chia Sẻ</a></li>
                     </ul>
                 </div>
 
                 <!-- Cột 3: Đại Sảnh & Giải Trí -->
                 <div class="footer-col">
-                    <h3 class="footer-col-heading">🎬 Đại Sảnh & Giải Trí</h3>
+                    <h3 class="footer-col-heading"> Đại Sảnh & Giải Trí</h3>
                     <ul class="footer-links-list">
                         <li><a href="https://www.mhentuniverse.com" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Đại Sảnh MHEnt Universe</a></li>
                         <li><a href="https://www.mhentuniverse.com/cinema" target="_blank" rel="noopener noreferrer" class="footer-nav-link">MHEnt Cinema (Anime & Movie)</a></li>
@@ -235,7 +234,7 @@
 
                 <!-- Cột 4: Hệ Thống & Pháp Lý -->
                 <div class="footer-col">
-                    <h3 class="footer-col-heading">⚖️ Pháp Lý & Hỗ Trợ</h3>
+                    <h3 class="footer-col-heading"> Pháp Lý & Hỗ Trợ</h3>
                     <ul class="footer-links-list">
                         <li><a href="https://docs.mhentuniverse.com/terms" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Điều khoản dịch vụ</a></li>
                         <li><a href="https://docs.mhentuniverse.com/privacy" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Chính sách bảo mật</a></li>
@@ -260,7 +259,7 @@
                         <i class="fa-solid fa-users"></i> Community
                     </a>
                     <span>•</span>
-                    <span style="opacity: 0.65;">Study v2.0</span>
+                    <span style="opacity: 0.65">Study v2.0</span>
                 </div>
             </div>
         </div>
@@ -284,5 +283,6 @@
         if (document.documentElement.classList.contains('dark-mode') || localStorage.getItem('mhent_dark_mode') === 'on') document.body.classList.add('dark-mode');
     </script>
     <script src="/js/aisa-widget.js" defer></script>
+    <script src="/js/sv3-rail.js?v=3.8.0" defer></script>
 </body>
 </html>

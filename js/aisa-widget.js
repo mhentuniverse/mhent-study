@@ -1,7 +1,7 @@
 /**
  * ==============================================================================
  * AISA COMPANION WIDGET - PROJECT MHENT. UNIVERSE
- * Trợ lý ảo đồng hành song nhân cách (🌸 Harmony & 😈 Echo)
+ * Trợ lý ảo đồng hành song nhân cách ( Harmony &  Echo)
  * Bản quyền: Miyazaki Haruto Entertainment Co., Ltd.
  * 
  * Tính năng:
@@ -34,40 +34,40 @@
 
     const CONTEXT_GREETINGS = {
         study: {
-            tooltip: '🌸 Học bài cùng AISA nhen!',
-            harmony: 'Chào bạn iu! Em và Echo đã sẵn sàng đồng hành học từ vựng, ngữ pháp và luyện thi cùng bạn rồi nè! Có chỗ nào chưa hiểu cứ hỏi tụi em nhé! ✨',
+            tooltip: ' Học bài cùng AISA nhen!',
+            harmony: 'Chào bạn iu! Em và Echo đã sẵn sàng đồng hành học từ vựng, ngữ pháp và luyện thi cùng bạn rồi nè! Có chỗ nào chưa hiểu cứ hỏi tụi em nhé! ',
             echo: 'Xem nào, hôm nay học hành đàng hoàng hay lại lướt web đấy? Có câu nào khó cứ quẳng qua đây xem có làm khó được Echo không nào!',
-            chips: ['🇯🇵 Ngữ pháp N5-N1', '📝 Mẹo nhớ từ vựng', '💡 Đố tớ một câu vui']
+            chips: ['🇯🇵 Ngữ pháp N5-N1', ' Mẹo nhớ từ vựng', ' Đố tớ một câu vui']
         },
         workspace: {
-            tooltip: '✨ AISA túc trực hỗ trợ công việc!',
-            harmony: 'Chào cậu! Em ở đây để hỗ trợ cậu quản lý công việc, sắp xếp ghi chú và cổ vũ cậu hoàn thành deadline hôm nay nè! ✨',
+            tooltip: ' AISA túc trực hỗ trợ công việc!',
+            harmony: 'Chào cậu! Em ở đây để hỗ trợ cậu quản lý công việc, sắp xếp ghi chú và cổ vũ cậu hoàn thành deadline hôm nay nè! ',
             echo: 'Lại cắm đầu làm việc rồi sao? Đừng có quên uống nước với chớp mắt đấy nhé, mệt thì bảo tụi này pha trò cho nghe!',
-            chips: ['📋 Lên checklist việc cần làm', '💡 Gợi ý ý tưởng mới', '☕ Động viên tớ đi']
+            chips: [' Lên checklist việc cần làm', ' Gợi ý ý tưởng mới', ' Động viên tớ đi']
         },
         cinema: {
-            tooltip: '🎬 Xem phim cùng AISA!',
-            harmony: 'Chào mừng bạn đến với MHEnt Cinema! Hôm nay bạn muốn tìm Anime hay Series gì để em gợi ý cho nha! ✨',
+            tooltip: ' Xem phim cùng AISA!',
+            harmony: 'Chào mừng bạn đến với MHEnt Cinema! Hôm nay bạn muốn tìm Anime hay Series gì để em gợi ý cho nha! ',
             echo: 'Tới rạp chiếu rồi à! Đang có phim gì cuốn không, cần Echo review chân thực hay spoil nhẹ không nào?',
-            chips: ['🍿 Gợi ý anime hay', '🎬 Lịch chiếu mới nhất', '✨ Top phim thịnh hành']
+            chips: [' Gợi ý anime hay', ' Lịch chiếu mới nhất', ' Top phim thịnh hành']
         },
         arena: {
-            tooltip: '⚡ Đấu trí cùng AISA Arena!',
-            harmony: 'Chào bạn! Chúc bạn có những phút giây tranh tài kiến thức thật bùng nổ và giành điểm cao nhé! 🏆',
+            tooltip: ' Đấu trí cùng AISA Arena!',
+            harmony: 'Chào bạn! Chúc bạn có những phút giây tranh tài kiến thức thật bùng nổ và giành điểm cao nhé! ',
             echo: 'Vào Đấu trường rồi thì thể hiện bản lĩnh đi nhé! Có tự tin phá kỷ lục hôm nay không đấy?',
-            chips: ['🏆 Cách tính điểm Quiz', '🔥 Thử thách hôm nay', '💡 Mẹo trả lời nhanh']
+            chips: [' Cách tính điểm Quiz', ' Thử thách hôm nay', ' Mẹo trả lời nhanh']
         },
         game: {
-            tooltip: '🎮 Chơi cờ cùng AISA!',
-            harmony: 'Chào bạn! Chúc bạn có những ván cờ thật thư giãn và rèn luyện tư duy đỉnh cao nhé! ♟️',
+            tooltip: ' Chơi cờ cùng AISA!',
+            harmony: 'Chào bạn! Chúc bạn có những ván cờ thật thư giãn và rèn luyện tư duy đỉnh cao nhé! ',
             echo: 'Làm ván Cờ Vua hay Cờ Tướng xem trình độ tới đâu nào! Đừng để bị chiếu bí sớm nha!',
-            chips: ['♟️ Khai cuộc hay', '🧠 Luật chơi cờ', '✨ Chơi ván mới']
+            chips: [' Khai cuộc hay', ' Luật chơi cờ', ' Chơi ván mới']
         },
         portal: {
-            tooltip: '🪐 Trò chuyện cùng AISA Universe!',
-            harmony: 'Chào mừng bạn đến với Miyazaki Haruto Entertainment! Em là Harmony, rất vui được làm quen và đồng hành cùng bạn! ✨',
+            tooltip: ' Trò chuyện cùng AISA Universe!',
+            harmony: 'Chào mừng bạn đến với Miyazaki Haruto Entertainment! Em là Harmony, rất vui được làm quen và đồng hành cùng bạn! ',
             echo: 'Hế lô! Tớ là Echo đây. Cậu muốn khám phá vũ trụ MHEnt Universe, âm nhạc, cinema hay các dự án bí mật của tụi này?',
-            chips: ['🪐 MHEnt Universe là gì?', '🌸 Harmony & Echo là ai?', '🎮 Khám phá các phân khu']
+            chips: [' MHEnt Universe là gì?', ' Harmony & Echo là ai?', ' Khám phá các phân khu']
         }
     };
 
@@ -115,7 +115,7 @@
             color: var(--aisa-text);
         }
 
-        /* ☀️ LIGHT MODE ADAPTATION (ĐỒNG BỘ TUYỆT ĐỐI KHI WEB CHỦ NỀN SÁNG - TƯƠNG PHẢN CAO SẮC NÉT) */
+        /*  LIGHT MODE ADAPTATION (ĐỒNG BỘ TUYỆT ĐỐI KHI WEB CHỦ NỀN SÁNG - TƯƠNG PHẢN CAO SẮC NÉT) */
         #aisa-widget-root.aisa-light {
             --aisa-surface: #ffffff;
             --aisa-header-bg: #f8fafc;
@@ -624,18 +624,18 @@
     root.innerHTML = `
         <div class="aisa-tooltip-bubble" id="aisaTooltip">
             <span>${currentContext.tooltip}</span>
-            <span class="aisa-close-tip" onclick="document.getElementById('aisaTooltip').style.display='none'; event.stopPropagation();">✕</span>
+            <span class="aisa-close-tip" onclick="document.getElementById('aisaTooltip').style.display='none'; event.stopPropagation();"></span>
         </div>
 
         <button type="button" class="aisa-fab" id="aisaFab" title="Trò chuyện cùng AISA (Harmony & Echo)">
-            <div class="aisa-fab-icons">🌸😈</div>
+            <div class="aisa-fab-icons"></div>
             <div class="aisa-fab-badge"></div>
         </button>
 
         <div class="aisa-chat-window" id="aisaChatWindow">
             <div class="aisa-header">
                 <div class="aisa-header-left">
-                    <div class="aisa-header-avatars">🌸😈</div>
+                    <div class="aisa-header-avatars"></div>
                     <div class="aisa-header-info">
                         <h4>AISA Companion</h4>
                         <p>● MHEnt Universe Online</p>
@@ -643,21 +643,21 @@
                 </div>
                 <div class="aisa-header-controls">
                     <select class="aisa-mode-select" id="aisaModeSelect">
-                        <option value="duo">Song Hành (🌸 & 😈)</option>
-                        <option value="harmony">Harmony 🌸 (Ân cần)</option>
-                        <option value="echo">Echo 😈 (Cà khịa)</option>
+                        <option value="duo">Song Hành ( & )</option>
+                        <option value="harmony">Harmony  (Ân cần)</option>
+                        <option value="echo">Echo  (Cà khịa)</option>
                     </select>
-                    <button type="button" class="aisa-btn-close" id="aisaBtnClose" title="Thu nhỏ">✕</button>
+                    <button type="button" class="aisa-btn-close" id="aisaBtnClose" title="Thu nhỏ"></button>
                 </div>
             </div>
 
             <div class="aisa-messages" id="aisaMessages">
                 <div class="aisa-bubble aisa-bubble-harmony">
-                    <div class="aisa-speaker-tag aisa-tag-harmony">🌸 Harmony</div>
+                    <div class="aisa-speaker-tag aisa-tag-harmony"> Harmony</div>
                     ${formatRichText(currentContext.harmony)}
                 </div>
                 <div class="aisa-bubble aisa-bubble-echo">
-                    <div class="aisa-speaker-tag aisa-tag-echo">😈 Echo</div>
+                    <div class="aisa-speaker-tag aisa-tag-echo"> Echo</div>
                     ${formatRichText(currentContext.echo)}
                 </div>
             </div>
@@ -809,7 +809,7 @@
                     botBubble.className = isHarmony ? 'aisa-bubble aisa-bubble-harmony' : 'aisa-bubble aisa-bubble-echo';
                     botBubble.innerHTML = `
                         <div class="aisa-speaker-tag ${isHarmony ? 'aisa-tag-harmony' : 'aisa-tag-echo'}">
-                            ${rep.avatar || (isHarmony ? '🌸' : '😈')} ${isHarmony ? 'Harmony' : 'Echo'}
+                            ${rep.avatar || (isHarmony ? '' : '')} ${isHarmony ? 'Harmony' : 'Echo'}
                         </div>
                         ${formatRichText(rep.text)}
                     `;
@@ -822,7 +822,7 @@
             errBubble.className = 'aisa-bubble';
             errBubble.style.background = '#450a0a';
             errBubble.style.color = '#fca5a5';
-            errBubble.textContent = `⚠️ AISA đang bận một chút, bạn thử lại sau giây lát nhé!`;
+            errBubble.textContent = ` AISA đang bận một chút, bạn thử lại sau giây lát nhé!`;
             messagesEl.appendChild(errBubble);
         } finally {
             btnSend.disabled = false;

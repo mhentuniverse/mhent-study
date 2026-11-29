@@ -4,29 +4,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MHEnt. Study — Ứng Dụng Học Ngoại Ngữ</title>
+    <title>MHEnt. Study — Học ngoại ngữ theo nhịp của bạn</title>
     <meta name="description"
-        content="Học Tiếng Nhật, Tiếng Hàn, Tiếng Trung và Tiếng Anh qua Flashcard 3D, sổ từ vựng và nghe nhạc song ngữ.">
+        content="Học tiếng Nhật, tiếng Hàn, tiếng Trung và tiếng Anh qua thẻ nhớ, sổ từ vựng và luyện nghe lời bài hát.">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="MHEnt Study">
-    <meta name="theme-color" content="#090e17">
+    <meta name="theme-color" content="#f7f5ef">
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/study-logo.png">
     <link rel="apple-touch-icon" href="/assets/study-logo.png">
     <link rel="manifest" href="/manifest.json">
 
-    <!-- CSS Core & Modern Redesign -->
-    <link rel="stylesheet" href="/css/study-core.css?v=2.2.1">
-    <link rel="stylesheet" href="/css/mhent-ui.css">
-    <link rel="stylesheet" href="/css/ai-dictionary.css">
-    <link rel="stylesheet" href="/css/study-modern.css?v=2.2.1">
-    <link rel="stylesheet" href="/css/mhent-link-theme.css">
-
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:wght@500;600&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Anti-FOUC Dark Mode -->
+    <!-- Widget runtime (drawer, modal, từ điển AI) -->
+    <link rel="stylesheet" href="/css/study-core.css">
+    <link rel="stylesheet" href="/css/mhent-ui.css">
+    <link rel="stylesheet" href="/css/mhent-mobile.css">
+    <link rel="stylesheet" href="/css/ai-dictionary.css">
+
+    <!-- Hệ thống thiết kế duy nhất -->
+    <link rel="stylesheet" href="/css/study-v3.css?v=3.8.0">
+    <link rel="stylesheet" href="/css/study-v3-apps.css?v=3.8.0">
+
+    <!-- Anti-FOUC: áp chế độ sáng/tối trước khi render -->
     <script>
         (function () {
             function getCookie(name) {
@@ -35,15 +40,13 @@
             }
             const saved = localStorage.getItem('mhent_dark_mode') || getCookie('mhent_dark_mode');
             const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (saved === 'on' || (!saved && systemDark)) {
-                document.documentElement.classList.add('dark-mode');
-            } else {
-                document.documentElement.classList.remove('dark-mode');
-            }
+            const isDark = saved === 'on' || (!saved && systemDark);
+            const root = document.documentElement;
+            root.classList.toggle('dark-mode', isDark);
+            root.dataset.themeMode = isDark ? 'dark' : 'light';
 
-            // Early detection for desktop app to reserve 38px titlebar space instantly & eliminate layout shift
             if (window.MHEntDesktop || localStorage.getItem('mhent_is_desktop') === '1') {
-                document.documentElement.classList.add('is-desktop-app');
+                root.classList.add('is-desktop-app');
             }
         })();
     </script>
@@ -52,244 +55,259 @@
 
 <body class="theme-edu">
 
+    <!-- Icon sprite (stroke 1.6, không dùng emoji làm biểu tượng) -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+        <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
+            <path d="M9.5 21v-6h5v6" />
+        </symbol>
+        <symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l11-2v13" />
+            <circle cx="6" cy="18" r="3" />
+            <circle cx="17" cy="16" r="3" />
+        </symbol>
+        <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4.2L5.5 21V4a1 1 0 0 1 1-1z" />
+        </symbol>
+        <symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v3.5M12 17.5V21M4.5 12H8M16 12h3.5M6.7 6.7l2.5 2.5M14.8 14.8l2.5 2.5M17.3 6.7l-2.5 2.5M9.2 14.8l-2.5 2.5" />
+            <circle cx="12" cy="12" r="2.2" />
+        </symbol>
+        <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v11m0 0 4-4m-4 4-4-4" />
+            <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+        </symbol>
+        <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3c3.2 4 5.2 6.2 5.2 9.2A5.2 5.2 0 0 1 12 17.4a5.2 5.2 0 0 1-5.2-5.2c0-1.4.5-2.6 1.3-3.8" />
+            <path d="M12 21v-2" />
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.5 15A8.5 8.5 0 0 1 9 3.5a8.5 8.5 0 1 0 11.5 11.5z" />
+        </symbol>
+        <symbol id="i-login" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" />
+            <path d="M10 8l4 4-4 4M14 12H3" />
+        </symbol>
+        <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4" />
+            <path d="M16 8l4 4-4 4M20 12H9" />
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h13m0 0-5-5m5 5-5 5" />
+        </symbol>
+    </svg>
+
     <div class="study-app-layout">
 
-        <!-- ====================================================
-             1. LEFT SIDEBAR NAVIGATION
-             ==================================================== -->
-        <aside class="study-app-sidebar">
+        <!-- ============================ SIDEBAR ============================ -->
+        <aside class="study-app-sidebar" aria-label="Điều hướng chính">
             <a href="/index.html" class="sidebar-brand">
-                <img src="/assets/study-logo.png" alt="MHEnt Study Logo" class="sidebar-brand-logo">
-                <div class="sidebar-brand-title">
-                    MHEnt. <span>Study</span>
-                    <span class="sidebar-brand-badge">v2.2</span>
-                </div>
-                <button type="button" class="sidebar-toggle-btn" title="Thu gọn / Mở rộng Sidebar (Ctrl+B)">
-                    <i class="fa-solid fa-angles-left"></i>
+                <img src="/assets/study-logo.png" alt="" class="sidebar-brand-logo">
+                <span class="sidebar-brand-title">MHEnt<span class="dot">.</span> Study</span>
+                <button type="button" class="sidebar-toggle-btn" title="Thu gọn / Mở rộng thanh bên (Ctrl+B)"
+                    aria-label="Thu gọn thanh bên">
+                    <i class="fa-solid fa-angles-left" aria-hidden="true"></i>
                 </button>
             </a>
 
             <nav class="sidebar-menu">
-                <div class="sidebar-menu-label">Menu</div>
+                <p class="sidebar-menu-label">Học tập</p>
                 <a href="/index.html" class="sidebar-item active" title="Học tập">
-                    <i class="fa-solid fa-house"></i>
+                    <svg aria-hidden="true"><use href="#i-home" /></svg>
                     <span>Học tập</span>
                 </a>
                 <a href="/lyrics.html" class="sidebar-item" title="Học qua bài hát">
-                    <i class="fa-solid fa-music"></i>
+                    <svg aria-hidden="true"><use href="#i-music" /></svg>
                     <span>Học qua bài hát</span>
                 </a>
                 <a href="javascript:void(0)" onclick="openActiveVocab()" class="sidebar-item" title="Sổ từ vựng">
-                    <i class="fa-solid fa-book-bookmark"></i>
+                    <svg aria-hidden="true"><use href="#i-bookmark" /></svg>
                     <span>Sổ từ vựng</span>
                 </a>
                 <a href="javascript:void(0)" onclick="window.aisaDict && window.aisaDict.open()" class="sidebar-item"
                     title="Từ điển AI">
-                    <i class="fa-solid fa-sparkles"></i>
+                    <svg aria-hidden="true"><use href="#i-sparkle" /></svg>
                     <span>Từ điển AI</span>
                 </a>
                 <a href="/shared/index.html" class="sidebar-item" title="Kho chia sẻ">
-                    <i class="fa-solid fa-cloud-arrow-down"></i>
+                    <svg aria-hidden="true"><use href="#i-share" /></svg>
                     <span>Kho chia sẻ</span>
                 </a>
             </nav>
 
+            <nav class="sidebar-menu">
+                <p class="sidebar-menu-label">Ngôn ngữ</p>
+                <a href="/ja" class="sidebar-item" title="Tiếng Nhật">
+                    <b class="sv3-lang-code">JA</b>
+                    <span>Tiếng Nhật</span>
+                </a>
+                <a href="/ko" class="sidebar-item" title="Tiếng Hàn">
+                    <b class="sv3-lang-code">KO</b>
+                    <span>Tiếng Hàn</span>
+                </a>
+                <a href="/zh" class="sidebar-item" title="Tiếng Trung">
+                    <b class="sv3-lang-code">ZH</b>
+                    <span>Tiếng Trung</span>
+                </a>
+                <a href="/en" class="sidebar-item" title="Tiếng Anh">
+                    <b class="sv3-lang-code">EN</b>
+                    <span>Tiếng Anh</span>
+                </a>
+            </nav>
+
             <div class="sidebar-footer">
-                <div class="sidebar-streak-box" title="Chuỗi ngày học tập liên tục">
-                    <span style="display: flex; align-items: center; gap: 6px;">
-                        <i class="fa-solid fa-fire" style="color: #f97316;"></i>
+                <div class="sidebar-streak-box" title="Số ngày học liên tục">
+                    <span class="streak-label">
+                        <svg aria-hidden="true"><use href="#i-flame" /></svg>
                         <span>Chuỗi học</span>
                     </span>
-                    <span style="color: #f97316;"><span id="streakNum">1</span> Ngày</span>
+                    <span class="streak-value"><span id="streakNum">1</span><span class="streak-unit">ngày</span></span>
                 </div>
 
-                <button type="button" class="sidebar-item" onclick="toggleDarkMode()"
-                    style="background: transparent; border: 1px solid var(--study-card-border); justify-content: flex-start;"
-                    title="Đổi giao diện Sáng / Tối">
-                    <i class="fa-solid fa-moon"></i>
+                <button type="button" class="sidebar-item theme-row" id="theme-toggle" onclick="toggleDarkMode()"
+                    aria-label="Chuyển chế độ sáng / tối" aria-pressed="false">
+                    <svg aria-hidden="true"><use href="#i-moon" /></svg>
                     <span>Chế độ tối</span>
+                    <span class="switch" aria-hidden="true"></span>
                 </button>
 
-                <div class="sidebar-user-box" id="user-profile" style="display: none;">
-                    <img id="user-avatar" src="/assets/avt-web.jpg" alt="User" class="sidebar-user-avatar">
-                    <span id="user-name" class="sidebar-user-name">Đang tải...</span>
-                    <button id="btn-logout" class="btn-icon-round" style="width: 28px; height: 28px; font-size: 11px;"
-                        title="Đăng xuất">
-                        <i class="fa-solid fa-right-from-bracket"></i>
+                <div class="sidebar-user-box" id="user-profile">
+                    <img id="user-avatar" src="/assets/avt-web.jpg" alt="Ảnh đại diện" class="sidebar-user-avatar">
+                    <span id="user-name" class="sidebar-user-name">Đang tải…</span>
+                    <button id="btn-logout" class="btn-icon-round" title="Đăng xuất" aria-label="Đăng xuất">
+                        <svg aria-hidden="true"><use href="#i-logout" /></svg>
                     </button>
                 </div>
 
-                <a id="btn-login" href="/login.html" class="sidebar-item"
-                    style="border: 1px solid var(--study-card-border); justify-content: center; background: var(--study-surface);">
-                    <i class="fa-solid fa-right-to-bracket"></i>
+                <a id="btn-login" href="/login.html" class="sidebar-item">
+                    <svg aria-hidden="true"><use href="#i-login" /></svg>
                     <span>Đăng nhập</span>
                 </a>
             </div>
         </aside>
 
-        <!-- ====================================================
-             2. MAIN CONTENT STAGE
-             ==================================================== -->
+        <!-- ============================= MAIN ============================= -->
         <main class="study-app-main">
-
-            <!-- STAGE BODY -->
             <div class="stage-content-wrap">
 
-                <!-- GREETING -->
-                <section class="welcome-hero">
-                    <h1 id="greeting-title">Chào buổi sáng! Hôm nay bạn muốn học gì? ☀️</h1>
-                    <p>Chọn một ngôn ngữ bên dưới để bắt đầu luyện phản xạ từ vựng và nghe nhạc song ngữ.</p>
-                </section>
+                <header>
+                    <p class="page-kicker" id="today-label">Hôm nay</p>
+                    <h1 class="page-title" id="greeting-title">Chào buổi sáng. Hôm nay bạn muốn học gì?</h1>
+                    <p class="page-sub">Chọn một ngôn ngữ để tiếp tục. Tiến độ, bộ thẻ và chuỗi ngày học của bạn được
+                        giữ nguyên trên thiết bị này.</p>
+                </header>
 
-                <!-- INTERACTIVE LANGUAGE SELECTOR -->
-                <div class="language-selector-tabs" id="langTabs">
-                    <div class="lang-tab-btn active" data-lang="ja" onclick="selectLanguage('ja')">
-                        <span class="lang-tab-flag">🇯🇵</span>
-                        <div>
-                            <div class="lang-tab-title">Tiếng Nhật</div>
-                            <div class="lang-tab-sub">日本語 • JLPT N5-N1</div>
-                        </div>
-                    </div>
-
-                    <div class="lang-tab-btn" data-lang="ko" onclick="selectLanguage('ko')">
-                        <span class="lang-tab-flag">🇰🇷</span>
-                        <div>
-                            <div class="lang-tab-title">Tiếng Hàn</div>
-                            <div class="lang-tab-sub">한국어 • Hangeul & TOPIK</div>
-                        </div>
-                    </div>
-
-                    <div class="lang-tab-btn" data-lang="zh" onclick="selectLanguage('zh')">
-                        <span class="lang-tab-flag">🇨🇳</span>
-                        <div>
-                            <div class="lang-tab-title">Tiếng Trung</div>
-                            <div class="lang-tab-sub">中文 • Pinyin & HSK 1-6</div>
-                        </div>
-                    </div>
-
-                    <div class="lang-tab-btn" data-lang="en" onclick="selectLanguage('en')">
-                        <span class="lang-tab-flag">🇬🇧</span>
-                        <div>
-                            <div class="lang-tab-title">Tiếng Anh</div>
-                            <div class="lang-tab-sub">English • 44 Âm IPA</div>
-                        </div>
-                    </div>
+                <!-- Chọn ngôn ngữ -->
+                <div class="lang-switch" id="langTabs" role="tablist" aria-label="Chọn ngôn ngữ">
+                    <button type="button" class="lang-tab-btn active" data-lang="ja" role="tab" aria-selected="true"
+                        onclick="selectLanguage('ja')">
+                        <span class="lang-tab-code">日本語</span>
+                        <span class="lang-tab-title">Tiếng Nhật</span>
+                        <span class="lang-tab-sub">JLPT N5 – N1</span>
+                    </button>
+                    <button type="button" class="lang-tab-btn" data-lang="ko" role="tab" aria-selected="false"
+                        onclick="selectLanguage('ko')">
+                        <span class="lang-tab-code">한국어</span>
+                        <span class="lang-tab-title">Tiếng Hàn</span>
+                        <span class="lang-tab-sub">TOPIK I – II</span>
+                    </button>
+                    <button type="button" class="lang-tab-btn" data-lang="zh" role="tab" aria-selected="false"
+                        onclick="selectLanguage('zh')">
+                        <span class="lang-tab-code">中文</span>
+                        <span class="lang-tab-title">Tiếng Trung</span>
+                        <span class="lang-tab-sub">HSK 1 – 6</span>
+                    </button>
+                    <button type="button" class="lang-tab-btn" data-lang="en" role="tab" aria-selected="false"
+                        onclick="selectLanguage('en')">
+                        <span class="lang-tab-code">English</span>
+                        <span class="lang-tab-title">Tiếng Anh</span>
+                        <span class="lang-tab-sub">IPA · IELTS</span>
+                    </button>
                 </div>
 
-                <!-- ACTIVE LANGUAGE WORKSPACE PANEL -->
-                <section class="language-workspace-panel" id="workspacePanel">
-                    <div class="workspace-header">
-                        <div class="workspace-title-box">
-                            <span class="workspace-flag-icon" id="ws-flag">🇯🇵</span>
-                            <div>
-                                <h2 class="workspace-title" id="ws-title">Tiếng Nhật Bản (日本語)</h2>
-                                <p class="workspace-desc" id="ws-desc">Luyện thẻ nhớ Flashcard, bảng chữ cái Kana, Kanji
-                                    và bài tập trắc nghiệm JLPT.</p>
-                            </div>
+                <!-- Bảng công việc của ngôn ngữ đang chọn -->
+                <section class="workspace" id="workspacePanel" aria-live="polite">
+                    <div class="workspace-head">
+                        <div>
+                            <p class="workspace-eyebrow" id="ws-flag">日本語</p>
+                            <h2 class="workspace-title" id="ws-title">Tiếng Nhật Bản</h2>
+                            <p class="workspace-desc" id="ws-desc">Luyện thẻ nhớ, bảng chữ cái Kana và Kanji, cùng các
+                                bài tập trắc nghiệm theo chuẩn JLPT.</p>
                         </div>
-                        <a href="/ja/index.html" class="btn-enter-room" id="ws-main-btn">
+                        <a href="/ja/index.html" class="btn" id="ws-main-btn">
                             <span>Vào phòng học</span>
-                            <i class="fa-solid fa-arrow-right"></i>
+                            <svg aria-hidden="true"><use href="#i-arrow" /></svg>
                         </a>
                     </div>
 
-                    <!-- 4 FOCUS TOOLS -->
-                    <div class="tools-grid-4">
-                        <!-- Flashcard 3D -->
-                        <a href="/ja/practice/flashcards.html" class="tool-card" id="tool-flashcard">
-                            <div>
-                                <div class="tool-icon-wrap" style="color: #ef4444;">
-                                    <i class="fa-solid fa-clone"></i>
-                                </div>
-                                <div class="tool-name">Thẻ Nhớ Flashcard 3D</div>
-                                <div class="tool-desc">Lật thẻ từ vựng trực quan, nghe phát âm chuẩn và tự đánh giá độ
-                                    nhớ.</div>
-                            </div>
-                            <div class="tool-action-link">
-                                <span>Luyện thẻ</span> <i class="fa-solid fa-chevron-right"
-                                    style="font-size: 11px;"></i>
-                            </div>
-                        </a>
-
-                        <!-- Sổ Từ Vựng -->
-                        <a href="/ja/practice/vocab.html" class="tool-card" id="tool-vocab">
-                            <div>
-                                <div class="tool-icon-wrap" style="color: #0ea5e9;">
-                                    <i class="fa-solid fa-pen-to-square"></i>
-                                </div>
-                                <div class="tool-name">Sổ Từ Vựng</div>
-                                <div class="tool-desc">Quản lý kho từ của bạn, đánh dấu từ khó nhớ và phân loại theo chủ
-                                    đề.</div>
-                            </div>
-                            <div class="tool-action-link">
-                                <span>Mở sổ từ</span> <i class="fa-solid fa-chevron-right" style="font-size: 11px;"></i>
-                            </div>
-                        </a>
-
-                        <!-- Trắc Nghiệm & Luyện Tập -->
-                        <a href="/ja/practice/index.html" class="tool-card" id="tool-quiz">
-                            <div>
-                                <div class="tool-icon-wrap" style="color: #10b981;">
-                                    <i class="fa-solid fa-gamepad"></i>
-                                </div>
-                                <div class="tool-name">Luyện Tập & Quiz</div>
-                                <div class="tool-desc">Bài tập trắc nghiệm 4 đáp án, điền từ vào chỗ trống và nghe gõ
-                                    chính tả.</div>
-                            </div>
-                            <div class="tool-action-link">
-                                <span>Làm bài tập</span> <i class="fa-solid fa-chevron-right"
-                                    style="font-size: 11px;"></i>
-                            </div>
-                        </a>
-
-                        <!-- Bảng Chữ Cái -->
-                        <a href="/ja/alphabet.html" class="tool-card" id="tool-alphabet">
-                            <div>
-                                <div class="tool-icon-wrap" style="color: #f59e0b;">
-                                    <i class="fa-solid fa-font"></i>
-                                </div>
-                                <div class="tool-name" id="tool-alphabet-name">Bảng Chữ Cái Kana</div>
-                                <div class="tool-desc" id="tool-alphabet-desc">Bảng chữ cái chuẩn kèm phát âm chi tiết
-                                    cho người mới bắt đầu.</div>
-                            </div>
-                            <div class="tool-action-link">
-                                <span>Xem bảng âm</span> <i class="fa-solid fa-chevron-right"
-                                    style="font-size: 11px;"></i>
-                            </div>
-                        </a>
-                    </div>
+                    <ul class="tool-ledger">
+                        <li>
+                            <a href="/ja/practice/flashcards.html" class="tool-row" id="tool-flashcard">
+                                <span class="tool-num">01</span>
+                                <span>
+                                    <span class="tool-name">Thẻ nhớ Flashcard</span>
+                                    <span class="tool-desc">Lật thẻ từ vựng, nghe phát âm và tự đánh giá mức ghi
+                                        nhớ.</span>
+                                </span>
+                                <svg class="tool-arrow" aria-hidden="true"><use href="#i-arrow" /></svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/ja/practice/vocab.html" class="tool-row" id="tool-vocab">
+                                <span class="tool-num">02</span>
+                                <span>
+                                    <span class="tool-name">Sổ từ vựng</span>
+                                    <span class="tool-desc">Gõ lại từ để kiểm tra chính tả, đánh dấu từ khó và ôn
+                                        theo chu kỳ.</span>
+                                </span>
+                                <svg class="tool-arrow" aria-hidden="true"><use href="#i-arrow" /></svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/ja/practice/index.html" class="tool-row" id="tool-quiz">
+                                <span class="tool-num">03</span>
+                                <span>
+                                    <span class="tool-name">Luyện tập &amp; Quiz</span>
+                                    <span class="tool-desc">Trắc nghiệm, điền từ, nghe chọn từ và xếp từ thành
+                                        câu.</span>
+                                </span>
+                                <svg class="tool-arrow" aria-hidden="true"><use href="#i-arrow" /></svg>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/ja/alphabet.html" class="tool-row" id="tool-alphabet">
+                                <span class="tool-num">04</span>
+                                <span>
+                                    <span class="tool-name" id="tool-alphabet-name">Bảng chữ cái Kana</span>
+                                    <span class="tool-desc" id="tool-alphabet-desc">Hiragana và Katakana kèm phát âm
+                                        cho người mới bắt đầu.</span>
+                                </span>
+                                <svg class="tool-arrow" aria-hidden="true"><use href="#i-arrow" /></svg>
+                            </a>
+                        </li>
+                    </ul>
                 </section>
 
-                <!-- MUSIC & LYRICS HUB SPOTLIGHT (SPOTIFY / KARAOKE STYLE) -->
-                <section class="music-spotlight-card">
-                    <div class="music-spotlight-info">
-                        <div class="music-cover-art-box">
-                            <i class="fa-solid fa-compact-disc"></i>
-                        </div>
-                        <div>
-                            <div class="music-spotlight-badge">
-                                <i class="fa-solid fa-headphones"></i> Phòng Luyện Nghe Song Ngữ
-                            </div>
-                            <h3 class="music-spotlight-title">Học Ngoại Ngữ Qua Lời Bài Hát (Lyrics Hub)</h3>
-                            <p class="music-spotlight-sub">Theo dõi lời chạy chuẩn Karaoke từng câu, tra nghĩa từ vựng
-                                tức thì ngay trong bài hát.</p>
-                        </div>
+                <!-- Học qua bài hát -->
+                <section class="music-band">
+                    <div>
+                        <p class="music-band-eyebrow">Phòng luyện nghe</p>
+                        <h2 class="music-band-title">Học qua lời bài hát</h2>
+                        <p class="music-band-desc">Lời chạy theo từng câu như karaoke, tra nghĩa từ vựng ngay trong
+                            bài hát bạn đang nghe.</p>
                     </div>
-                    <a href="/lyrics.html" class="btn-open-lyrics">
-                        <i class="fa-solid fa-play"></i>
-                        <span>Nghe & Học Bài Hát</span>
+                    <a href="/lyrics.html" class="btn btn-outline">
+                        <span>Mở Lyrics Hub</span>
+                        <svg aria-hidden="true"><use href="#i-arrow" /></svg>
                     </a>
                 </section>
 
-                <!-- MINIMAL CLEAN FOOTER -->
-                <footer class="study-minimal-footer">
-                    <div>
-                        © 2026 <strong>Miyazaki Haruto Entertainment Co., Ltd.</strong> • MHEnt. Study
-                    </div>
-                    <div class="footer-nav-links">
+                <footer class="page-foot">
+                    <span>© 2026 <strong>Miyazaki Haruto Entertainment Co., Ltd.</strong> · MHEnt. Study</span>
+                    <div class="page-foot-links">
                         <a href="https://docs.mhentuniverse.com/terms" target="_blank" rel="noopener">Điều khoản</a>
                         <a href="https://docs.mhentuniverse.com/privacy" target="_blank" rel="noopener">Bảo mật</a>
-                        <a href="https://www.mhentuniverse.com/about" target="_blank" rel="noopener">Đóng góp ý kiến</a>
+                        <a href="https://www.mhentuniverse.com/about" target="_blank" rel="noopener">Góp ý</a>
                     </div>
                 </footer>
 
@@ -298,7 +316,7 @@
 
     </div>
 
-    <!-- SCRIPTS CORE -->
+    <!-- SCRIPTS -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="/js/supabase-client.js"></script>
     <script src="/js/mhent-ui.js"></script>
@@ -316,54 +334,56 @@
     <script type="module" src="/js/auth.js"></script>
 
     <script>
-        // DỮ LIỆU ĐIỀU KHIỂN CHO 4 NGÔN NGỮ
+        // ---------------------------------------------------------------------
+        // Dữ liệu điều khiển 4 ngôn ngữ
+        // ---------------------------------------------------------------------
         const LANG_CONFIG = {
             ja: {
-                flag: '🇯🇵',
-                title: 'Tiếng Nhật Bản (日本語)',
-                desc: 'Luyện thẻ nhớ Flashcard, bảng chữ cái Kana, Kanji và bài tập trắc nghiệm JLPT.',
+                native: '日本語',
+                title: 'Tiếng Nhật Bản',
+                desc: 'Luyện thẻ nhớ, bảng chữ cái Kana và Kanji, cùng các bài tập trắc nghiệm theo chuẩn JLPT.',
                 mainUrl: '/ja/index.html',
                 flashcardUrl: '/ja/practice/flashcards.html',
                 vocabUrl: '/ja/practice/vocab.html',
                 quizUrl: '/ja/practice/index.html',
                 alphabetUrl: '/ja/alphabet.html',
-                alphabetName: 'Bảng Chữ Cái Kana',
-                alphabetDesc: 'Hiragana & Katakana chuẩn phát âm cho người mới bắt đầu.'
+                alphabetName: 'Bảng chữ cái Kana',
+                alphabetDesc: 'Hiragana và Katakana kèm phát âm cho người mới bắt đầu.'
             },
             ko: {
-                flag: '🇰🇷',
-                title: 'Tiếng Hàn Quốc (한국어)',
-                desc: 'Học bảng chữ Hangeul, luyện từ vựng TOPIK I-II qua Flashcard và bài tập phản xạ.',
+                native: '한국어',
+                title: 'Tiếng Hàn Quốc',
+                desc: 'Học bảng chữ Hangeul và luyện từ vựng TOPIK I – II qua thẻ nhớ cùng bài tập phản xạ.',
                 mainUrl: '/ko/index.html',
                 flashcardUrl: '/ko/practice/flashcards.html',
                 vocabUrl: '/ko/practice/vocab.html',
                 quizUrl: '/ko/practice/index.html',
                 alphabetUrl: '/ko/alphabet.html',
-                alphabetName: 'Bảng Chữ Cái Hangeul',
+                alphabetName: 'Bảng chữ cái Hangeul',
                 alphabetDesc: 'Nguyên âm, phụ âm và quy tắc ghép vần tiếng Hàn cơ bản.'
             },
             zh: {
-                flag: '🇨🇳',
-                title: 'Tiếng Trung Quốc (中文)',
-                desc: 'Nắm vững phiên âm Pinyin, nét viết Hán tự và ôn luyện từ vựng HSK 1 - 6.',
+                native: '中文',
+                title: 'Tiếng Trung Quốc',
+                desc: 'Nắm vững phiên âm Pinyin, nét viết Hán tự và ôn luyện từ vựng HSK 1 – 6.',
                 mainUrl: '/zh/index.html',
                 flashcardUrl: '/zh/practice/flashcards.html',
                 vocabUrl: '/zh/practice/vocab.html',
                 quizUrl: '/zh/practice/index.html',
                 alphabetUrl: '/zh/alphabet.html',
-                alphabetName: 'Bảng Phiên Âm Pinyin',
-                alphabetDesc: 'Thanh mẫu, vận mẫu và 4 thanh điệu chuẩn tiếng Trung phổ thông.'
+                alphabetName: 'Bảng phiên âm Pinyin',
+                alphabetDesc: 'Thanh mẫu, vận mẫu và bốn thanh điệu chuẩn tiếng Trung phổ thông.'
             },
             en: {
-                flag: '🇬🇧',
-                title: 'Tiếng Anh (English)',
-                desc: 'Luyện 44 âm quốc tế IPA, mở rộng vốn từ vựng thông dụng và luyện thi trắc nghiệm.',
+                native: 'English',
+                title: 'Tiếng Anh',
+                desc: 'Luyện 44 âm quốc tế IPA, mở rộng vốn từ và ôn luyện theo lộ trình IELTS.',
                 mainUrl: '/en/index.html',
                 flashcardUrl: '/en/practice/flashcards.html',
                 vocabUrl: '/en/practice/vocab.html',
                 quizUrl: '/en/practice/index.html',
                 alphabetUrl: '/en/alphabet.html',
-                alphabetName: 'Bảng 44 Âm Chuẩn IPA',
+                alphabetName: 'Bảng 44 âm chuẩn IPA',
                 alphabetDesc: 'Nguyên âm đơn, nguyên âm đôi và phụ âm chuẩn quốc tế.'
             }
         };
@@ -373,39 +393,53 @@
         function selectLanguage(lang) {
             if (!LANG_CONFIG[lang]) return;
             currentSelectedLang = lang;
-            localStorage.setItem('mhent_selected_lang', lang);
+            try { localStorage.setItem('mhent_selected_lang', lang); } catch (e) { }
 
-            // Update Tab styles
             document.querySelectorAll('.lang-tab-btn').forEach(btn => {
-                if (btn.getAttribute('data-lang') === lang) {
-                    btn.classList.add('active');
-                } else {
-                    btn.classList.remove('active');
-                }
+                const isActive = btn.getAttribute('data-lang') === lang;
+                btn.classList.toggle('active', isActive);
+                btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
             });
 
-            // Update Workspace content
             const conf = LANG_CONFIG[lang];
             const panel = document.getElementById('workspacePanel');
+            const setText = (id, value) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = value;
+            };
+
+            const apply = () => {
+                setText('ws-flag', conf.native);
+                setText('ws-title', conf.title);
+                setText('ws-desc', conf.desc);
+                setText('tool-alphabet-name', conf.alphabetName);
+                setText('tool-alphabet-desc', conf.alphabetDesc);
+
+                const mainBtn = document.getElementById('ws-main-btn');
+                if (mainBtn) mainBtn.href = conf.mainUrl;
+
+                const links = {
+                    'tool-flashcard': conf.flashcardUrl,
+                    'tool-vocab': conf.vocabUrl,
+                    'tool-quiz': conf.quizUrl,
+                    'tool-alphabet': conf.alphabetUrl
+                };
+                Object.keys(links).forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.href = links[id];
+                });
+            };
+
             if (panel) {
-                panel.style.opacity = '0.4';
-                panel.style.transform = 'translateY(4px)';
+                panel.style.opacity = '0.55';
+                panel.style.transform = 'translateY(3px)';
                 setTimeout(() => {
-                    document.getElementById('ws-flag').textContent = conf.flag;
-                    document.getElementById('ws-title').textContent = conf.title;
-                    document.getElementById('ws-desc').textContent = conf.desc;
-                    document.getElementById('ws-main-btn').href = conf.mainUrl;
-
-                    document.getElementById('tool-flashcard').href = conf.flashcardUrl;
-                    document.getElementById('tool-vocab').href = conf.vocabUrl;
-                    document.getElementById('tool-quiz').href = conf.quizUrl;
-                    document.getElementById('tool-alphabet').href = conf.alphabetUrl;
-                    document.getElementById('tool-alphabet-name').textContent = conf.alphabetName;
-                    document.getElementById('tool-alphabet-desc').textContent = conf.alphabetDesc;
-
+                    apply();
                     panel.style.opacity = '1';
                     panel.style.transform = 'translateY(0)';
-                }, 140);
+                }, 120);
+            } else {
+                apply();
             }
         }
 
@@ -414,40 +448,68 @@
             window.location.href = conf.vocabUrl;
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            // Restore streak
-            const streak = window.studyStorage ? window.studyStorage.getStreak() : 1;
-            const el = document.getElementById('streakNum');
-            if (el) el.textContent = streak;
+        // ---------------------------------------------------------------------
+        // Chủ đề sáng / tối — đồng bộ lớp, thuộc tính và nút gạt
+        // ---------------------------------------------------------------------
+        function toggleDarkMode() {
+            const root = document.documentElement;
+            const isDark = !root.classList.contains('dark-mode');
+            root.classList.toggle('dark-mode', isDark);
+            document.body.classList.toggle('dark-mode', isDark);
+            root.dataset.themeMode = isDark ? 'dark' : 'light';
 
-            // Restore last selected language
+            const toggle = document.getElementById('theme-toggle');
+            if (toggle) toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+
+            try {
+                localStorage.setItem('mhent_dark_mode', isDark ? 'on' : 'off');
+                const isMHEntDomain = window.location.hostname.endsWith('mhentuniverse.com');
+                const domainAttr = isMHEntDomain ? '; domain=.mhentuniverse.com' : '';
+                document.cookie = `mhent_dark_mode=${isDark ? 'on' : 'off'}${domainAttr}; path=/; max-age=31536000; SameSite=Lax`;
+            } catch (e) { }
+        }
+
+        // ---------------------------------------------------------------------
+        // Khởi tạo
+        // ---------------------------------------------------------------------
+        document.addEventListener('DOMContentLoaded', () => {
+            const isDark = document.documentElement.classList.contains('dark-mode');
+            if (isDark) document.body.classList.add('dark-mode');
+
+            const toggle = document.getElementById('theme-toggle');
+            if (toggle) toggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+
+            // Chuỗi ngày học
+            const streak = window.studyStorage ? window.studyStorage.getStreak() : 1;
+            const streakEl = document.getElementById('streakNum');
+            if (streakEl) streakEl.textContent = streak;
+
+            // Ngôn ngữ đã chọn lần trước
             const savedLang = localStorage.getItem('mhent_selected_lang') || 'ja';
             selectLanguage(savedLang);
 
-            // Greeting by time of day
+            // Ngày hôm nay
+            const dateEl = document.getElementById('today-label');
+            if (dateEl) {
+                try {
+                    const label = new Date().toLocaleDateString('vi-VN', {
+                        weekday: 'long', day: 'numeric', month: 'long'
+                    });
+                    dateEl.textContent = label.charAt(0).toUpperCase() + label.slice(1);
+                } catch (e) {
+                    dateEl.textContent = 'Hôm nay';
+                }
+            }
+
+            // Lời chào theo thời điểm
             const hr = new Date().getHours();
             const greetingEl = document.getElementById('greeting-title');
             if (greetingEl) {
-                if (hr < 12) greetingEl.textContent = 'Chào buổi sáng! Hôm nay bạn muốn học gì? ☀️';
-                else if (hr < 18) greetingEl.textContent = 'Chào buổi chiều! Cùng tiếp tục tiến trình học tập nhé! 🌤️';
-                else greetingEl.textContent = 'Chào buổi tối! Dành chút thời gian ôn từ vựng hôm nay nhé! 🌙';
+                if (hr < 12) greetingEl.textContent = 'Chào buổi sáng. Hôm nay bạn muốn học gì?';
+                else if (hr < 18) greetingEl.textContent = 'Chào buổi chiều. Tiếp tục nhịp học của bạn nhé.';
+                else greetingEl.textContent = 'Chào buổi tối. Dành vài phút ôn lại từ đã học nhé.';
             }
         });
-
-        // Theme Toggle
-        function toggleDarkMode() {
-            document.body.classList.toggle('dark-mode');
-            document.documentElement.classList.toggle('dark-mode');
-            const isDark = document.body.classList.contains('dark-mode');
-            localStorage.setItem('mhent_dark_mode', isDark ? 'on' : 'off');
-            const isMHEntDomain = window.location.hostname.endsWith('mhentuniverse.com');
-            const domainAttr = isMHEntDomain ? '; domain=.mhentuniverse.com' : '';
-            document.cookie = `mhent_dark_mode=${isDark ? 'on' : 'off'}${domainAttr}; path=/; max-age=31536000; SameSite=Lax`;
-        }
-
-        if (document.documentElement.classList.contains('dark-mode') || localStorage.getItem('mhent_dark_mode') === 'on') {
-            document.body.classList.add('dark-mode');
-        }
 
         if ('serviceWorker' in navigator && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
             window.addEventListener('load', () => {

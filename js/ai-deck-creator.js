@@ -1,9 +1,9 @@
 /**
  * MHENT STUDY - AI DECK CREATOR & SMART VOCAB IMPORTER
  * Cho phép người học tự tạo bộ bài mới từ đầu:
- * - 📸 Tải ảnh / Chụp ảnh sách giáo khoa, vở ghi, flashcard (Vision AI)
- * - 📝 Dán đoạn văn bản, danh sách từ, câu chuyện (Text AI)
- * - ✍️ Tạo bài học trống để nhập thủ công
+ * -  Tải ảnh / Chụp ảnh sách giáo khoa, vở ghi, flashcard (Vision AI)
+ * -  Dán đoạn văn bản, danh sách từ, câu chuyện (Text AI)
+ * -  Tạo bài học trống để nhập thủ công
  * Tự động trích xuất từ vựng, phiên âm chuẩn, từ loại, nghĩa tiếng Việt và câu ví dụ!
  */
 
@@ -99,7 +99,7 @@ class AIDeckCreator {
             <div class="mhent-modal ai-creator-modal" role="dialog" aria-modal="true">
                 <div class="modal-header ai-modal-header">
                     <div class="ai-header-title-wrap">
-                        <div class="ai-header-icon" id="aiModalHeaderIcon">✨</div>
+                        <div class="ai-header-icon" id="aiModalHeaderIcon"></div>
                         <div>
                             <h3 id="aiModalMainTitle">Tạo Bài Học Mới Cùng Trợ Lý AI</h3>
                             <p class="ai-header-sub" id="aiModalSubTitle">Quét ảnh chụp sách giáo khoa, dán văn bản hoặc tạo bài học tùy chỉnh</p>
@@ -136,13 +136,13 @@ class AIDeckCreator {
                     <!-- Tabs Chọn Phương Thức Tạo -->
                     <div class="ai-tabs-bar" id="aiTabsBar">
                         <button type="button" class="ai-tab-btn active" data-tab="vision" onclick="window.aiDeckCreator.switchTab('vision')">
-                            <i class="fa-solid fa-camera"></i> 📸 Quét Ảnh Bằng AI
+                            <i class="fa-solid fa-camera"></i>  Quét Ảnh Bằng AI
                         </button>
                         <button type="button" class="ai-tab-btn" data-tab="text" onclick="window.aiDeckCreator.switchTab('text')">
-                            <i class="fa-solid fa-file-lines"></i> 📝 Dán Văn Bản / Từ Vựng
+                            <i class="fa-solid fa-file-lines"></i>  Dán Văn Bản / Từ Vựng
                         </button>
                         <button type="button" class="ai-tab-btn" data-tab="blank" onclick="window.aiDeckCreator.switchTab('blank')">
-                            <i class="fa-solid fa-pen-to-square"></i> ✍️ Tạo Bài Trống
+                            <i class="fa-solid fa-pen-to-square"></i>  Tạo Bài Trống
                         </button>
                     </div>
 
@@ -152,7 +152,7 @@ class AIDeckCreator {
                             <input type="file" id="aiFileInput" accept="image/*" style="display: none;" onchange="window.aiDeckCreator.handleFileSelect(this)">
                             
                             <div class="ai-dropzone-inner" id="aiDropzonePrompt">
-                                <div class="dropzone-icon">📷</div>
+                                <div class="dropzone-icon"></div>
                                 <h4 class="dropzone-title">Kéo & thả ảnh chụp từ vựng vào đây, hoặc click để chọn</h4>
                                 <p class="dropzone-desc">Chụp ảnh sách giáo khoa, vở ghi, flashcard, đề thi hoặc màn hình bài học (Hỗ trợ JPG, PNG, WebP)</p>
                                 <div style="display: flex; gap: 10px; justify-content: center; margin-top: 12px;">
@@ -189,7 +189,7 @@ class AIDeckCreator {
                         <div class="ai-text-input-wrap">
                             <label class="ai-label">Dán danh sách từ, câu văn hoặc bài đọc vào đây:</label>
                             <textarea id="aiTextInput" class="modal-input ai-textarea" rows="6" placeholder=""></textarea>
-                            <p class="ai-hint">💡 AI sẽ tự động phân tích ngữ cảnh, phát hiện các từ vựng quan trọng, tra phiên âm chuẩn, từ loại, nghĩa tiếng Việt và đặt câu ví dụ.</p>
+                            <p class="ai-hint"> AI sẽ tự động phân tích ngữ cảnh, phát hiện các từ vựng quan trọng, tra phiên âm chuẩn, từ loại, nghĩa tiếng Việt và đặt câu ví dụ.</p>
                         </div>
                         <div class="ai-action-bar">
                             <button type="button" class="btn-primary ai-run-btn" id="aiBtnRunText" onclick="window.aiDeckCreator.runTextAnalysis()">
@@ -201,7 +201,7 @@ class AIDeckCreator {
                     <!-- TAB 3: BLANK DECK (Tạo bộ bài trống) -->
                     <div class="ai-tab-pane" id="aiPaneBlank" style="display: none;">
                         <div class="ai-blank-info-box">
-                            <div style="font-size: 2.2rem; margin-bottom: 8px;">✍️</div>
+                            <div style="font-size: 2.2rem; margin-bottom: 8px;"></div>
                             <h4>Tạo Bộ Bài Trống</h4>
                             <p>Bộ bài sẽ được tạo mới hoàn toàn với 0 từ vựng. Cậu có thể bắt đầu tự tay thêm từng từ vào bảng bất cứ lúc nào!</p>
                         </div>
@@ -215,9 +215,9 @@ class AIDeckCreator {
                     <!-- TRẠNG THÁI LOADING (AISA THINKING) -->
                     <div class="ai-loading-box" id="aiLoadingBox" style="display: none;">
                         <div class="ai-loading-avatars">
-                            <span class="loading-mascot-icon bounce-harmony">🌸</span>
-                            <span class="loading-sparkle">✨</span>
-                            <span class="loading-mascot-icon bounce-echo">😈</span>
+                            <span class="loading-mascot-icon bounce-harmony"></span>
+                            <span class="loading-sparkle"></span>
+                            <span class="loading-mascot-icon bounce-echo"></span>
                         </div>
                         <h4 class="loading-title" id="aiLoadingTitle">AISA đang đọc nội dung và phân tích từ vựng...</h4>
                         <p class="loading-desc" id="aiLoadingDesc">Đang tra cứu phiên âm chuẩn, giải nghĩa tiếng Việt và đặt câu ví dụ song ngữ...</p>
@@ -231,19 +231,19 @@ class AIDeckCreator {
                         
                         <!-- Card Hỏi Ý Kiến / Xác Nhận Độ Chuẩn Xác Của AI -->
                         <div class="ai-verify-card" id="aiVerifyCard">
-                            <div class="ai-verify-mascot">🌸</div>
+                            <div class="ai-verify-mascot"></div>
                             <div class="ai-verify-content">
                                 <span class="ai-verify-badge">AISA Companion • Phản hồi kết quả</span>
                                 <h4 class="ai-verify-title">AISA vừa trích xuất được <span id="aiVerifyWordCount" class="highlight-blue" style="font-size: 1.25rem;">0</span> từ vựng nè!</h4>
                                 <p class="ai-verify-desc" id="aiVerifyDesc">
-                                    Kết quả bóc tách từ ảnh/văn bản này đã đúng chuẩn với ý cậu chưa nhỉ? Dù đúng hay chưa chuẩn 100%, cậu đều có thể tự do xem, thêm, sửa hoặc bớt từ ngay bên dưới nha! ✨
+                                    Kết quả bóc tách từ ảnh/văn bản này đã đúng chuẩn với ý cậu chưa nhỉ? Dù đúng hay chưa chuẩn 100%, cậu đều có thể tự do xem, thêm, sửa hoặc bớt từ ngay bên dưới nha! 
                                 </p>
                                 <div class="ai-verify-actions">
                                     <button type="button" class="btn-verify-opt btn-verify-yes" id="btnVerifyYes" onclick="window.aiDeckCreator.handleVerifyFeedback('yes')">
-                                        <i class="fa-solid fa-circle-check"></i> ✅ Chuẩn rồi! (Xem qua & lưu bài)
+                                        <i class="fa-solid fa-circle-check"></i>  Chuẩn rồi! (Xem qua & lưu bài)
                                     </button>
                                     <button type="button" class="btn-verify-opt btn-verify-edit" id="btnVerifyEdit" onclick="window.aiDeckCreator.handleVerifyFeedback('edit')">
-                                        <i class="fa-solid fa-pen-to-square"></i> ✏️ Cần chỉnh sửa thêm / Bổ sung từ
+                                        <i class="fa-solid fa-pen-to-square"></i>  Cần chỉnh sửa thêm / Bổ sung từ
                                     </button>
                                 </div>
                                 <div class="ai-verify-status-msg" id="aiVerifyStatusMsg" style="display: none;"></div>
@@ -256,7 +256,7 @@ class AIDeckCreator {
                                     Danh sách từ vựng (<span id="aiResultBadgeCount" class="highlight-blue">0</span> từ)
                                 </h4>
                                 <p style="margin: 4px 0 0 0; font-size: 0.84rem; color: var(--study-text-muted);">
-                                    💡 <b>Mẹo tự động:</b> Khi cậu gõ thêm từ mới, AI sẽ tự động sinh câu ví dụ song ngữ giúp cậu luôn! Cậu có thể lia chuột qua ô ví dụ để sửa tùy ý nha!
+                                     <b>Mẹo tự động:</b> Khi cậu gõ thêm từ mới, AI sẽ tự động sinh câu ví dụ song ngữ giúp cậu luôn! Cậu có thể lia chuột qua ô ví dụ để sửa tùy ý nha!
                                 </p>
                             </div>
                             <div class="ai-results-actions">
@@ -396,12 +396,12 @@ class AIDeckCreator {
             if (metaCard) metaCard.style.display = 'none';
             if (mainTitle) mainTitle.textContent = `Nhập Từ Bằng AI Vào Bài Học - ${langConfig.name}`;
             if (subTitle) subTitle.textContent = 'Bổ sung thêm từ vựng mới bằng cách quét ảnh sách giáo khoa hoặc dán văn bản';
-            if (headerIcon) headerIcon.textContent = '📸';
+            if (headerIcon) headerIcon.textContent = '';
         } else {
             if (metaCard) metaCard.style.display = 'block';
             if (mainTitle) mainTitle.textContent = `Tạo Bài Học Mới - ${langConfig.name}`;
             if (subTitle) subTitle.textContent = 'Quét ảnh chụp sách giáo khoa, dán văn bản hoặc tự tạo bộ bài mới theo ý cậu';
-            if (headerIcon) headerIcon.textContent = '✨';
+            if (headerIcon) headerIcon.textContent = '';
         }
 
         // Tải API key đã lưu nếu có
@@ -496,7 +496,7 @@ class AIDeckCreator {
         if (keyInput) {
             const key = keyInput.value.trim();
             localStorage.setItem('mhent_ai_api_key', key);
-            if (window.studyUI) window.studyUI.showToast('🔑 Đã lưu khóa AI thành công!', 'success');
+            if (window.studyUI) window.studyUI.showToast(' Đã lưu khóa AI thành công!', 'success');
         }
     }
 
@@ -544,7 +544,7 @@ class AIDeckCreator {
                 await new Promise(r => setTimeout(r, 1200));
                 const demoWords = this.generateFallbackWords(this.currentLang);
                 this.displayResults(demoWords);
-                if (window.studyUI) window.studyUI.showToast('💡 Đã trích xuất mẫu thử từ vựng. Để quét ảnh thật của cậu, hãy dán API Key ở góc dưới nhé!', 'info');
+                if (window.studyUI) window.studyUI.showToast(' Đã trích xuất mẫu thử từ vựng. Để quét ảnh thật của cậu, hãy dán API Key ở góc dưới nhé!', 'info');
                 return;
             }
 
@@ -613,14 +613,14 @@ Yêu cầu trả về DUY NHẤT một mảng JSON thuần tuý (JSON array of o
 
             this.displayResults(parsedWords);
             if (window.studyUI) {
-                window.studyUI.showToast(`✨ Tuyệt vời! AI đã trích xuất được ${parsedWords.length} từ vựng!`, 'success');
+                window.studyUI.showToast(` Tuyệt vời! AI đã trích xuất được ${parsedWords.length} từ vựng!`, 'success');
                 window.studyUI.playDing();
             }
         } catch (error) {
             console.error('[AI Creator] Vision Analysis Error:', error);
             this.setLoading(false);
             this.backToInput();
-            if (window.studyUI) window.studyUI.showToast(`⚠️ ${error.message || 'Không thể phân tích ảnh'}`, 'error');
+            if (window.studyUI) window.studyUI.showToast(` ${error.message || 'Không thể phân tích ảnh'}`, 'error');
         }
     }
 
@@ -640,7 +640,7 @@ Yêu cầu trả về DUY NHẤT một mảng JSON thuần tuý (JSON array of o
                 await new Promise(r => setTimeout(r, 600));
                 const localParsed = this.heuristicTextParse(text, this.currentLang);
                 this.displayResults(localParsed);
-                if (window.studyUI) window.studyUI.showToast(`✨ Đã trích xuất ${localParsed.length} từ vựng từ văn bản của cậu!`, 'success');
+                if (window.studyUI) window.studyUI.showToast(` Đã trích xuất ${localParsed.length} từ vựng từ văn bản của cậu!`, 'success');
                 return;
             }
 
@@ -703,14 +703,14 @@ Trả về DUY NHẤT một mảng JSON thuần tuý:
 
             this.displayResults(parsedWords);
             if (window.studyUI) {
-                window.studyUI.showToast(`✨ Xuất sắc! Đã trích xuất được ${parsedWords.length} từ vựng!`, 'success');
+                window.studyUI.showToast(` Xuất sắc! Đã trích xuất được ${parsedWords.length} từ vựng!`, 'success');
                 window.studyUI.playDing();
             }
         } catch (error) {
             console.error('[AI Creator] Text Analysis Error:', error);
             this.setLoading(false);
             this.backToInput();
-            if (window.studyUI) window.studyUI.showToast(`⚠️ ${error.message || 'Lỗi xử lý văn bản'}`, 'error');
+            if (window.studyUI) window.studyUI.showToast(` ${error.message || 'Lỗi xử lý văn bản'}`, 'error');
         }
     }
 
@@ -730,7 +730,7 @@ Trả về DUY NHẤT một mảng JSON thuần tuý:
 
         this.close();
         if (window.studyUI) {
-            window.studyUI.showToast(`✨ Đã tạo bài học "${newDeck.title}" thành công!`, 'success');
+            window.studyUI.showToast(` Đã tạo bài học "${newDeck.title}" thành công!`, 'success');
             window.studyUI.playDing();
         }
 
@@ -784,8 +784,8 @@ Trả về DUY NHẤT một mảng JSON thuần tuý:
 
         if (type === 'yes') {
             statusMsg.style.display = 'block';
-            statusMsg.innerHTML = '🌸 <b>Tuyệt vời quá!</b> Cậu có thể rà soát nhanh bảng từ vựng bên dưới rồi bấm nút <b>"Lưu Bài Học"</b> ở góc dưới để bắt đầu luyện tập ngay nhé!';
-            if (window.studyUI) window.studyUI.showToast('✨ Danh sách đã sẵn sàng! Cậu có thể bấm Lưu bài học bất cứ lúc nào.', 'success');
+            statusMsg.innerHTML = ' <b>Tuyệt vời quá!</b> Cậu có thể rà soát nhanh bảng từ vựng bên dưới rồi bấm nút <b>"Lưu Bài Học"</b> ở góc dưới để bắt đầu luyện tập ngay nhé!';
+            if (window.studyUI) window.studyUI.showToast(' Danh sách đã sẵn sàng! Cậu có thể bấm Lưu bài học bất cứ lúc nào.', 'success');
 
             // Scroll nhẹ tới nút confirm
             const btnSave = document.getElementById('aiBtnConfirmSave');
@@ -796,8 +796,8 @@ Trả về DUY NHẤT một mảng JSON thuần tuý:
             }
         } else {
             statusMsg.style.display = 'block';
-            statusMsg.innerHTML = '🌸 <b>Đã sẵn sàng!</b> Cậu hãy tự do bấm vào các ô bên dưới để sửa từ/nghĩa, xóa bớt dòng thừa hoặc bấm <b>+ Thêm dòng</b> nhé. Khi cậu gõ từ mới, tớ sẽ tự động viết câu ví dụ giúp cậu liền nà! ✨';
-            if (window.studyUI) window.studyUI.showToast('✏️ Cậu có thể thoải mái sửa, thêm, bớt từ trên bảng bên dưới nhé!', 'info');
+            statusMsg.innerHTML = ' <b>Đã sẵn sàng!</b> Cậu hãy tự do bấm vào các ô bên dưới để sửa từ/nghĩa, xóa bớt dòng thừa hoặc bấm <b>+ Thêm dòng</b> nhé. Khi cậu gõ từ mới, tớ sẽ tự động viết câu ví dụ giúp cậu liền nà! ';
+            if (window.studyUI) window.studyUI.showToast(' Cậu có thể thoải mái sửa, thêm, bớt từ trên bảng bên dưới nhé!', 'info');
 
             // Scroll tới bảng chỉnh sửa
             const table = document.querySelector('.ai-table-scroll');
@@ -850,7 +850,7 @@ Trả về DUY NHẤT một mảng JSON thuần tuý:
                             title="Cậu có thể lia chuột vào đây để tự sửa câu ví dụ bất cứ lúc nào nhé!"
                             oninput="window.aiDeckCreator.updateItemField(${index}, 'example', this.value)">
                         <button type="button" class="btn-ai-sparkle" id="ai-sparkle-${index}" title="Nhờ AISA viết lại câu ví dụ tự động" onclick="window.aiDeckCreator.autoGenerateWordDetails(${index}, true)">
-                            ✨
+                            
                         </button>
                     </div>
                 </td>
@@ -908,11 +908,11 @@ Trả về DUY NHẤT một mảng JSON thuần tuý:
 
         if (inputExample) {
             inputExample.classList.add('ai-generating');
-            inputExample.placeholder = '✨ AISA đang viết câu ví dụ...';
+            inputExample.placeholder = ' AISA đang viết câu ví dụ...';
         }
         if (inputTrans) {
             inputTrans.classList.add('ai-generating');
-            inputTrans.placeholder = '✨ Đang dịch ví dụ...';
+            inputTrans.placeholder = ' Đang dịch ví dụ...';
         }
         if (inputWord && sourceField === 'meaning' && !inputWord.value.trim()) {
             inputWord.classList.add('ai-generating');
@@ -1024,7 +1024,7 @@ Trực tiếp trả về DUY NHẤT JSON: {"word":"${query}","phonetic":"...","p
             if (selectPos && item.pos) selectPos.value = item.pos;
 
             if (window.studyUI) {
-                window.studyUI.showToast(`✨ AISA đã tự động viết ví dụ cho "${word}"! Cậu có thể lia chuột qua ô để sửa nhé.`, 'success');
+                window.studyUI.showToast(` AISA đã tự động viết ví dụ cho "${word}"! Cậu có thể lia chuột qua ô để sửa nhé.`, 'success');
             }
         } catch (err) {
             console.warn('[AI Creator] Auto-example generation error:', err);
@@ -1041,7 +1041,7 @@ Trực tiếp trả về DUY NHẤT JSON: {"word":"${query}","phonetic":"...","p
             }
         } finally {
             if (sparkleBtn) {
-                sparkleBtn.innerHTML = '✨';
+                sparkleBtn.innerHTML = '';
                 sparkleBtn.disabled = false;
             }
         }
@@ -1177,7 +1177,7 @@ Trực tiếp trả về DUY NHẤT JSON: {"word":"${query}","phonetic":"...","p
         }, 60);
 
         if (window.studyUI) {
-            window.studyUI.showToast('✨ Đã thêm dòng mới! Cậu chỉ cần gõ từ vựng, AISA sẽ tự động viết câu ví dụ giúp cậu nà!', 'info');
+            window.studyUI.showToast(' Đã thêm dòng mới! Cậu chỉ cần gõ từ vựng, AISA sẽ tự động viết câu ví dụ giúp cậu nà!', 'info');
         }
     }
 
@@ -1234,7 +1234,7 @@ Trực tiếp trả về DUY NHẤT JSON: {"word":"${query}","phonetic":"...","p
             this.close();
 
             if (window.studyUI) {
-                window.studyUI.showToast(`✨ Đã thêm thành công ${wordsToSave.length} từ vựng vào bài học!`, 'success');
+                window.studyUI.showToast(` Đã thêm thành công ${wordsToSave.length} từ vựng vào bài học!`, 'success');
                 window.studyUI.playDing();
             }
 
@@ -1263,7 +1263,7 @@ Trực tiếp trả về DUY NHẤT JSON: {"word":"${query}","phonetic":"...","p
             this.close();
 
             if (window.studyUI) {
-                window.studyUI.showToast(`🎉 Tạo bài học "${newDeck.title}" thành công!`, 'success');
+                window.studyUI.showToast(` Tạo bài học "${newDeck.title}" thành công!`, 'success');
                 window.studyUI.playDing();
             }
 

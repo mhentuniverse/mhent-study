@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="/css/ai-dictionary.css">
     <link rel="stylesheet" href="/css/lyrics-hub.css?v=2.1.4">
     
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Anti-FOUC Dark Mode -->
@@ -46,69 +46,35 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <!-- YouTube IFrame API CDN for Video/Audio Playback -->
     <script src="https://www.youtube.com/iframe_api"></script>
-    <link rel="stylesheet" href="/css/mhent-link-theme.css">
+    <!-- Hệ thống thiết kế V3 (màu thương hiệu MHEnt) -->
+    <link rel="stylesheet" href="/css/study-v3.css?v=3.8.0">
+    <link rel="stylesheet" href="/css/study-v3-legacy.css?v=3.8.0">
+    <link rel="stylesheet" href="/css/study-v3-apps.css?v=3.8.0">
 </head>
 
 <body class="theme-edu lyrics-theme dark-mode">
 
     <!-- NAVIGATION BAR -->
-    <nav class="study-nav">
-        <a href="/" class="nav-brand-box">
-            <img src="/assets/study-logo.png" alt="MHEnt Study Logo" class="brand-avatar">
-            <div class="brand-title-wrap">
-                <span class="brand-main-title">MHEnt. <span>Study</span></span>
-                <span class="brand-sub-badge">MUSIC & LYRICS HUB</span>
-            </div>
+    <header class="sv3-topbar">
+        <a href="/" class="sv3-brand">
+            <img src="/assets/study-logo.png" alt="" onerror="this.src='/assets/icon-web.png'">
+            <span>MHEnt<span class="dot">.</span> Study</span>
         </a>
-
-        <div class="nav-study-links">
-            <a href="/index.html" class="study-link"><i class="fa-solid fa-house"></i> Tổng quan</a>
-            <a href="/ko/index.html" class="study-link">🇰🇷 Tiếng Hàn</a>
-            <a href="/ja/index.html" class="study-link">🇯🇵 Tiếng Nhật</a>
-            <a href="/zh/index.html" class="study-link">🇨🇳 Tiếng Trung</a>
-            <a href="/en/index.html" class="study-link">🇬🇧 Tiếng Anh</a>
-            <a href="/lyrics.html" class="study-link active"><i class="fa-solid fa-music"></i> Học qua Bài hát</a>
-            <a href="/shared/index.html" class="study-link"><i class="fa-solid fa-share-nodes"></i> Kho chia sẻ</a>
-        </div>
-
+        <nav class="sv3-topnav" aria-label="Điều hướng MHEnt Study">
+            <a href="/">Tổng quan</a>
+            <a href="/lyrics" class="active" aria-current="page">Học qua bài hát</a>
+            <a href="/shared">Kho chia sẻ</a>
+            <a href="/ja/practice/vocab">Sổ từ vựng</a>
+            <a href="/ja/practice">Luyện tập</a>
+        </nav>
         <div class="nav-study-actions">
-            <!-- Nút mở Từ điển AI -->
-            <button class="btn-open-aisa-dict" onclick="window.aisaDict && window.aisaDict.open()" title="Mở Từ điển AI (Ctrl+K)">
-                <i class="fa-solid fa-book-sparkles"></i> <span>Từ điển AI</span>
-                <kbd style="font-size:0.68rem;opacity:0.7;padding:1px 4px;border:1px solid currentColor;border-radius:4px;margin-left:4px;">Ctrl K</kbd>
-            </button>
-
-            <div class="streak-pill-btn" title="Chuỗi ngày học liên tục">
-                <span style="display:inline-flex; align-items:center;">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="#f97316">
-                        <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
-                    </svg>
-                </span>
-                <span id="streakNum">1</span> Ngày
-            </div>
-
-            <button class="theme-toggle-btn" onclick="toggleDarkMode()" title="Đổi giao diện Sáng / Tối">
+            <button type="button" class="icon-btn" onclick="toggleDarkMode()" title="Chế độ sáng / tối"
+                aria-label="Chế độ sáng / tối">
                 <i class="fa-solid fa-moon"></i>
             </button>
-
-            <!-- Nút đăng nhập -->
-            <a id="btn-login" class="auth-btn-pill" href="/login.html" style="text-decoration: none;">
-                <i class="fa-solid fa-right-to-bracket"></i> Đăng nhập
-            </a>
-
-            <!-- Profile khi đã đăng nhập (Chỉ hiện Avatar tròn, bấm để mở Drawer thông tin chi tiết) -->
-            <div id="user-profile" class="user-chip user-chip-avatar-only" style="display: none;" onclick="window.openSideDrawer && window.openSideDrawer()" title="Xem trang cá nhân & Menu Tiện ích (MHEnt Drawer)">
-                <img id="user-avatar" src="/assets/avt-web.jpg" alt="User">
-                <span id="user-name" style="display: none;">Đang tải...</span>
-                <button id="btn-logout" class="btn-logout-tiny" title="Đăng xuất" style="display: none;"><i class="fa-solid fa-right-from-bracket"></i></button>
-            </div>
-
-            <!-- Nút bật Menu Drawer -->
-            <button class="mobile-drawer-toggle" onclick="window.openSideDrawer && window.openSideDrawer()" title="Menu Tiện Ích">
-                <i class="fa-solid fa-bars"></i>
-            </button>
+            <a href="/" class="btn btn-outline btn-sm"><i class="fa-solid fa-house"></i> Sảnh chính</a>
         </div>
-    </nav>
+    </header>
 
     <!-- MAIN PAGE CONTENT -->
     <main class="lyrics-page-wrapper">
@@ -117,7 +83,7 @@
         <section class="lyrics-hero">
             <div class="lyrics-hero-top">
                 <div class="lyrics-hero-title-box">
-                    <h1><i class="fa-solid fa-headphones-simple" style="color: #0ea5e9;"></i> Học Ngoại Ngữ Qua Lời Bài Hát</h1>
+                    <h1><i class="fa-solid fa-headphones-simple"></i> Học Ngoại Ngữ Qua Lời Bài Hát</h1>
                     <p>Nghe nhạc, theo dõi lời chạy từng câu chuẩn karaoke, bóc tách từ vựng hay và chuyển đổi linh hoạt giữa các bản dịch cộng đồng.</p>
                 </div>
             </div>
@@ -138,17 +104,17 @@
 
             <!-- Language Filter Pills -->
             <div class="lyrics-lang-pills">
-                <span style="font-size: 0.85rem; color: #94a3b8; font-weight: 700; margin-right: 4px;">Ngôn ngữ:</span>
+                <span>Ngôn ngữ:</span>
                 <button type="button" class="lang-pill active" data-lang="all">Tất cả</button>
-                <button type="button" class="lang-pill" data-lang="en">🇬🇧 Tiếng Anh</button>
-                <button type="button" class="lang-pill" data-lang="ko">🇰🇷 Tiếng Hàn</button>
-                <button type="button" class="lang-pill" data-lang="ja">🇯🇵 Tiếng Nhật</button>
-                <button type="button" class="lang-pill" data-lang="zh">🇨🇳 Tiếng Trung</button>
+                <button type="button" class="lang-pill" data-lang="en"> Tiếng Anh</button>
+                <button type="button" class="lang-pill" data-lang="ko"> Tiếng Hàn</button>
+                <button type="button" class="lang-pill" data-lang="ja"> Tiếng Nhật</button>
+                <button type="button" class="lang-pill" data-lang="zh"> Tiếng Trung</button>
             </div>
 
             <!-- Fast Dictionary Shortcut helper banner (Full-width banner outside player card) -->
             <div class="lyrics-quick-tip-banner">
-                <i class="fa-solid fa-lightbulb" style="color: #38bdf8;"></i>
+                <i class="fa-solid fa-lightbulb"></i>
                 <span><strong>Mẹo học tập:</strong> Bấm vào <u>từ vựng có gạch chân</u> hoặc <strong>bôi đen / nhấp đúp</strong> bất kỳ từ nào trong lời bài hát để tra từ điển AISA AI và lưu vào Sổ từ vựng!</span>
             </div>
         </section>
@@ -173,7 +139,7 @@
                         <div class="track-art-wrap" id="track-art-wrap">
                             <img id="track-art-img" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&auto=format&fit=crop&q=60" alt="Track Art" class="track-art-img">
                         </div>
-                        <div id="youtube-player-wrapper" class="youtube-player-wrapper" style="display: none;">
+                        <div id="youtube-player-wrapper" class="youtube-player-wrapper" style="display: none">
                             <div id="youtube-player-frame" class="youtube-player-frame"></div>
                         </div>
                     </div>
@@ -186,7 +152,7 @@
                         <button type="button" id="btn-change-video" class="media-toolbar-btn btn-change-video" onclick="window.lyricsApp.openChangeVideoModal()" title="Đổi video MV khác hoặc dán link Full Version">
                             <i class="fa-solid fa-arrows-rotate"></i> <span>Đổi Video</span>
                         </button>
-                        <div id="tv-size-warning-badge" class="tv-size-warning-badge" style="display: none;" onclick="window.lyricsApp.openChangeVideoModal()" title="Nhấp để đổi sang bản Full Version">
+                        <div id="tv-size-warning-badge" class="tv-size-warning-badge" style="display: none" onclick="window.lyricsApp.openChangeVideoModal()" title="Nhấp để đổi sang bản Full Version">
                             <i class="fa-solid fa-triangle-exclamation"></i> <span>Bản TV Size • Đổi bản Full</span>
                         </div>
                     </div>
@@ -271,14 +237,14 @@
             <div class="lyrics-vocab-spotlight-card" id="lyrics-vocab-spotlight-card">
                 <div class="vocab-spotlight-header">
                     <div class="vocab-spotlight-title">
-                        <i class="fa-solid fa-highlighter" style="color: #38bdf8;"></i>
+                        <i class="fa-solid fa-highlighter"></i>
                         <span>Từ vựng câu đang hát</span>
                     </div>
                     <span class="vocab-spotlight-count" id="spotlight-word-count">0 từ</span>
                 </div>
                 <div class="vocab-spotlight-body" id="vocab-spotlight-body">
                     <div class="spotlight-empty-state">
-                        <i class="fa-solid fa-music" style="color: #38bdf8; opacity: 0.6; font-size: 1.2rem;"></i>
+                        <i class="fa-solid fa-music" style="opacity: 0.6"></i>
                         <span>Phát bài hát để xem giải nghĩa từ vựng của câu đang hát</span>
                     </div>
                 </div>
@@ -291,16 +257,16 @@
                 <div class="lyrics-viewport-header">
                     <div class="version-tabs-wrap" id="version-tabs-wrap">
                         <button type="button" class="btn-version-drawer-open" id="btn-version-drawer-open" onclick="window.lyricsApp.openVersionsDrawer()" title="Xem danh sách bản dịch bài hát (Drawer)">
-                            <i class="fa-solid fa-layer-group" style="color: #38bdf8;"></i>
+                            <i class="fa-solid fa-layer-group"></i>
                             <span id="version-current-label">Bản chuẩn Web/AI</span>
                             <span class="version-count-badge" id="version-count-badge">1 bản</span>
-                            <i class="fa-solid fa-chevron-down" style="font-size: 0.72rem; opacity: 0.7; margin-left: 2px;"></i>
+                            <i class="fa-solid fa-chevron-down" style="opacity: 0.7"></i>
                         </button>
                     </div>
 
                     <div class="viewport-header-tools">
                         <button type="button" id="btn-toggle-studio" class="btn-tool-action btn-studio-view" onclick="window.lyricsApp.toggleStudioMode()" title="Chế độ Phòng thu / Quay Video 16:9 Không Râu Ria (Studio Mode)">
-                            <i class="fa-solid fa-clapperboard" style="color: #38bdf8;"></i> <span class="btn-tool-label">Studio 16:9</span>
+                            <i class="fa-solid fa-clapperboard"></i> <span class="btn-tool-label">Studio 16:9</span>
                         </button>
                         <button type="button" id="btn-reanalyze-ai" class="btn-tool-action btn-ai-gradient" title="Dùng AISA AI phân tích & dịch lời bài hát, phiên âm và trích xuất từ vựng" onclick="window.lyricsApp.triggerAiAnalysis(true)">
                             <i class="fa-solid fa-wand-magic-sparkles"></i> <span id="reanalyze-label">Phân tích AI</span>
@@ -315,10 +281,10 @@
                             <i class="fa-solid fa-book-open"></i> <span id="viewmode-label">Đọc lời</span>
                         </button>
                         <button type="button" id="btn-toggle-dictation" class="btn-tool-action btn-dictation-tool" onclick="window.lyricsApp.toggleDictationMode()" title="Minigame: Luyện chép chính tả & Shadowing">
-                            <i class="fa-solid fa-feather-pointed" style="color: #ec4899;"></i> <span id="dictation-mode-label">Luyện chép</span>
+                            <i class="fa-solid fa-feather-pointed"></i> <span id="dictation-mode-label">Luyện chép</span>
                         </button>
                         <button type="button" id="btn-open-sync-studio" class="btn-tool-action btn-sync-tool" onclick="window.lyricsApp.openSyncStudioModal()" title="Phòng thu đồng bộ lời bài hát bấm nhịp (Musixmatch Lite)">
-                            <i class="fa-solid fa-microphone-lines" style="color: #a855f7;"></i> <span>Đồng bộ lời</span>
+                            <i class="fa-solid fa-microphone-lines"></i> <span>Đồng bộ lời</span>
                         </button>
                         <button type="button" id="btn-open-contrib" class="btn-contribute-version" onclick="window.lyricsApp.openContribModal()">
                             <i class="fa-solid fa-pen-nib"></i> Đóng góp bản dịch
@@ -332,12 +298,12 @@
                 </div>
 
                 <!-- Plain Reading Mode Container (Static Clean Typography) -->
-                <div class="lyrics-plain-container" id="lyrics-plain-container" style="display: none;">
+                <div class="lyrics-plain-container" id="lyrics-plain-container" style="display: none">
                     <!-- Plain lyrics injected dynamically -->
                 </div>
 
                 <!-- SEO Crawlable Static Lyrics Container (Structured itemprop for Search Engines) -->
-                <div id="seo-crawlable-lyrics" class="seo-crawlable-lyrics" itemprop="lyrics" style="display: none; visibility: hidden; position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden;" aria-hidden="true"></div>
+                <div id="seo-crawlable-lyrics" class="seo-crawlable-lyrics" itemprop="lyrics" style="display: none; visibility: hidden; position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden" aria-hidden="true"></div>
             </div>
 
         </section>
@@ -345,7 +311,7 @@
         <!-- SHOWCASE SECTION: FEATURED SONGS GRID -->
         <section class="lyrics-showcase-section">
             <div class="showcase-header">
-                <h3><i class="fa-solid fa-fire" style="color: #f59e0b;"></i> Bài Hát Nổi Bật Dành Cho Bạn</h3>
+                <h3><i class="fa-solid fa-fire"></i> Bài Hát Nổi Bật Dành Cho Bạn</h3>
             </div>
             <div class="songs-grid" id="songs-grid">
                 <!-- Dynamic song cards -->
@@ -358,10 +324,10 @@
     <div id="contrib-modal" class="contrib-modal-overlay">
         <div class="contrib-modal-card">
             <div class="contrib-modal-header">
-                <h3 id="contrib-modal-title" style="color: #f8fafc; font-size: 1.15rem; display: flex; align-items: center; gap: 8px;">
-                    <i class="fa-solid fa-pen-nib" style="color: #10b981;"></i> Đóng Góp Phiên Bản Lời Dịch Mới
+                <h3 id="contrib-modal-title" style="display: flex; gap: 8px">
+                    <i class="fa-solid fa-pen-nib"></i> Đóng Góp Phiên Bản Lời Dịch Mới
                 </h3>
-                <button type="button" id="contrib-close" style="background: transparent; border: none; color: #94a3b8; font-size: 1.2rem; cursor: pointer;">
+                <button type="button" id="contrib-close">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -387,7 +353,7 @@
                 <div class="contrib-editor-section">
                     <div class="contrib-editor-header">
                         <div class="contrib-editor-title">
-                            <i class="fa-solid fa-language" style="color: #38bdf8;"></i>
+                            <i class="fa-solid fa-language"></i>
                             <span>Trình chỉnh sửa bản dịch từng câu:</span>
                             <span class="contrib-line-count-badge" id="contrib-line-count-badge">0 câu</span>
                         </div>
@@ -419,22 +385,22 @@
     </div>
 
     <!-- FLOATING HIGHLIGHT TAGGER PILL INSIDE CONTRIB MODAL -->
-    <button type="button" id="contrib-selection-tag-pill" class="contrib-selection-tag-pill" style="display: none;">
+    <button type="button" id="contrib-selection-tag-pill" class="contrib-selection-tag-pill" style="display: none">
         <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Gắn thẻ từ: "<b id="contrib-pill-word"></b>"</span>
     </button>
 
     <!-- MINI VOCAB MODAL FOR ATTACHING CHIP TO SENTENCE -->
-    <div id="contrib-vocab-dialog" class="contrib-vocab-dialog-overlay" style="display: none;">
+    <div id="contrib-vocab-dialog" class="contrib-vocab-dialog-overlay" style="display: none">
         <div class="contrib-vocab-dialog-card">
             <div class="contrib-vocab-dialog-header">
-                <h4><i class="fa-solid fa-highlighter" style="color: #f59e0b;"></i> Thêm Thẻ Từ Vựng Cho Câu</h4>
+                <h4><i class="fa-solid fa-highlighter"></i> Thêm Thẻ Từ Vựng Cho Câu</h4>
                 <button type="button" class="btn-dialog-close" id="btn-vocab-dialog-close">&times;</button>
             </div>
             <div class="contrib-vocab-dialog-body">
                 <div class="vocab-dialog-field">
                     <label class="contrib-label">Từ vựng gốc cần học:</label>
-                    <div style="display: flex; gap: 8px;">
-                        <input type="text" id="vocab-dialog-word" class="contrib-input" placeholder="VD: うまれる, わたし達..." style="flex: 1;" required>
+                    <div style="display: flex; gap: 8px">
+                        <input type="text" id="vocab-dialog-word" class="contrib-input" placeholder="VD: うまれる, わたし達..." style="flex: 1" required>
                         <button type="button" id="btn-vocab-ai-autofill" class="btn-ai-autofill" title="Dùng AI điền tự động nghĩa & phiên âm">
                             <i class="fa-solid fa-wand-magic-sparkles"></i> AI Tra Nhanh
                         </button>
@@ -472,11 +438,11 @@
     </div>
 
     <!-- DRAWER: DANH SÁCH BẢN DỊCH & ĐÓNG GÓP CỘNG ĐỒNG -->
-    <div id="lyrics-versions-drawer" class="lyrics-drawer-overlay" style="display: none;">
+    <div id="lyrics-versions-drawer" class="lyrics-drawer-overlay" style="display: none">
         <div class="lyrics-drawer-panel">
             <div class="lyrics-drawer-header">
                 <div class="lyrics-drawer-title">
-                    <i class="fa-solid fa-layer-group" style="color: #38bdf8;"></i>
+                    <i class="fa-solid fa-layer-group"></i>
                     <h3>Bản Dịch & Đóng Góp</h3>
                 </div>
                 <button type="button" class="btn-drawer-close" onclick="window.lyricsApp.closeVersionsDrawer()" title="Đóng">
@@ -507,7 +473,7 @@
                         <i class="fa-solid fa-arrow-left"></i>
                     </button>
                     <div class="mxm-header-badge">
-                        <i class="fa-solid fa-microphone-lines" style="color: #ef4444;"></i>
+                        <i class="fa-solid fa-microphone-lines"></i>
                         <span>Lyrics Studio</span>
                     </div>
                     <!-- Current Song Badge -->
@@ -554,7 +520,7 @@
                         <div class="mxm-sync-toolbar">
                             <div class="mxm-sync-hint">
                                 <span class="hint-badge"><kbd>SPACE</kbd> hoặc <i class="fa-solid fa-arrow-down"></i> để căn nhịp</span>
-                                <span class="hint-desc">Bấm <i class="fa-solid fa-play" style="color: #38bdf8;"></i> ở bất kỳ câu nào để nghe ngay đoạn đó!</span>
+                                <span class="hint-desc">Bấm <i class="fa-solid fa-play"></i> ở bất kỳ câu nào để nghe ngay đoạn đó!</span>
                             </div>
                             <div class="mxm-sync-counter">
                                 Đang căn câu: <b id="sync-current-index-display">1</b> / <span id="sync-total-lines-display">0</span> câu
@@ -588,7 +554,7 @@
                     </div>
 
                     <!-- VIEW 2: TRANSCRIPT (DÁN & CHỈNH SỬA LỜI THÔ) -->
-                    <div class="mxm-view-panel" id="mxm-view-transcript" style="display: none;">
+                    <div class="mxm-view-panel" id="mxm-view-transcript" style="display: none">
                         <div class="mxm-transcript-form">
                             <div class="studio-form-row">
                                 <div class="contrib-field-group">
@@ -602,21 +568,21 @@
                                 <div class="contrib-field-group">
                                     <label class="contrib-label">Ngôn ngữ bài hát:</label>
                                     <select id="sync-input-lang" class="contrib-input">
-                                        <option value="ja">🇯🇵 Tiếng Nhật (Japanese)</option>
-                                        <option value="zh">🇨🇳 Tiếng Trung (Chinese)</option>
-                                        <option value="ko">🇰🇷 Tiếng Hàn (Korean)</option>
-                                        <option value="en">🇬🇧 Tiếng Anh (English)</option>
+                                        <option value="ja"> Tiếng Nhật (Japanese)</option>
+                                        <option value="zh"> Tiếng Trung (Chinese)</option>
+                                        <option value="ko"> Tiếng Hàn (Korean)</option>
+                                        <option value="en"> Tiếng Anh (English)</option>
                                     </select>
                                 </div>
                             </div>
-                            <div class="contrib-field-group" style="margin-top: 14px; flex: 1; display: flex; flex-direction: column;">
-                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <div class="contrib-field-group" style="flex: 1; display: flex; flex-direction: column">
+                                <div style="display: flex">
                                     <label class="contrib-label">Toàn bộ lời bài hát (Mỗi dòng là 1 câu hát):</label>
-                                    <span id="sync-plain-line-count" style="font-size: 0.78rem; color: #38bdf8; font-weight: 700;">0 câu</span>
+                                    <span id="sync-plain-line-count">0 câu</span>
                                 </div>
-                                <textarea id="sync-plain-lyrics-input" class="contrib-textarea" style="flex: 1; min-height: 260px;" placeholder="Dán toàn bộ lời bài hát thô vào đây...&#10;暗闇の中に光が差し込む&#10;私たちの夢、ここから始まる&#10;どんな困難でも立ち向かう勇気&#10;心が繋がるその瞬間..."></textarea>
+                                <textarea id="sync-plain-lyrics-input" class="contrib-textarea" style="flex: 1; min-height: 260px" placeholder="Dán toàn bộ lời bài hát thô vào đây...&#10;暗闇の中に光が差し込む&#10;私たちの夢、ここから始まる&#10;どんな困難でも立ち向かう勇気&#10;心が繋がるその瞬間..."></textarea>
                             </div>
-                            <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px;">
+                            <div style="display: flex; gap: 10px">
                                 <button type="button" id="btn-transcript-apply-sync" class="dict-btn-save">
                                     <span>Cập nhật lời sang Time Sync</span> <i class="fa-solid fa-arrow-right"></i>
                                 </button>
@@ -625,7 +591,7 @@
                     </div>
 
                     <!-- VIEW 3: TRANSLATE (DỊCH SONG SONG 2 CỘT CHUẨN SCREENSHOT 3) -->
-                    <div class="mxm-view-panel" id="mxm-view-translate" style="display: none;">
+                    <div class="mxm-view-panel" id="mxm-view-translate" style="display: none">
                         <div class="mxm-translate-header">
                             <div class="mxm-translate-lang-row">
                                 <span class="lang-tag-label">From</span>
@@ -695,10 +661,10 @@
                 <div class="song-select-pills" id="song-select-pills">
                     <button type="button" class="song-modal-pill active" data-filter="all">Tất cả</button>
                     <button type="button" class="song-modal-pill" data-filter="synced"><i class="fa-solid fa-microphone-lines"></i> Có Karaoke</button>
-                    <button type="button" class="song-modal-pill" data-filter="en">🇬🇧 Tiếng Anh</button>
-                    <button type="button" class="song-modal-pill" data-filter="ko">🇰🇷 Tiếng Hàn</button>
-                    <button type="button" class="song-modal-pill" data-filter="ja">🇯🇵 Tiếng Nhật</button>
-                    <button type="button" class="song-modal-pill" data-filter="zh">🇨🇳 Tiếng Trung</button>
+                    <button type="button" class="song-modal-pill" data-filter="en"> Tiếng Anh</button>
+                    <button type="button" class="song-modal-pill" data-filter="ko"> Tiếng Hàn</button>
+                    <button type="button" class="song-modal-pill" data-filter="ja"> Tiếng Nhật</button>
+                    <button type="button" class="song-modal-pill" data-filter="zh"> Tiếng Trung</button>
                 </div>
             </div>
 
@@ -711,10 +677,10 @@
 
     <!-- CHANGE VIDEO MODAL: CHỌN BẢN FULL / ĐỔI VIDEO YOUTUBE -->
     <div id="change-video-modal" class="song-select-modal-overlay">
-        <div class="song-select-modal-card" style="max-width: 620px;">
+        <div class="song-select-modal-card" style="max-width: 620px">
             <div class="song-select-header">
                 <div class="song-select-header-left">
-                    <div class="song-select-icon" style="background: linear-gradient(135deg, #ef4444, #f97316); flex-shrink: 0;">
+                    <div class="song-select-icon">
                         <i class="fa-brands fa-youtube"></i>
                     </div>
                     <div>
@@ -728,33 +694,33 @@
             </div>
 
             <!-- Custom YouTube URL / ID input -->
-            <div style="margin-bottom: 20px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px;">
-                <label style="display: block; font-size: 0.82rem; font-weight: 600; color: #94a3b8; margin-bottom: 8px;">
+            <div>
+                <label style="display: block">
                     <i class="fa-solid fa-link"></i> Dán link YouTube hoặc Video ID:
                 </label>
-                <div style="display: flex; gap: 8px;">
-                    <input type="text" id="custom-yt-input" placeholder="Ví dụ: https://www.youtube.com/watch?v=... hoặc video ID" style="flex: 1; background: rgba(15,23,42,0.6); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 10px 14px; color: #fff; font-size: 0.9rem; outline: none;">
-                    <button type="button" class="btn-player-mini" style="background: linear-gradient(135deg, #0ea5e9, #6366f1); color: #fff; border: none; border-radius: 10px; padding: 0 16px; font-weight: 600; cursor: pointer; white-space: nowrap;" onclick="window.lyricsApp.applyCustomYoutubeUrl()">
+                <div style="display: flex; gap: 8px">
+                    <input type="text" id="custom-yt-input" placeholder="Ví dụ: https://www.youtube.com/watch?v=... hoặc video ID" style="flex: 1">
+                    <button type="button" class="btn-player-mini" onclick="window.lyricsApp.applyCustomYoutubeUrl()">
                         Áp dụng
                     </button>
                 </div>
             </div>
 
             <!-- Candidate Videos List -->
-            <div style="font-size: 0.84rem; font-weight: 600; color: #cbd5e1; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;">
+            <div style="display: flex">
                 <span><i class="fa-solid fa-list-check"></i> Các video YouTube gợi ý:</span>
-                <button type="button" style="background: none; border: none; color: #38bdf8; font-size: 0.8rem; cursor: pointer;" onclick="window.lyricsApp.searchYoutubeFullAlternatives()">
+                <button type="button" onclick="window.lyricsApp.searchYoutubeFullAlternatives()">
                     <i class="fa-solid fa-arrows-rotate"></i> Tìm thêm bản Full
                 </button>
             </div>
-            <div id="change-video-list" class="song-select-list" style="max-height: 280px; overflow-y: auto;">
+            <div id="change-video-list" class="song-select-list" style="max-height: 280px; overflow-y: auto">
                 <!-- Injected dynamically via JS -->
             </div>
         </div>
     </div>
 
     <!-- FLOATING QUICK LOOKUP TOOLTIP FOR SELECTED TEXT IN LYRICS -->
-    <div id="lyric-quick-lookup-pill" class="lyric-quick-lookup-pill" style="display: none;">
+    <div id="lyric-quick-lookup-pill" class="lyric-quick-lookup-pill" style="display: none">
         <span class="lookup-pill-text" id="lookup-pill-text">Tra từ: ""</span>
         <button type="button" class="lookup-pill-btn-search" id="lookup-pill-btn-search" title="Tra cứu bằng AISA AI Dictionary">
             <i class="fa-solid fa-magnifying-glass"></i> Tra từ AI
@@ -793,19 +759,19 @@
 
                 <!-- Cột 2: Các Phòng Học Ngoại Ngữ -->
                 <div class="footer-col">
-                    <h3 class="footer-col-heading">📚 Không Gian Học Tập</h3>
+                    <h3 class="footer-col-heading"> Không Gian Học Tập</h3>
                     <ul class="footer-links-list">
-                        <li><a href="/ja" class="footer-nav-link">🇯🇵 Tiếng Nhật (JLPT N5-N1)</a></li>
-                        <li><a href="/ko" class="footer-nav-link">🇰🇷 Tiếng Hàn (Hangeul & TOPIK)</a></li>
-                        <li><a href="/zh" class="footer-nav-link">🇨🇳 Tiếng Trung (HSK & Pinyin)</a></li>
-                        <li><a href="/en" class="footer-nav-link">🇬🇧 Tiếng Anh (44 Âm IPA)</a></li>
-                        <li><a href="/shared" class="footer-nav-link">📂 Kho Bộ Thẻ Chia Sẻ</a></li>
+                        <li><a href="/ja" class="footer-nav-link"> Tiếng Nhật (JLPT N5-N1)</a></li>
+                        <li><a href="/ko" class="footer-nav-link"> Tiếng Hàn (Hangeul & TOPIK)</a></li>
+                        <li><a href="/zh" class="footer-nav-link"> Tiếng Trung (HSK & Pinyin)</a></li>
+                        <li><a href="/en" class="footer-nav-link"> Tiếng Anh (44 Âm IPA)</a></li>
+                        <li><a href="/shared" class="footer-nav-link"> Kho Bộ Thẻ Chia Sẻ</a></li>
                     </ul>
                 </div>
 
                 <!-- Cột 3: Đại Sảnh & Giải Trí -->
                 <div class="footer-col">
-                    <h3 class="footer-col-heading">🎬 Đại Sảnh & Giải Trí</h3>
+                    <h3 class="footer-col-heading"> Đại Sảnh & Giải Trí</h3>
                     <ul class="footer-links-list">
                         <li><a href="https://www.mhentuniverse.com" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Đại Sảnh MHEnt Universe</a></li>
                         <li><a href="https://www.mhentuniverse.com/cinema" target="_blank" rel="noopener noreferrer" class="footer-nav-link">MHEnt Cinema (Anime & Movie)</a></li>
@@ -817,7 +783,7 @@
 
                 <!-- Cột 4: Hệ Thống & Pháp Lý -->
                 <div class="footer-col">
-                    <h3 class="footer-col-heading">⚖️ Pháp Lý & Hỗ Trợ</h3>
+                    <h3 class="footer-col-heading"> Pháp Lý & Hỗ Trợ</h3>
                     <ul class="footer-links-list">
                         <li><a href="https://docs.mhentuniverse.com/terms" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Điều khoản dịch vụ</a></li>
                         <li><a href="https://docs.mhentuniverse.com/privacy" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Chính sách bảo mật</a></li>
@@ -842,7 +808,7 @@
                         <i class="fa-solid fa-users"></i> Community
                     </a>
                     <span>•</span>
-                    <span style="opacity: 0.65;">Study v2.0</span>
+                    <span style="opacity: 0.65">Study v2.0</span>
                 </div>
             </div>
         </div>
@@ -887,6 +853,6 @@
             });
         }
     </script>
+    <script src="/js/sv3-rail.js?v=3.8.0" defer></script>
 </body>
-
 </html>

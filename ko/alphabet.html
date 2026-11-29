@@ -22,7 +22,7 @@
     <title>Bảng Chữ Cái Hangeul (한글) Tương Tác | MHEnt. Study</title>
     <link rel="icon" type="image/png" sizes="48x48" href="/assets/icon-web.png">
     <link rel="stylesheet" href="/css/study-core.css">
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Lora:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .alphabet-container { max-width: 1440px; width: min(95%, 1440px); margin: 2rem auto; padding: 0 1.5rem; }
@@ -35,38 +35,42 @@
         .char-romaji { font-size: 13px; font-weight: 700; color: #ec4899; }
         .char-name { font-size: 11px; font-weight: 600; color: var(--study-text-muted); }
     </style>
-    <link rel="stylesheet" href="/css/mhent-link-theme.css">
+    <!-- Hệ thống thiết kế V3 (màu thương hiệu MHEnt) -->
+    <link rel="stylesheet" href="/css/study-v3.css?v=3.8.0">
+    <link rel="stylesheet" href="/css/study-v3-legacy.css?v=3.8.0">
+    <link rel="stylesheet" href="/css/study-v3-apps.css?v=3.8.0">
 </head>
 <body class="theme-edu">
 
-    <nav class="study-nav">
-        <a href="/" class="nav-brand-box">
-            <img src="/assets/study-logo.png" alt="MHEnt Study Logo" class="brand-avatar" onerror="this.src=\'/assets/icon-web.png\'">
-            <div class="brand-title-wrap">
-                <span class="brand-main-title">MHEnt. <span>Study</span></span>
-                <span class="brand-sub-badge">KOREAN SPACE</span>
-            </div>
+    <header class="sv3-topbar">
+        <a href="/" class="sv3-brand">
+            <img src="/assets/study-logo.png" alt="" onerror="this.src='/assets/icon-web.png'">
+            <span>MHEnt<span class="dot">.</span> Study</span>
         </a>
-        <div class="nav-study-links">
-            <a href="/" class="study-link">Tổng quan</a>
-            <a href="/ko" class="study-link">🇰🇷 Tiếng Hàn</a>
-            <a href="/ko/alphabet" class="study-link active">Bảng Hangeul</a>
-            <a href="/ko/practice/vocab" class="study-link">Sổ từ vựng</a>
-            <a href="/ko/practice/quiz" class="study-link">⚡ Quiz</a>
-        </div>
+        <nav class="sv3-topnav" aria-label="Điều hướng Tiếng Hàn">
+            <a href="/">Tổng quan</a>
+            <a href="/ko">Tiếng Hàn</a>
+            <a href="/ko/alphabet" class="active" aria-current="page">Bảng Hangeul</a>
+            <a href="/ko/practice/vocab">Sổ từ vựng</a>
+            <a href="/ko/practice">Luyện tập</a>
+            <a href="/ko/practice/quiz">Quiz</a>
+        </nav>
         <div class="nav-study-actions">
-            <button class="theme-toggle-btn" onclick="toggleDarkMode()"><i class="fa-solid fa-moon"></i></button>
-            <a href="/ko" class="auth-btn-pill" style="background: #ec4899;"><i class="fa-solid fa-arrow-left"></i> Về Hub Hàn</a>
+            <button type="button" class="icon-btn" onclick="toggleDarkMode()" title="Chế độ sáng / tối"
+                aria-label="Chế độ sáng / tối">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <a href="/ko/practice" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-left"></i> Về Hub</a>
         </div>
-    </nav>
+    </header>
 
     <div class="study-breadcrumb-bar">
         <div class="breadcrumb-nav">
             <a href="/">Trang chủ</a> <span>/</span>
-            <a href="/ko">🇰🇷 Tiếng Hàn</a> <span>/</span>
+            <a href="/ko"> Tiếng Hàn</a> <span>/</span>
             <span class="current">Bảng Chữ Cái Hangeul (한글)</span>
         </div>
-        <span style="font-size: 13px; color: var(--study-text-muted);">💡 Nhấp vào từng ký tự để nghe phát âm bản xứ</span>
+        <span> Nhấp vào từng ký tự để nghe phát âm bản xứ</span>
     </div>
 
     <main class="alphabet-container">
@@ -74,7 +78,7 @@
         <!-- Phụ âm cơ bản -->
         <section class="alphabet-section">
             <h2 class="section-title">
-                <span>🔊</span> 14 Phụ Âm Cơ Bản (기본 자음)
+                <span></span> 14 Phụ Âm Cơ Bản (기본 자음)
             </h2>
             <div class="char-grid" id="basicConsonants"></div>
         </section>
@@ -82,7 +86,7 @@
         <!-- Phụ âm đôi -->
         <section class="alphabet-section">
             <h2 class="section-title">
-                <span>🔊</span> 5 Phụ Âm Căng / Đôi (쌍자음)
+                <span></span> 5 Phụ Âm Căng / Đôi (쌍자음)
             </h2>
             <div class="char-grid" id="doubleConsonants"></div>
         </section>
@@ -90,7 +94,7 @@
         <!-- Nguyên âm cơ bản -->
         <section class="alphabet-section">
             <h2 class="section-title">
-                <span>🔊</span> 10 Nguyên Âm Cơ Bản (기본 모음)
+                <span></span> 10 Nguyên Âm Cơ Bản (기본 모음)
             </h2>
             <div class="char-grid" id="basicVowels"></div>
         </section>
@@ -98,7 +102,7 @@
         <!-- Nguyên âm kép -->
         <section class="alphabet-section">
             <h2 class="section-title">
-                <span>🔊</span> 11 Nguyên Âm Mở Rộng / Kép (이중 모음)
+                <span></span> 11 Nguyên Âm Mở Rộng / Kép (이중 모음)
             </h2>
             <div class="char-grid" id="compoundVowels"></div>
         </section>
@@ -131,19 +135,19 @@
 
                 <!-- Cột 2: Các Phòng Học Ngoại Ngữ -->
                 <div class="footer-col">
-                    <h3 class="footer-col-heading">📚 Không Gian Học Tập</h3>
+                    <h3 class="footer-col-heading"> Không Gian Học Tập</h3>
                     <ul class="footer-links-list">
-                        <li><a href="/ja" class="footer-nav-link">🇯🇵 Tiếng Nhật (JLPT N5-N1)</a></li>
-                        <li><a href="/ko" class="footer-nav-link">🇰🇷 Tiếng Hàn (Hangeul & TOPIK)</a></li>
-                        <li><a href="/zh" class="footer-nav-link">🇨🇳 Tiếng Trung (HSK & Pinyin)</a></li>
-                        <li><a href="/en" class="footer-nav-link">🇬🇧 Tiếng Anh (44 Âm IPA)</a></li>
-                        <li><a href="/shared" class="footer-nav-link">📂 Kho Bộ Thẻ Chia Sẻ</a></li>
+                        <li><a href="/ja" class="footer-nav-link"> Tiếng Nhật (JLPT N5-N1)</a></li>
+                        <li><a href="/ko" class="footer-nav-link"> Tiếng Hàn (Hangeul & TOPIK)</a></li>
+                        <li><a href="/zh" class="footer-nav-link"> Tiếng Trung (HSK & Pinyin)</a></li>
+                        <li><a href="/en" class="footer-nav-link"> Tiếng Anh (44 Âm IPA)</a></li>
+                        <li><a href="/shared" class="footer-nav-link"> Kho Bộ Thẻ Chia Sẻ</a></li>
                     </ul>
                 </div>
 
                 <!-- Cột 3: Đại Sảnh & Giải Trí -->
                 <div class="footer-col">
-                    <h3 class="footer-col-heading">🎬 Đại Sảnh & Giải Trí</h3>
+                    <h3 class="footer-col-heading"> Đại Sảnh & Giải Trí</h3>
                     <ul class="footer-links-list">
                         <li><a href="https://www.mhentuniverse.com" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Đại Sảnh MHEnt Universe</a></li>
                         <li><a href="https://www.mhentuniverse.com/cinema" target="_blank" rel="noopener noreferrer" class="footer-nav-link">MHEnt Cinema (Anime & Movie)</a></li>
@@ -155,7 +159,7 @@
 
                 <!-- Cột 4: Hệ Thống & Pháp Lý -->
                 <div class="footer-col">
-                    <h3 class="footer-col-heading">⚖️ Pháp Lý & Hỗ Trợ</h3>
+                    <h3 class="footer-col-heading"> Pháp Lý & Hỗ Trợ</h3>
                     <ul class="footer-links-list">
                         <li><a href="https://docs.mhentuniverse.com/terms" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Điều khoản dịch vụ</a></li>
                         <li><a href="https://docs.mhentuniverse.com/privacy" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Chính sách bảo mật</a></li>
@@ -180,7 +184,7 @@
                         <i class="fa-solid fa-users"></i> Community
                     </a>
                     <span>•</span>
-                    <span style="opacity: 0.65;">Study v2.0</span>
+                    <span style="opacity: 0.65">Study v2.0</span>
                 </div>
             </div>
         </div>
@@ -271,5 +275,6 @@
         });
     </script>
     <script src="/js/aisa-widget.js" defer></script>
+    <script src="/js/sv3-rail.js?v=3.8.0" defer></script>
 </body>
 </html>

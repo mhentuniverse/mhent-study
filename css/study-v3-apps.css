@@ -1,0 +1,1115 @@
+/* ==========================================================================
+   MHENT. STUDY — V3 SKIN CHO CÁC WIDGET CÒN SÓT
+   Phủ lên vocab-sheet.css / ai-dictionary.css / lyrics-hub.css để các trang
+   Sổ từ vựng, Luyện tập, Lyrics và modal AISA Dictionary dùng chung ngôn ngữ
+   "Paper & Ink": đường kẻ mảnh, chữ dẫn dắt, một màu nhấn, không glow.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. NỐI BIẾN CŨ → TOKEN V3
+   -------------------------------------------------------------------------- */
+:root,
+:root.dark-mode,
+body.dark-mode {
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-muted);
+  --text-muted: var(--ink-faint);
+  --border-color: var(--line);
+  --bg-subtle: var(--paper-2);
+  --bg-surface: var(--surface);
+  --accent-edu: var(--accent);
+  --accent-korea: var(--pink-deep);
+  --study-subtle: var(--paper-2);
+  --study-shadow: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --radius-lg: var(--r-md);
+  --accent-gradient: var(--brand-gradient);
+  --lyrics-accent-grad: var(--brand-gradient);
+}
+
+/* --------------------------------------------------------------------------
+   1. SỔ TỪ VỰNG — breadcrumb, thanh chọn bộ bài
+   -------------------------------------------------------------------------- */
+.study-breadcrumb-bar {
+  background: transparent !important;
+  border-bottom: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+
+.breadcrumb-nav,
+.breadcrumb-nav a,
+.breadcrumb-nav span {
+  color: var(--ink-faint) !important;
+  font-size: 12.5px !important;
+}
+
+.breadcrumb-nav a:hover {
+  color: var(--ink) !important;
+}
+
+.breadcrumb-nav .current {
+  color: var(--ink) !important;
+  font-weight: 500 !important;
+}
+
+.btn-quick-tool {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--ink-muted) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+.btn-quick-tool:hover {
+  background: var(--paper-2) !important;
+  border-color: var(--line-strong) !important;
+  color: var(--ink) !important;
+}
+
+.deck-selector-bar {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+  padding: 14px 18px !important;
+}
+
+.deck-icon {
+  color: var(--accent) !important;
+}
+
+.deck-label {
+  color: var(--ink-faint) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: .13em !important;
+  text-transform: uppercase !important;
+}
+
+.deck-select-dropdown {
+  background: var(--paper-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-serif) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  padding: 6px 10px !important;
+}
+
+.btn-deck-action,
+.btn-offline-download {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--ink-muted) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.btn-deck-action:hover,
+.btn-offline-download:hover {
+  background: var(--paper-2) !important;
+  border-color: var(--line-strong) !important;
+  color: var(--ink) !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. SỔ TỪ VỰNG — bảng số liệu + AISA companion
+   -------------------------------------------------------------------------- */
+.vocab-stats-board {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+}
+
+.vocab-stats-board::before {
+  height: 2px !important;
+  background: var(--brand-gradient-line) !important;
+}
+
+.stat-label {
+  color: var(--ink-faint) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+}
+
+.stat-value {
+  color: var(--ink) !important;
+  font-family: var(--font-serif) !important;
+  font-size: 2rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -.02em !important;
+}
+
+.stat-value.highlight-blue {
+  color: var(--accent) !important;
+}
+
+.stat-value.highlight-green {
+  color: var(--ink) !important;
+}
+
+.stat-value.highlight-pink {
+  color: var(--pink-deep) !important;
+}
+
+.progress-header {
+  color: var(--ink-faint) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: .1em !important;
+  text-transform: uppercase !important;
+}
+
+.progress-track {
+  height: 4px !important;
+  background: var(--line-soft) !important;
+  border-radius: 2px !important;
+}
+
+.progress-bar {
+  background: var(--brand-gradient-line) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+.aisa-mascot-box,
+.aisa-mascot-box.persona-harmony,
+.aisa-mascot-box.persona-echo,
+.aisa-mascot-box.persona-duo {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-left: 2px solid var(--pink) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+  min-width: 0 !important;
+  max-width: 420px !important;
+}
+
+.aisa-badge {
+  color: var(--ink-faint) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+}
+
+.aisa-badge i {
+  color: var(--pink-deep) !important;
+}
+
+.persona-tab {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 999px !important;
+  color: var(--ink-muted) !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+.persona-tab.active {
+  background: var(--brand-gradient) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+
+.aisa-avatar {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.avatar-ring {
+  background: var(--brand-gradient) !important;
+  box-shadow: none !important;
+}
+
+.avatar-face {
+  background: var(--surface) !important;
+  border: 0 !important;
+}
+
+.aisa-bubble {
+  background: var(--paper-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+}
+
+.bubble-speaker {
+  color: var(--pink-deep) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+}
+
+.bubble-text {
+  color: var(--ink) !important;
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. SỔ TỪ VỰNG — thanh thử thách, toolbar, bảng
+   -------------------------------------------------------------------------- */
+.challenge-toolbar {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+}
+
+.challenge-title {
+  color: var(--ink) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: .13em !important;
+  text-transform: uppercase !important;
+}
+
+.challenge-title i {
+  color: var(--accent) !important;
+}
+
+.challenge-btn {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 999px !important;
+  color: var(--ink-muted) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+.challenge-btn:hover {
+  border-color: var(--line-strong) !important;
+  color: var(--ink) !important;
+}
+
+.challenge-btn.active {
+  background: var(--ink) !important;
+  border-color: var(--ink) !important;
+  color: var(--paper) !important;
+  box-shadow: none !important;
+}
+
+.auto-level-label {
+  color: var(--ink-muted) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+}
+
+.auto-level-label input[type="checkbox"] {
+  accent-color: var(--accent) !important;
+}
+
+.search-input-wrap {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: none !important;
+}
+
+.search-input-wrap:focus-within {
+  border-color: var(--accent-line) !important;
+}
+
+.search-input-wrap input,
+#vocabSearch {
+  background: transparent !important;
+  color: var(--ink) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 13.5px !important;
+}
+
+.search-icon {
+  color: var(--ink-faint) !important;
+}
+
+.btn-ghost {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--ink-muted) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+.btn-ghost:hover {
+  background: var(--paper-2) !important;
+  border-color: var(--line-strong) !important;
+  color: var(--ink) !important;
+}
+
+.btn-primary {
+  background: var(--brand-gradient) !important;
+  border: 0 !important;
+  border-radius: var(--r-sm) !important;
+  color: #fff !important;
+  font-family: var(--font-sans) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+.btn-open-ai-creator {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink-muted) !important;
+}
+
+.btn-open-ai-creator:hover {
+  background: var(--paper-2) !important;
+  color: var(--ink) !important;
+}
+
+.sheet-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+}
+
+.smart-table th {
+  background: var(--paper-2) !important;
+  border-bottom: 1px solid var(--line) !important;
+  color: var(--ink-faint) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+}
+
+.smart-table td {
+  border-bottom: 1px solid var(--line-soft) !important;
+  color: var(--ink) !important;
+  font-size: 13.5px !important;
+}
+
+.smart-table tbody tr:hover td {
+  background: var(--paper-2) !important;
+}
+
+.btn-col-toggle {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-xs) !important;
+  color: var(--ink-faint) !important;
+  box-shadow: none !important;
+}
+
+.btn-col-toggle:hover {
+  color: var(--accent) !important;
+  border-color: var(--accent-line) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. MODAL AISA SMART DICTIONARY
+   -------------------------------------------------------------------------- */
+.aisa-dict-overlay {
+  background: rgba(20, 19, 16, .55) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+}
+
+.aisa-dict-container {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow-pop) !important;
+}
+
+.aisa-dict-header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+
+.aisa-dict-brand-icon {
+  background: var(--brand-gradient) !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: none !important;
+  color: #fff !important;
+}
+
+.aisa-dict-brand-name {
+  color: var(--ink) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  letter-spacing: -.01em !important;
+}
+
+.aisa-dict-brand-badge {
+  background: var(--accent-soft) !important;
+  border: 1px solid var(--accent-line) !important;
+  border-radius: var(--r-xs) !important;
+  color: var(--accent) !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  letter-spacing: .08em !important;
+}
+
+.aisa-dict-brand-tagline {
+  color: var(--ink-faint) !important;
+  font-size: 12px !important;
+}
+
+.aisa-dict-close-btn {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink-muted) !important;
+  box-shadow: none !important;
+}
+
+.aisa-dict-close-btn:hover {
+  background: var(--paper-2) !important;
+  color: var(--ink) !important;
+}
+
+.aisa-dict-search-box {
+  background: var(--paper-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: none !important;
+}
+
+.aisa-dict-search-box:focus-within {
+  border-color: var(--accent-line) !important;
+}
+
+.aisa-dict-input {
+  background: transparent !important;
+  color: var(--ink) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+}
+
+.aisa-dict-input-icon {
+  color: var(--ink-faint) !important;
+}
+
+.aisa-dict-search-btn {
+  background: var(--brand-gradient) !important;
+  border: 0 !important;
+  border-radius: var(--r-sm) !important;
+  color: #fff !important;
+  font-family: var(--font-sans) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+.aisa-dict-lang-select {
+  background: var(--paper-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 13px !important;
+  box-shadow: none !important;
+}
+
+.aisa-dict-body {
+  background: transparent !important;
+}
+
+.aisa-dict-welcome {
+  color: var(--ink-muted) !important;
+}
+
+.aisa-dict-welcome-icon,
+.aisa-dict-welcome i {
+  color: var(--ink-faint) !important;
+  opacity: .5 !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+.aisa-dict-welcome h2,
+.aisa-dict-welcome h3 {
+  color: var(--ink) !important;
+  font-family: var(--font-serif) !important;
+  font-size: 21px !important;
+  font-weight: 600 !important;
+  letter-spacing: -.01em !important;
+}
+
+.aisa-dict-welcome p {
+  color: var(--ink-muted) !important;
+  font-size: 13.5px !important;
+  line-height: 1.7 !important;
+}
+
+.aisa-dict-hot-words {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+.aisa-hot-pill {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 999px !important;
+  color: var(--ink-muted) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12px !important;
+  box-shadow: none !important;
+}
+
+.aisa-hot-pill:hover {
+  background: var(--paper-2) !important;
+  border-color: var(--accent-line) !important;
+  color: var(--accent) !important;
+}
+
+.dict-word-title {
+  color: var(--ink) !important;
+  font-family: var(--font-serif) !important;
+  font-weight: 600 !important;
+  letter-spacing: -.01em !important;
+}
+
+.dict-phonetic {
+  color: var(--ink-muted) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 13px !important;
+}
+
+.dict-pos-tag {
+  background: var(--paper-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-xs) !important;
+  color: var(--ink-muted) !important;
+  font-size: 10.5px !important;
+  letter-spacing: .06em !important;
+}
+
+.dict-meaning-box,
+.dict-example-box {
+  background: var(--paper-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: none !important;
+}
+
+.dict-meaning-text,
+.dict-example-orig {
+  color: var(--ink) !important;
+}
+
+.dict-example-trans {
+  color: var(--ink-muted) !important;
+}
+
+.dict-meaning-label,
+.dict-section-title {
+  color: var(--ink-faint) !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: .13em !important;
+  text-transform: uppercase !important;
+}
+
+.dict-wf-item {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-sm) !important;
+}
+
+.dict-wf-type {
+  color: var(--ink-faint) !important;
+}
+
+.dict-wf-val {
+  color: var(--ink) !important;
+}
+
+.dict-btn-save {
+  background: var(--brand-gradient) !important;
+  border: 0 !important;
+  border-radius: var(--r-sm) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+.dict-speak-btn {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink-muted) !important;
+  box-shadow: none !important;
+}
+
+.dict-source-badge,
+.dict-result-footer {
+  color: var(--ink-faint) !important;
+  border-color: var(--line) !important;
+  background: transparent !important;
+}
+
+.aisa-dict-spinner {
+  border-color: var(--line) !important;
+  border-top-color: var(--accent) !important;
+}
+
+.aisa-dict-loading {
+  color: var(--ink-muted) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. LYRICS — giữ nền navy đọc lời, nhưng phẳng hoá glass & glow
+   -------------------------------------------------------------------------- */
+body.lyrics-theme {
+  --paper: #0b0f19;
+  --paper-2: #161c28;
+  --surface: #121721;
+  --ink: #eef2fb;
+  --ink-muted: #9aa6bf;
+  --ink-faint: #6e7a93;
+  --line: #262e3d;
+  --line-soft: #1e2532;
+  --line-strong: #354055;
+  --accent: #93a4ff;
+  --accent-soft: #1a2135;
+  --accent-line: #38456a;
+  --accent-ink: #0b0f19;
+  --pink: #ff9db8;
+  --pink-deep: #ffb9cb;
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-muted);
+  --text-muted: var(--ink-faint);
+  --border-color: var(--line);
+  --bg-subtle: var(--paper-2);
+  --bg-surface: var(--surface);
+}
+
+body.lyrics-theme .lyrics-hero,
+body.lyrics-theme .lyrics-player-card,
+body.lyrics-theme .lyrics-viewport-card,
+body.lyrics-theme .mxm-studio-card,
+body.lyrics-theme .lyrics-calibrator-card,
+body.lyrics-theme .lyrics-vocab-spotlight-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.lyrics-theme .lyrics-hero h1 {
+  color: var(--ink) !important;
+  font-family: var(--font-serif) !important;
+  font-size: 33px !important;
+  font-weight: 600 !important;
+  letter-spacing: -.02em !important;
+  text-shadow: none !important;
+}
+
+body.lyrics-theme .lyrics-hero h1 i {
+  color: var(--pink) !important;
+  font-size: .78em !important;
+  text-shadow: none !important;
+  filter: none !important;
+}
+
+body.lyrics-theme .lyrics-hero p {
+  color: var(--ink-muted) !important;
+  font-size: 14.5px !important;
+  line-height: 1.7 !important;
+  max-width: 74ch !important;
+}
+
+body.lyrics-theme .lyrics-search-input-wrap {
+  background: var(--paper-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-sm) !important;
+  box-shadow: none !important;
+}
+
+body.lyrics-theme .lyrics-search-input-wrap:focus-within {
+  border-color: var(--accent-line) !important;
+}
+
+body.lyrics-theme .lyrics-search-input-wrap i {
+  color: var(--ink-faint) !important;
+}
+
+body.lyrics-theme .lyrics-search-input {
+  background: transparent !important;
+  border: 0 !important;
+  color: var(--ink) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  box-shadow: none !important;
+}
+
+body.lyrics-theme .lyrics-search-input::placeholder {
+  color: var(--ink-faint) !important;
+}
+
+body.lyrics-theme .lyrics-search-btn {
+  background: var(--brand-gradient) !important;
+  border: 0 !important;
+  border-radius: var(--r-sm) !important;
+  color: #fff !important;
+  font-family: var(--font-sans) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+body.lyrics-theme .btn-browse-library {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--ink-muted) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+body.lyrics-theme .btn-browse-library:hover {
+  background: var(--paper-2) !important;
+  color: var(--ink) !important;
+  border-color: var(--line-strong) !important;
+}
+
+body.lyrics-theme .lyrics-lang-pills > span {
+  color: var(--ink-faint) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+}
+
+body.lyrics-theme .lang-pill {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 999px !important;
+  color: var(--ink-muted) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+body.lyrics-theme .lang-pill:hover {
+  border-color: var(--line-strong) !important;
+  color: var(--ink) !important;
+}
+
+body.lyrics-theme .lang-pill.active {
+  background: transparent !important;
+  border-color: var(--ink) !important;
+  color: var(--ink) !important;
+  box-shadow: inset 0 -2px 0 var(--pink) !important;
+}
+
+body.lyrics-theme .lyrics-quick-tip-banner {
+  background: var(--paper-2) !important;
+  border: 1px solid var(--line) !important;
+  border-left: 2px solid var(--accent) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--ink-muted) !important;
+  font-size: 13px !important;
+  box-shadow: none !important;
+}
+
+body.lyrics-theme .lyrics-quick-tip-banner i {
+  color: var(--accent) !important;
+}
+
+body.lyrics-theme .btn-ai-gradient {
+  background: var(--brand-gradient) !important;
+  border: 0 !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+body.lyrics-theme .btn-tool-action,
+body.lyrics-theme .btn-version-drawer-open,
+body.lyrics-theme .btn-contribute-version,
+body.lyrics-theme .btn-sync-tool,
+body.lyrics-theme .btn-dictation-tool,
+body.lyrics-theme .btn-studio-view,
+body.lyrics-theme .btn-toggle-media-mode,
+body.lyrics-theme .btn-change-video,
+body.lyrics-theme .btn-offset-step,
+body.lyrics-theme .btn-offset-reset,
+body.lyrics-theme .btn-speed-trigger,
+body.lyrics-theme .btn-engine-pill {
+  background: transparent !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--ink-muted) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+body.lyrics-theme .btn-tool-action:hover,
+body.lyrics-theme .btn-version-drawer-open:hover,
+body.lyrics-theme .btn-contribute-version:hover,
+body.lyrics-theme .btn-sync-tool:hover,
+body.lyrics-theme .btn-dictation-tool:hover,
+body.lyrics-theme .btn-studio-view:hover,
+body.lyrics-theme .btn-offset-step:hover,
+body.lyrics-theme .btn-speed-trigger:hover {
+  background: var(--paper-2) !important;
+  color: var(--ink) !important;
+  border-color: var(--line-strong) !important;
+}
+
+body.lyrics-theme .version-count-badge,
+body.lyrics-theme .song-modal-pill {
+  background: var(--paper-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 999px !important;
+  color: var(--ink-muted) !important;
+  font-size: 11.5px !important;
+}
+
+body.lyrics-theme .track-title,
+body.lyrics-theme .mxm-track-title,
+body.lyrics-theme .vocab-spotlight-title,
+body.lyrics-theme .lyrics-drawer-title {
+  color: var(--ink) !important;
+  font-family: var(--font-serif) !important;
+  font-weight: 600 !important;
+  letter-spacing: -.01em !important;
+}
+
+body.lyrics-theme .calibrator-title,
+body.lyrics-theme .media-toolbar-btn {
+  color: var(--ink-muted) !important;
+}
+
+body.lyrics-theme .calibrator-val-badge {
+  background: var(--paper-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-xs) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-mono) !important;
+}
+
+body.lyrics-theme .mxm-sidebar-tabs button,
+body.lyrics-theme .version-tabs-wrap button {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--ink-muted) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+body.lyrics-theme .mxm-sidebar-tabs button.active,
+body.lyrics-theme .version-tabs-wrap button.active {
+  background: var(--paper-2) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+
+body.lyrics-theme .lyrics-drawer-panel,
+body.lyrics-theme .song-select-modal-card,
+body.lyrics-theme .contrib-modal-card,
+body.lyrics-theme .contrib-vocab-dialog-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-md) !important;
+  box-shadow: var(--shadow-pop) !important;
+}
+
+body.lyrics-theme .contrib-input,
+body.lyrics-theme .contrib-textarea,
+body.lyrics-theme .song-select-input-wrap {
+  background: var(--paper-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-sans) !important;
+  box-shadow: none !important;
+}
+
+body.lyrics-theme .song-select-list {
+  background: transparent !important;
+}
+
+body.lyrics-theme .btn-contribute-version {
+  border-left: 2px solid var(--pink) !important;
+  color: var(--ink) !important;
+}
+
+/* Nút gradient sáng ở chế độ tối cần chữ mực, không phải chữ trắng */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light-mode) .btn-primary,
+  :root:not(.light-mode) .aisa-dict-search-btn,
+  :root:not(.light-mode) .dict-btn-save,
+  :root:not(.light-mode) .persona-tab.active {
+    color: #16150f !important;
+  }
+}
+
+html.dark-mode .btn-primary,
+html.dark-mode .aisa-dict-search-btn,
+html.dark-mode .dict-btn-save,
+html.dark-mode .persona-tab.active,
+body.dark-mode .btn-primary,
+body.dark-mode .aisa-dict-search-btn,
+body.dark-mode .dict-btn-save,
+body.dark-mode .persona-tab.active {
+  color: #16150f !important;
+}
+
+/* --------------------------------------------------------------------------
+   5b. Ô CHỌN (select) — mhent-ui.css ép slate #1e293b bằng !important
+   -------------------------------------------------------------------------- */
+select,
+html.dark-mode select,
+body.dark-mode select,
+.mhent-select,
+.form-select,
+.filter-select,
+.tool-select,
+.lookup-select,
+.question-type-select,
+#posFilter,
+#deckSwitcherSelect {
+  background: var(--paper-2) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-sm) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 13px !important;
+  box-shadow: none !important;
+}
+
+#deckSwitcherSelect,
+.deck-title-box .deck-select-dropdown {
+  background: transparent !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+  font-family: var(--font-serif) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+}
+
+select:focus,
+#posFilter:focus,
+#deckSwitcherSelect:focus {
+  outline: 1px solid var(--accent-line) !important;
+  outline-offset: 1px !important;
+  border-color: var(--accent-line) !important;
+}
+
+/* --------------------------------------------------------------------------
+   6. TIÊU ĐỀ PHỤ DÙNG CHUNG (trang Luyện tập)
+   -------------------------------------------------------------------------- */
+.sv3-sub-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 8px 0 6px;
+}
+
+.sv3-sub-head::before,
+.sv3-sub-head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.sv3-sub-head span {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.sv3-sub-note {
+  margin: 0 0 22px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   7. LYRICS — chống "dựt" khi câu hát đổi
+   Dòng đang hát trước đây tăng font-size (1rem → 1.25rem) và scale(1.02),
+   làm cả khung phải tính lại chiều cao mỗi câu → giật. Giữ nguyên kích thước
+   chữ, chỉ đổi màu/độ đậm.
+   -------------------------------------------------------------------------- */
+body.lyrics-theme .lyrics-sentence-row.active {
+  transform: none !important;
+}
+
+body.lyrics-theme .lyrics-sentence-row.active .sentence-orig-text {
+  font-size: inherit !important;
+  font-weight: 600 !important;
+  line-height: inherit !important;
+  color: #ffffff !important;
+  text-shadow: none !important;
+}
+
+body.lyrics-theme .lyrics-sentence-row.active .sentence-trans-text {
+  font-size: inherit !important;
+  color: var(--ink) !important;
+}
+
+body.lyrics-theme .lyrics-stream-container {
+  overflow-anchor: none !important;
+  scrollbar-gutter: stable !important;
+  scroll-behavior: auto !important;
+}
+
+body.lyrics-theme .lyrics-sentence-row {
+  transform: none !important;
+  will-change: auto !important;
+}
+
+/* Khung lời cao cố định để không co giãn theo nội dung từng bài */
+@media (min-width: 901px) {
+  body.lyrics-theme .lyrics-viewport-card {
+    height: min(750px, calc(100vh - 250px));
+    max-height: 750px;
+    min-height: 520px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   8. Bỏ logo khỏi nav bar khi đã có sidebar (giữ lại ở mobile)
+   -------------------------------------------------------------------------- */
+@media (min-width: 901px) {
+
+  body.sv3-sidebar-on .sv3-topbar .sv3-brand {
+    display: none;
+  }
+
+  body.sv3-sidebar-on .sv3-topbar {
+    padding-left: 24px;
+  }
+}

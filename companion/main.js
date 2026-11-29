@@ -57,7 +57,7 @@ function saveProfileData(profile) {
   }
 }
 
-// 1.5. Bộ Quét Phát Hiện Ứng Dụng Trong Hệ Thống (Auto App Scanner)
+// 1.5. Bộ Quét Phát Hiện Ứng Dụng Trong Hệ Thống (Chỉ Quản Lý MHEnt Study)
 function scanInstalledApps() {
   const localAppData = process.env.LOCALAPPDATA || '';
   const userProfile = process.env.USERPROFILE || '';
@@ -71,38 +71,14 @@ function scanInstalledApps() {
       isWeb: true,
       path: null,
       webUrl: 'https://study.mhentuniverse.com',
-      version: 'v2.1.2',
-      statusText: 'Phiên Bản Web',
-      buttonText: 'Mở Study (Bản Web)',
+      version: 'v1.0.0',
+      statusText: 'Chưa cài đặt',
+      buttonText: 'Mở trên Web',
       buttonIcon: 'fa-globe'
-    },
-    horizon: {
-      key: 'horizon',
-      name: 'MHEnt. Horizon',
-      installed: false,
-      isWeb: false,
-      path: null,
-      webUrl: 'https://www.mhentuniverse.com',
-      version: 'v1.0.0',
-      statusText: 'Chưa Phát Hiện',
-      buttonText: 'Tải Horizon Studio',
-      buttonIcon: 'fa-download'
-    },
-    orbit: {
-      key: 'orbit',
-      name: 'AISA Orbit',
-      installed: false,
-      isWeb: false,
-      path: null,
-      webUrl: 'https://www.mhentuniverse.com',
-      version: 'v1.0.0',
-      statusText: 'Chưa Cài Đặt',
-      buttonText: 'Tải AISA Orbit',
-      buttonIcon: 'fa-download'
     }
   };
 
-  // Quét MHEnt Study (Bản Desktop đã cài)
+  // Quét MHEnt Study (Bản Desktop đã cài trên Windows)
   const studyCandidates = [
     path.join(localAppData, 'Programs', 'MHEnt. Study', 'MHEnt. Study.exe'),
     path.join(localAppData, 'Programs', 'MHEnt Study', 'MHEnt Study.exe'),
@@ -118,47 +94,9 @@ function scanInstalledApps() {
       results.study.installed = true;
       results.study.isWeb = false;
       results.study.path = p;
-      results.study.statusText = 'Đã Cài Đặt (Desktop)';
-      results.study.buttonText = 'Mở Study Desktop';
+      results.study.statusText = 'Đã cài đặt';
+      results.study.buttonText = 'Mở MHEnt Study';
       results.study.buttonIcon = 'fa-play';
-      break;
-    }
-  }
-
-  // Quét MHEnt Horizon
-  const horizonCandidates = [
-    'D:\\mhent-aisa-horizon\\AISA Horizon.bat',
-    'C:\\mhent-aisa-horizon\\AISA Horizon.bat',
-    path.join(userProfile, 'Desktop', 'AISA Horizon.lnk'),
-    path.join(localAppData, 'Programs', 'AISA Horizon', 'AISA Horizon.exe'),
-    'D:\\mhent-horizon\\AISA Horizon.bat'
-  ];
-  for (const p of horizonCandidates) {
-    if (p && fs.existsSync(p)) {
-      results.horizon.installed = true;
-      results.horizon.path = p;
-      results.horizon.statusText = 'Sẵn Sàng (Studio)';
-      results.horizon.buttonText = 'Mở Horizon Studio';
-      results.horizon.buttonIcon = 'fa-wand-magic-sparkles';
-      break;
-    }
-  }
-
-  // Quét AISA Orbit
-  const orbitCandidates = [
-    path.join(localAppData, 'Programs', 'AISA Orbit', 'AISA Orbit.exe'),
-    path.join(userProfile, 'Desktop', 'AISA Orbit.lnk'),
-    path.join(appData, 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'AISA Orbit.lnk'),
-    'D:\\AISA Orbit\\AISA Orbit.exe',
-    'C:\\Program Files\\AISA Orbit\\AISA Orbit.exe'
-  ];
-  for (const p of orbitCandidates) {
-    if (p && fs.existsSync(p)) {
-      results.orbit.installed = true;
-      results.orbit.path = p;
-      results.orbit.statusText = 'Đã Cài Đặt (v1.0.0)';
-      results.orbit.buttonText = 'Mở AISA Orbit';
-      results.orbit.buttonIcon = 'fa-rocket';
       break;
     }
   }
@@ -396,13 +334,13 @@ if (!gotTheLock) {
     const loginSettings = app.getLoginItemSettings();
 
     const contextMenu = Menu.buildFromTemplate([
-      { label: 'MHEnt. Link — Hub Đồng Bộ', enabled: false },
+      { label: 'MHEnt. Link', enabled: false },
       { type: 'separator' },
       { label: profileText, enabled: false },
       { label: discordText, enabled: false },
       { type: 'separator' },
       {
-        label: 'Mở Giao Diện Dashboard',
+        label: 'Mở MHEnt. Link',
         click: () => {
           if (mainWindow) {
             if (mainWindow.isMinimized()) mainWindow.restore();
@@ -420,7 +358,7 @@ if (!gotTheLock) {
         }
       },
       {
-        label: 'Xóa Presence trên Discord',
+        label: 'Tắt hiển thị trên Discord',
         click: () => {
           discordManager.clearActivity();
           notifyRendererStatus();
@@ -428,11 +366,11 @@ if (!gotTheLock) {
       },
       { type: 'separator' },
       {
-        label: 'Mở Đại Sảnh MHEnt Universe',
+        label: 'Truy cập mhentuniverse.com',
         click: () => shell.openExternal('https://www.mhentuniverse.com')
       },
       {
-        label: 'Thoát Hoàn Toàn',
+        label: 'Thoát',
         click: () => {
           isQuitting = true;
           app.quit();
@@ -466,7 +404,7 @@ if (!gotTheLock) {
       }
     });
 
-    mainWindow.loadFile('index.html');
+    mainWindow.loadFile(path.join(__dirname, 'index.html'));
 
     mainWindow.once('ready-to-show', () => {
       mainWindow.show();
@@ -605,35 +543,6 @@ if (!gotTheLock) {
       // Chưa cài app desktop -> Mở phiên bản Web trong trình duyệt
       shell.openExternal(appInfo.webUrl || 'https://study.mhentuniverse.com');
       return { success: true, message: 'Đang mở MHEnt. Study (Bản Web) trong trình duyệt...' };
-    }
-
-    if (appKey === 'horizon') {
-      if (appInfo.installed && appInfo.path) {
-        if (appInfo.path.endsWith('.bat')) {
-          const dir = path.dirname(appInfo.path);
-          spawn('cmd.exe', ['/c', appInfo.path], { cwd: dir, detached: true, stdio: 'ignore' }).unref();
-        } else if (appInfo.path.endsWith('.lnk')) {
-          shell.openPath(appInfo.path);
-        } else {
-          spawn(appInfo.path, [], { detached: true, stdio: 'ignore' }).unref();
-        }
-        return { success: true, message: 'Đang mở MHEnt. Horizon Studio...' };
-      }
-      shell.openExternal('https://www.mhentuniverse.com');
-      return { success: true, message: 'Mở trang thông tin Horizon...' };
-    }
-
-    if (appKey === 'orbit') {
-      if (appInfo.installed && appInfo.path) {
-        if (appInfo.path.endsWith('.lnk')) {
-          shell.openPath(appInfo.path);
-        } else {
-          spawn(appInfo.path, [], { detached: true, stdio: 'ignore' }).unref();
-        }
-        return { success: true, message: 'Đang khởi chạy AISA Orbit...' };
-      }
-      shell.openExternal('https://www.mhentuniverse.com');
-      return { success: true, message: 'Mở trang thông tin AISA Orbit...' };
     }
 
     return { success: false, message: 'Ứng dụng không xác định' };

@@ -1,6 +1,24 @@
-const { app, BrowserWindow, ipcMain, shell, dialog } = require('electron');
+const electron = require('electron');
 const path = require('path');
 const fs = require('fs');
+
+// Tự động giải cứu nếu môi trường kích hoạt ELECTRON_RUN_AS_NODE=1 (Node Mode)
+if (typeof electron === 'string') {
+  const { spawn } = require('child_process');
+  const cleanEnv = { ...process.env };
+  delete cleanEnv.ELECTRON_RUN_AS_NODE;
+  const isPackaged = __dirname.includes('app.asar') || (electron.toLowerCase().endsWith('.exe') && !electron.toLowerCase().includes('node_modules'));
+  const args = isPackaged ? [] : [path.join(__dirname, '..')];
+  const child = spawn(electron, args, {
+    env: cleanEnv,
+    detached: true,
+    stdio: 'ignore'
+  });
+  child.unref();
+  process.exit(0);
+}
+
+const { app, BrowserWindow, ipcMain, shell, dialog } = electron;
 const http = require('http');
 const url = require('url');
 let WebSocketServer = null;
@@ -23,7 +41,7 @@ try {
   if (app && 'userAgentFallback' in app) {
     app.userAgentFallback = CHROME_USER_AGENT;
   }
-} catch (e) {}
+} catch (e) { }
 
 // Đăng ký custom protocol mhentstudy:// cho Desktop để nhận đăng nhập từ Cổng Định Danh MHEnt ID
 try {
@@ -38,6 +56,91 @@ try {
   }
 } catch (e) {
   console.warn('[MHEnt. Study] Không thể đăng ký custom protocol mhentstudy://', e.message);
+}
+
+// Đường dẫn file lưu trữ profile MHEnt ID của Hệ Sinh Thái MHEnt. Link
+const ECOSYSTEM_PROFILE_PATH = path.join(
+  process.env.APPDATA || (process.platform === 'darwin' ? path.join(process.env.HOME, 'Library', 'Preferences') : '/var/local'),
+  'mhent-universe-profile.json'
+);
+
+function getEcosystemProfile() {
+  try {
+    if (fs.existsSync(ECOSYSTEM_PROFILE_PATH)) {
+      return JSON.parse(fs.readFileSync(ECOSYSTEM_PROFILE_PATH, 'utf8'));
+    }
+  } catch (e) { }
+  return null;
+}
+
+function saveEcosystemProfile(profile) {
+  try {
+    if (!profile || !profile.uid) return false;
+    fs.writeFileSync(ECOSYSTEM_PROFILE_PATH, JSON.stringify(profile, null, 2), 'utf8');
+    lastKnownEcoUid = profile.uid;
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+let lastKnownEcoUid = '__uninitialized__';
+
+function checkEcosystemAccountChange() {
+  const currentProfile = getEcosystemProfile();
+  const currentUid = currentProfile && currentProfile.uid ? currentProfile.uid : null;
+
+  if (lastKnownEcoUid === '__uninitialized__') {
+    lastKnownEcoUid = currentUid;
+    return;
+  }
+
+  if (currentUid !== lastKnownEcoUid) {
+    console.log(`[MHEnt Study SSO] Hệ sinh thái tài khoản thay đổi: ${lastKnownEcoUid} -> ${currentUid}`);
+    lastKnownEcoUid = currentUid;
+    if (mainWindow && !mainWindow.isDestroyed() && mainWindow.webContents) {
+      mainWindow.webContents.send('desktop:account-changed', currentProfile);
+
+      // Cập nhật trực tiếp DOM và LocalStorage của cửa sổ để thay đổi ngay lập tức không cần F5
+      const pJson = currentProfile ? JSON.stringify(currentProfile) : 'null';
+      mainWindow.webContents.executeJavaScript(`
+        (function() {
+          const newProfile = ${pJson};
+          if (!newProfile || !newProfile.uid) {
+            localStorage.removeItem('mhent_user_profile');
+            localStorage.setItem('mhent_user_role', 'guest');
+            localStorage.setItem('mhent_explicit_logged_out', 'true');
+            const userProfile = document.getElementById('user-profile');
+            const btnLogin = document.getElementById('btn-login');
+            const userName = document.getElementById('user-name');
+            const userAvatar = document.getElementById('user-avatar');
+            if (userProfile) userProfile.style.display = 'none';
+            if (btnLogin) btnLogin.style.display = 'flex';
+            if (userName) userName.textContent = 'Khách';
+            if (userAvatar) userAvatar.src = '/assets/avt-web.jpg';
+            if (typeof showToast === 'function') {
+              showToast('Thông báo', 'Tài khoản đã đăng xuất từ MHEnt. Link', 'info');
+            }
+          } else {
+            localStorage.removeItem('mhent_explicit_logged_out');
+            localStorage.setItem('mhent_user_profile', JSON.stringify(newProfile));
+            localStorage.setItem('mhent_user_role', newProfile.role || 'user');
+            const userProfile = document.getElementById('user-profile');
+            const btnLogin = document.getElementById('btn-login');
+            const userName = document.getElementById('user-name');
+            const userAvatar = document.getElementById('user-avatar');
+            if (btnLogin) btnLogin.style.display = 'none';
+            if (userProfile) userProfile.style.display = 'flex';
+            if (userName) userName.textContent = newProfile.displayName || (newProfile.email ? newProfile.email.split('@')[0] : 'Học viên');
+            if (userAvatar) userAvatar.src = newProfile.photoURL || '/assets/avt-web.jpg';
+            if (typeof showToast === 'function') {
+              showToast('Đồng bộ thành công', 'Đã đồng bộ tài khoản từ MHEnt. Link: ' + (newProfile.displayName || newProfile.email), 'success');
+            }
+          }
+        })();
+      `).catch(() => { });
+    }
+  }
 }
 
 const MIME_TYPES = {
@@ -84,6 +187,13 @@ function startLocalServer() {
         if (pathname === '/api/discord-status') {
           res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
           res.end(JSON.stringify({ success: true, ...discordManager.getStatus() }));
+          return;
+        }
+
+        // API chia sẻ Profile MHEnt ID từ Hệ sinh thái MHEnt. Link
+        if (pathname === '/api/ecosystem-profile') {
+          res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+          res.end(JSON.stringify({ success: true, profile: getEcosystemProfile() }));
           return;
         }
 
@@ -278,7 +388,7 @@ function broadcastWs(msg) {
   const raw = JSON.stringify(msg);
   for (const client of wss.clients) {
     if (client.readyState === 1) {
-      try { client.send(raw); } catch (e) {}
+      try { client.send(raw); } catch (e) { }
     }
   }
 }
@@ -378,6 +488,39 @@ async function createWindow() {
     ? `http://localhost:${localServerPort}/`
     : `file://${path.join(__dirname, '..', 'index.html')}`;
 
+  mainWindow.webContents.on('did-finish-load', () => {
+    // 1. Kiểm tra nếu có cold-start deepLink từ process.argv
+    const startupDeepLink = (process.argv || []).find(arg => typeof arg === 'string' && arg.startsWith('mhentstudy://'));
+    if (startupDeepLink) {
+      mainWindow.webContents.executeJavaScript(`
+        if (typeof window.handleMHEntDeepLink === 'function') {
+          window.handleMHEntDeepLink(${JSON.stringify(startupDeepLink)});
+        } else {
+          window.__pendingDeepLink = ${JSON.stringify(startupDeepLink)};
+        }
+      `).catch(console.warn);
+      return;
+    }
+
+    // 2. Tự động đồng bộ profile từ MHEnt. Link nếu Study chưa có phiên đăng nhập
+    const ecoProfile = getEcosystemProfile();
+    if (ecoProfile && ecoProfile.uid) {
+      mainWindow.webContents.executeJavaScript(`
+        try {
+          if (localStorage.getItem('mhent_explicit_logged_out') === 'true') {
+            // Người dùng chủ động đăng xuất, không tự động re-login
+          } else if (!localStorage.getItem('mhent_user_profile')) {
+            const p = ${JSON.stringify(ecoProfile)};
+            localStorage.setItem('mhent_user_profile', JSON.stringify(p));
+            localStorage.setItem('mhent_user_role', p.role || 'user');
+            console.log('[MHEnt Study] Đã tự động đồng bộ tài khoản từ MHEnt. Link:', p.displayName || p.email);
+            if (typeof window.initNavbarAuth === 'function') window.initNavbarAuth();
+          }
+        } catch(e) {}
+      `).catch(() => { });
+    }
+  });
+
   mainWindow.loadURL(startUrl);
 
   mainWindow.on('closed', () => {
@@ -399,12 +542,56 @@ ipcMain.handle('window:is-maximized', () => mainWindow?.isMaximized() || false);
 ipcMain.handle('desktop:open-external', (event, targetUrl) => {
   if (targetUrl) shell.openExternal(targetUrl);
 });
+ipcMain.handle('desktop:get-ecosystem-profile', () => getEcosystemProfile());
+ipcMain.handle('desktop:clear-ecosystem-profile', () => {
+  try {
+    if (fs.existsSync(ECOSYSTEM_PROFILE_PATH)) {
+      fs.unlinkSync(ECOSYSTEM_PROFILE_PATH);
+    }
+    lastKnownEcoUid = null;
+    return true;
+  } catch (e) {
+    return false;
+  }
+});
+ipcMain.handle('desktop:save-ecosystem-profile', (_event, profile) => saveEcosystemProfile(profile));
+
+// Cầu nối gửi Activity sang MHEnt. Link (nếu Link đang chạy trên cổng 14128)
+function forwardToLink(action, payload) {
+  return new Promise((resolve) => {
+    try {
+      const data = JSON.stringify({ action, ...payload });
+      const req = http.request({
+        hostname: '127.0.0.1',
+        port: 14128,
+        path: '/api/discord-rpc',
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(data)
+        },
+        timeout: 1000
+      }, (res) => {
+        resolve(res.statusCode === 200);
+      });
+      req.on('error', () => resolve(false));
+      req.on('timeout', () => { req.destroy(); resolve(false); });
+      req.write(data);
+      req.end();
+    } catch (e) {
+      resolve(false);
+    }
+  });
+}
 
 // Discord Rich Presence IPC Handlers
-ipcMain.handle('discord:set-activity', (event, activity) => {
+ipcMain.handle('discord:set-activity', async (event, activity) => {
+  const sentToLink = await forwardToLink('setActivity', { activity });
+  if (sentToLink) return true;
   return discordManager.setActivity(activity);
 });
-ipcMain.handle('discord:clear-activity', () => {
+ipcMain.handle('discord:clear-activity', async () => {
+  await forwardToLink('clearActivity', {});
   return discordManager.clearActivity();
 });
 ipcMain.handle('discord:get-status', () => {
@@ -461,15 +648,33 @@ if (!gotTheLock) {
     } catch (e) {
       console.warn('[MHEnt Study] Discord RPC connect warning:', e.message);
     }
+
+    // Giám sát phiên đăng nhập MHEnt ID đa vũ trụ từ MHEnt. Link trong thời gian thực
+    setInterval(checkEcosystemAccountChange, 1200);
+
+    app.on('browser-window-focus', () => {
+      checkEcosystemAccountChange();
+    });
+
+    try {
+      const profileDir = path.dirname(ECOSYSTEM_PROFILE_PATH);
+      if (fs.existsSync(profileDir)) {
+        fs.watch(profileDir, (eventType, filename) => {
+          if (!filename || filename === 'mhent-universe-profile.json') {
+            checkEcosystemAccountChange();
+          }
+        });
+      }
+    } catch (e) { }
   });
 }
 
 app.on('window-all-closed', () => {
   try {
     discordManager.destroy();
-  } catch (e) {}
+  } catch (e) { }
   if (localServer) {
-    try { localServer.close(); } catch (e) {}
+    try { localServer.close(); } catch (e) { }
     localServer = null;
   }
   if (process.platform !== 'darwin') {

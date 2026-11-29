@@ -12,7 +12,7 @@ if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.
   });
   // Tuyệt đối không can thiệp fetch trên localhost/APK
 } else {
-  const CACHE_NAME = 'mhent-study-v2.2.0';
+  const CACHE_NAME = 'mhent-study-v3.8.0';
   const STATIC_ASSETS = [
     '/',
     '/index.html',
@@ -24,6 +24,10 @@ if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.
     '/assets/icon-logo.png',
     '/assets/icon-web.png',
     '/css/study-core.css',
+    '/css/study-v3.css',
+    '/css/study-v3-legacy.css',
+    '/css/study-v3-apps.css',
+    '/js/sv3-rail.js',
     '/css/mhent-ui.css',
     '/css/mhent-mobile.css',
     '/css/lyrics-hub.css',

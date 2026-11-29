@@ -109,12 +109,24 @@ class StudyUI {
     }
 
     initTheme() {
-        const savedTheme = localStorage.getItem('mhent_theme') || 'dark';
-        if (savedTheme === 'dark') {
-            document.body.classList.add('dark-mode');
+        // Ưu tiên lựa chọn của người dùng (mhent_dark_mode), sau đó tuỳ chọn cũ
+        // (mhent_theme), cuối cùng là thiết lập hệ thống. Trước đây hàm này luôn
+        // mặc định chế độ tối và ghi đè lên lựa chọn "sáng" của người dùng.
+        let isDark;
+        const savedMode = localStorage.getItem('mhent_dark_mode');
+        if (savedMode === 'on' || savedMode === 'off') {
+            isDark = savedMode === 'on';
         } else {
-            document.body.classList.remove('dark-mode');
+            const legacyTheme = localStorage.getItem('mhent_theme');
+            if (legacyTheme === 'dark' || legacyTheme === 'light') {
+                isDark = legacyTheme === 'dark';
+            } else {
+                isDark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            }
         }
+        document.documentElement.classList.toggle('dark-mode', isDark);
+        document.body.classList.toggle('dark-mode', isDark);
+        document.documentElement.dataset.themeMode = isDark ? 'dark' : 'light';
     }
 
     toggleTheme() {
