@@ -209,6 +209,17 @@
 
     window.addEventListener('resize', applyPadding);
 
+    // Khi khung nhìn đổi qua/lại mốc mobile (xoay máy, thu cửa sổ) thì canh lại
+    // padding và đóng drawer cho khỏi đè lên nội dung.
+    var narrowQuery = window.matchMedia('(max-width: 900px)');
+    var onBreakpointChange = function () {
+        applyPadding();
+        if (!narrowQuery.matches) closeDrawer();
+    };
+
+    if (narrowQuery.addEventListener) narrowQuery.addEventListener('change', onBreakpointChange);
+    else if (narrowQuery.addListener) narrowQuery.addListener(onBreakpointChange);
+
     document.addEventListener('keydown', function (e) {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
             e.preventDefault();
