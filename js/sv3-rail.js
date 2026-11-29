@@ -178,9 +178,33 @@
     var toggleIcon = toggle.querySelector('i');
     var isOpen = false;
 
+    var WIDTH_KEY = 'mhent_sidebar_w';
+    var DEFAULT_WIDTH = 252;
+    var MIN_WIDTH = 200;
+    var MAX_WIDTH = 420;
+    var railWidth = DEFAULT_WIDTH;
+
+    try {
+        var savedWidth = parseInt(localStorage.getItem(WIDTH_KEY), 10);
+        if (savedWidth >= MIN_WIDTH && savedWidth <= MAX_WIDTH) railWidth = savedWidth;
+    } catch (e) { }
+
     function applyPadding() {
         var narrow = window.matchMedia('(max-width: 900px)').matches;
-        document.body.style.paddingLeft = narrow ? '0px' : (isOpen ? '252px' : '68px');
+        document.body.style.paddingLeft = narrow ? '0px' : (isOpen ? railWidth + 'px' : '68px');
+    }
+
+    function applyWidth() {
+        aside.style.width = isOpen ? railWidth + 'px' : '';
+        applyPadding();
+    }
+
+    // Chỉ cho sidebar cuộn khi nội dung thật sự dài hơn khung, tránh thanh cuộn
+    // "ma" (cuộn được vài chục px dù đã ở đáy).
+    function fitSidebarOverflow() {
+        aside.style.overflowY = '';
+        var needsScroll = aside.scrollHeight > aside.clientHeight + 1;
+        aside.style.overflowY = needsScroll ? 'auto' : 'hidden';
     }
 
     function setOpen(open, persist) {
@@ -191,7 +215,8 @@
         toggle.setAttribute('aria-label', (open ? 'Thu gọn' : 'Mở rộng') + ' thanh bên');
         toggle.setAttribute('title', (open ? 'Thu gọn' : 'Mở rộng') + ' thanh bên (Ctrl+B)');
         toggleIcon.className = open ? 'fa-solid fa-angles-left' : 'fa-solid fa-angles-right';
-        applyPadding();
+        applyWidth();
+        fitSidebarOverflow();
         if (persist) {
             try { localStorage.setItem(STORE_KEY, open ? '1' : '0'); } catch (e) { }
         }
@@ -207,7 +232,67 @@
         setOpen(!isOpen, true);
     });
 
-    window.addEventListener('resize', applyPadding);
+    // Tay kéo chỉnh độ rộng (200–420px), nhấp đúp để về mặc định
+    var railResizer = document.createElement('div');
+    railResizer.className = 'sv3-rail-resizer';
+    railResizer.title = 'Kéo để chỉnh độ rộng thanh bên (nhấp đúp để đặt lại)';
+    railResizer.setAttribute('aria-hidden', 'true');
+    aside.appendChild(railResizer);
+
+    var resizing = false;
+    var resizeStartX = 0;
+    var resizeStartWidth = 0;
+
+    railResizer.addEventListener('pointerdown', function (e) {
+        if (!isOpen) return;
+        resizing = true;
+        resizeStartX = e.clientX;
+        resizeStartWidth = aside.getBoundingClientRect().width;
+        document.body.classList.add('is-resizing-sidebar');
+        if (railResizer.setPointerCapture) railResizer.setPointerCapture(e.pointerId);
+        e.preventDefault();
+    });
+
+    railResizer.addEventListener('pointermove', function (e) {
+        if (!resizing) return;
+        var next = Math.round(resizeStartWidth + (e.clientX - resizeStartX));
+        railWidth = Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, next));
+        aside.style.width = railWidth + 'px';
+        applyPadding();
+    });
+
+    function stopResizing(e) {
+        if (!resizing) return;
+        resizing = false;
+        document.body.classList.remove('is-resizing-sidebar');
+        if (e && e.pointerId != null && railResizer.releasePointerCapture) {
+            try { railResizer.releasePointerCapture(e.pointerId); } catch (err) { }
+        }
+        try { localStorage.setItem(WIDTH_KEY, String(railWidth)); } catch (err) { }
+    }
+
+    railResizer.addEventListener('pointerup', stopResizing);
+    railResizer.addEventListener('pointercancel', stopResizing);
+
+    railResizer.addEventListener('dblclick', function () {
+        railWidth = DEFAULT_WIDTH;
+        aside.style.width = isOpen ? DEFAULT_WIDTH + 'px' : '';
+        applyPadding();
+        try { localStorage.setItem(WIDTH_KEY, String(DEFAULT_WIDTH)); } catch (err) { }
+    });
+
+    fitSidebarOverflow();
+    window.addEventListener('load', fitSidebarOverflow);
+    if (window.ResizeObserver) {
+        var railObserver = new ResizeObserver(fitSidebarOverflow);
+        var railMenu = aside.querySelector('.sv3-sidebar-menu');
+        if (railMenu) railObserver.observe(railMenu);
+    }
+
+    window.addEventListener('resize', function () {
+        applyPadding();
+        fitSidebarOverflow();
+    });
 
     // Khi khung nhìn đổi qua/lại mốc mobile (xoay máy, thu cửa sổ) thì canh lại
     // padding và đóng drawer cho khỏi đè lên nội dung.

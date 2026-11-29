@@ -12,7 +12,7 @@ if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.
   });
   // Tuyệt đối không can thiệp fetch trên localhost/APK
 } else {
-  const CACHE_NAME = 'mhent-study-v3.8.2';
+  const CACHE_NAME = 'mhent-study-v3.8.3';
   const STATIC_ASSETS = [
     '/',
     '/index.html',

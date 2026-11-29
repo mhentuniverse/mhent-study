@@ -28,8 +28,8 @@
     <link rel="stylesheet" href="/css/ai-dictionary.css">
 
     <!-- Hệ thống thiết kế duy nhất -->
-    <link rel="stylesheet" href="/css/study-v3.css?v=3.8.2">
-    <link rel="stylesheet" href="/css/study-v3-apps.css?v=3.8.2">
+    <link rel="stylesheet" href="/css/study-v3.css?v=3.8.3">
+    <link rel="stylesheet" href="/css/study-v3-apps.css?v=3.8.3">
 
     <!-- Anti-FOUC: áp chế độ sáng/tối trước khi render -->
     <script>
@@ -516,6 +516,30 @@
                 navigator.serviceWorker.register('/sw.js').catch(() => { });
             });
         }
+    </script>
+
+    <!-- Chặn "thanh cuộn ma" ở sidebar: chỉ cuộn khi nội dung thật sự không vừa -->
+    <script>
+        (function () {
+            function fitSidebar() {
+                var sb = document.querySelector('.study-app-sidebar');
+                if (!sb || !sb.offsetParent) return;
+                sb.style.overflowY = '';
+                sb.style.overflowY = (sb.scrollHeight > sb.clientHeight + 1) ? 'auto' : 'hidden';
+            }
+
+            document.addEventListener('DOMContentLoaded', fitSidebar);
+            window.addEventListener('load', fitSidebar);
+            window.addEventListener('resize', fitSidebar);
+            setTimeout(fitSidebar, 300);
+
+            if (window.ResizeObserver) {
+                var observer = new ResizeObserver(fitSidebar);
+                document.querySelectorAll('.study-app-sidebar .sidebar-menu').forEach(function (m) {
+                    observer.observe(m);
+                });
+            }
+        })();
     </script>
 </body>
 
