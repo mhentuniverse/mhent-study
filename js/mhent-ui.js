@@ -1214,3 +1214,182 @@ function initModernSidebar() {
         }
     });
 }
+
+// ==========================================
+// 9. SƠ ĐỒNG BỘ DỮ LIỆU NGƯỜI DÙNG TRONG SIDEBAR (index root — .study-app-sidebar)
+// ==========================================
+function initSidebarUser() {
+    const sidebar = document.querySelector('.study-app-sidebar');
+    if (!sidebar) return;
+
+    // Khung chứa user — ưu tiên #sidebarUserBox, có thể sidebar-page FooterPortal cũng có .sidebar-user-box
+    let userBox = sidebar.querySelector('.sidebar-user-box');
+    if (!userBox) {
+        userBox = document.createElement('div');
+        userBox.className = 'sidebar-user-box';
+        userBox.id = 'sidebarUserBox';
+        // Thêm vào sidebar-footer nếu có,否则 thêm vào cuối sidebar
+        const footer = sidebar.querySelector('.sidebar-footer');
+        if (footer) {
+            footer.prepend(userBox);
+        } else {
+            sidebar.appendChild(userBox);
+        }
+    }
+
+    // Các phần tử con
+    let avatar = userBox.querySelector('.sidebar-user-avatar');
+    let nameEl = userBox.querySelector('.sidebar-user-name');
+    let logoutBtn = userBox.querySelector('.btn-icon-round[data-action="logout"]');
+
+    if (!avatar) {
+        avatar = document.createElement('img');
+        avatar.className = 'sidebar-user-avatar';
+        avatar.alt = 'Avatar';
+        avatar.src = '/assets/avt-web.jpg';
+        userBox.prepend(avatar);
+    }
+
+    if (!nameEl) {
+        nameEl = document.createElement('span');
+        nameEl.className = 'sidebar-user-name';
+        nameEl.textContent = 'Khách';
+        userBox.appendChild(nameEl);
+    }
+
+    if (!logoutBtn) {
+        logoutBtn = document.createElement('button');
+        logoutBtn.type = 'button';
+        logoutBtn.className = 'btn-icon-round';
+        logoutBtn.setAttribute('data-action', 'logout');
+        logoutBtn.title = 'Đăng xuất';
+        logoutBtn.innerHTML = '<i class="fa-solid fa-right-from-bracket"></i>';
+        logoutBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            doLogout();
+        });
+        userBox.appendChild(logoutBtn);
+    }
+
+    // Lấy dữ liệu user: ưu tiên localStorage, sau đó Firebase Auth currentUser
+    function getUserData() {
+        const cached = localStorage.getItem('mhent_user_profile');
+        if (cached) {
+            try {
+                const p = JSON.parse(cached);
+                if (p && p.uid && (p.email || p.displayName)) {
+                    return p;
+                }
+            } catch (e) {}
+        }
+        try {
+            if (window.studyAuth && window.studyAuth.currentUser) {
+                const u = window.studyAuth.currentUser;
+                return {
+                    uid: u.uid,
+                    email: u.email,
+                    displayName: u.displayName || (u.email ? u.email.split('@')[0] : 'Thành viên MHEnt'),
+                    photoURL: u.photoURL || '/assets/avt-web.jpg'
+                };
+            }
+        } catch (e) {}
+        return null;
+    }
+
+    function applyUser(user) {
+        if (!user || !user.uid) {
+            // Chưa đăng nhập — ẩn box user, không hiện avatar
+            sidebar.classList.remove('user-active');
+            if (avatar) avatar.style.display = 'none';
+            if (nameEl) nameEl.textContent = 'Khách';
+            if (logoutBtn) logoutBtn.style.display = 'none';
+            return;
+        }
+
+        sidebar.classList.add('user-active');
+        if (avatar) {
+            avatar.style.display = 'inline-block';
+            avatar.src = user.photoURL || '/assets/avt-web.jpg';
+            avatar.onerror = function () { this.src = '/assets/avt-web.jpg'; };
+        }
+        if (nameEl) {
+            nameEl.textContent = user.displayName || (user.email ? user.email.split('@')[0] : 'Thành viên MHEnt');
+        }
+        if (logoutBtn) logoutBtn.style.display = 'inline-flex';
+    }
+
+    function doLogout() {
+        // Phải đồng bộ với logic auth.js — set localStorage, xài window.btn-logout nếu có, nếu không thì reload
+        localStorage.setItem('mhent_explicit_logged_out', 'true');
+        localStorage.removeItem('mhent_user_profile');
+        localStorage.setItem('mhent_user_role', 'guest');
+        localStorage.removeItem('mhent_app_token');
+
+        // Cookie xóa session liên miền (theo auth.js)
+        document.cookie = "mhent_auth_session=; domain=.mhentuniverse.com; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax; Secure";
+        document.cookie = "mhent_auth_token=; domain=.mhentuniverse.com; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax; Secure";
+
+        // Cập nhật UI ngay
+        applyUser(null);
+
+        // Nếu có nút btn-logout trong DOM,click nó để auth.js xử lý signOut Firebase
+        const btnLogout = document.getElementById('btn-logout');
+        if (btnLogout) {
+            btnLogout.click();
+        } else {
+            // Nếu không có nút, reload trang để Firebase Auth trạng thái cập nhật
+            window.location.reload();
+        }
+    }
+
+    // Khởi tạo lần đầu
+    applyUser(getUserData());
+
+    // Lắng nghe thay đổi auth realtime (Firebase onAuthStateChanged đã có trong auth.js, nhưng cần sync vào sidebar)
+    if (window.studyAuth) {
+        window.studyAuth.onAuthStateChanged((user) => {
+            if (user) {
+                const profile = {
+                    uid: user.uid,
+                    email: user.email,
+                    displayName: user.displayName || (user.email ? user.email.split('@')[0] : 'Thành viên MHEnt'),
+                    photoURL: user.photoURL || '/assets/avt-web.jpg'
+                };
+                localStorage.setItem('mhent_user_profile', JSON.stringify(profile));
+                applyUser(profile);
+            } else {
+                applyUser(null);
+            }
+        });
+    }
+
+    // Đồng bộ ngay nếu có cached profile trong lúc load (tránh lag)
+    const cachedNow = localStorage.getItem('mhent_user_profile');
+    if (cachedNow) {
+        try {
+            const p = JSON.parse(cachedNow);
+            if (p && p.uid && (p.email || p.displayName)) {
+                applyUser(p);
+            }
+        } catch (e) {}
+    }
+}
+
+// Chạy sau khi sidebar dựng xong (DOMContentLoaded)
+document.addEventListener('DOMContentLoaded', () => {
+    // Đợi một chút để sidebar element có mặt (do initModernSidebar có thể tạo element)
+    if (document.querySelector('.study-app-sidebar')) {
+        initSidebarUser();
+    } else {
+        setTimeout(initSidebarUser, 120);
+    }
+});
+
+// Cập nhật lại khi chiều sidebar thay đổi (collapse/expand)
+window.addEventListener('storage', (e) => {
+    if (e.key === 'mhent_sidebar_collapsed' || e.key === 'mhent_user_profile') {
+        if (document.querySelector('.study-app-sidebar')) {
+            initSidebarUser();
+        }
+    }
+});

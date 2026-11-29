@@ -444,3 +444,82 @@
         upgradeDeckSelect();
     }
 })();
+
+/* --------------------------------------------------------------------------
+   Đồng bộ dữ liệu user vào sidebar trang con (.sv3-sidebar): đọc từ
+   localStorage('mhent_user_profile'), hiện avatar + tên + nút đăng xuất.
+   Bật class .user-active để CSS hiện .sv3-account.
+   -------------------------------------------------------------------------- */
+(function () {
+    'use strict';
+
+    function initSv3SidebarUser() {
+        var sidebar = document.getElementById('sv3Sidebar');
+        if (!sidebar) return;
+
+        var avatar = document.getElementById('user-avatar');
+        var nameEl = document.getElementById('user-name');
+        var logoutBtn = document.getElementById('btn-logout');
+        var loginBtn = document.getElementById('btn-login');
+
+        function getUserData() {
+            var cached = localStorage.getItem('mhent_user_profile');
+            if (cached) {
+                try {
+                    var p = JSON.parse(cached);
+                    if (p && p.uid && (p.email || p.displayName)) return p;
+                } catch (e) { }
+            }
+            return null;
+        }
+
+        function applyUser(user) {
+            if (!user || !user.uid) {
+                sidebar.classList.remove('user-active');
+                if (avatar) avatar.src = '/assets/avt-web.jpg';
+                if (nameEl) nameEl.textContent = 'Khách';
+                if (loginBtn) loginBtn.style.display = 'flex';
+                if (logoutBtn) logoutBtn.style.display = 'none';
+                return;
+            }
+            sidebar.classList.add('user-active');
+            if (avatar) {
+                avatar.src = user.photoURL || '/assets/avt-web.jpg';
+                avatar.onerror = function () { this.src = '/assets/avt-web.jpg'; };
+            }
+            if (nameEl)
+                nameEl.textContent = user.displayName || (user.email ? user.email.split('@')[0] : 'Thành viên MHEnt');
+            if (loginBtn) loginBtn.style.display = 'none';
+            if (logoutBtn) logoutBtn.style.display = 'inline-flex';
+        }
+
+        function doLogout() {
+            localStorage.setItem('mhent_explicit_logged_out', 'true');
+            localStorage.removeItem('mhent_user_profile');
+            localStorage.setItem('mhent_user_role', 'guest');
+            localStorage.removeItem('mhent_app_token');
+            document.cookie = 'mhent_auth_session=; domain=.mhentuniverse.com; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax; Secure';
+            document.cookie = 'mhent_auth_token=; domain=.mhentuniverse.com; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax; Secure';
+            applyUser(null);
+            var btnL = document.getElementById('btn-logout');
+            if (btnL && typeof btnL.onclick === 'function') btnL.click();
+            else window.location.reload();
+        }
+
+        if (logoutBtn)
+            logoutBtn.addEventListener('click', function (e) { e.preventDefault(); doLogout(); });
+
+        applyUser(getUserData());
+
+        window.addEventListener('storage', function (e) {
+            if (e.key === 'mhent_user_profile' || e.key === 'mhent_explicit_logged_out')
+                applyUser(getUserData());
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSv3SidebarUser);
+    } else {
+        initSv3SidebarUser();
+    }
+})();
