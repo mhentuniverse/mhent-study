@@ -2243,3 +2243,20 @@ body.dark-mode .sv3-switch::after {
     padding-right: 14px !important;
   }
 }
+
+/* --------------------------------------------------------------------------
+   STICKY SIDEBAR — body không được là scroll container
+   `css/study-core.css` đặt `html, body { overflow-x: hidden }`, khiến body
+   thành một scroll container riêng: sidebar `position: sticky` sẽ dính vào
+   body (không bao giờ cuộn) nên cuộn trang là sidebar trôi theo. Trả việc
+   cuộn lại cho <html>.
+   -------------------------------------------------------------------------- */
+html {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+body {
+  overflow-x: visible;
+  overflow-y: visible;
+}
