@@ -462,13 +462,37 @@
         var logoutBtn = document.getElementById('btn-logout');
         var loginBtn = document.getElementById('btn-login');
 
+        function readSharedSessionCookie() {
+            var match = document.cookie.match(/(^|;\s*)mhent_auth_session=([^;]*)/);
+            if (!match || !match[2]) return null;
+            try {
+                return JSON.parse(decodeURIComponent(match[2]));
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function isValidProfile(p) {
+            return !!(p && p.uid && (p.email || p.displayName));
+        }
+
         function getUserData() {
             var cached = localStorage.getItem('mhent_user_profile');
             if (cached) {
                 try {
                     var p = JSON.parse(cached);
-                    if (p && p.uid && (p.email || p.displayName)) return p;
+                    if (isValidProfile(p)) return p;
                 } catch (e) { }
+            }
+            // Phiên đăng nhập dùng chung toàn miền (*.mhentuniverse.com): trang con
+            // mở trực tiếp vẫn phải nhận ra tài khoản dù chưa ghé trang chủ.
+            var shared = readSharedSessionCookie();
+            if (isValidProfile(shared)) {
+                try {
+                    localStorage.setItem('mhent_user_profile', JSON.stringify(shared));
+                    localStorage.setItem('mhent_user_role', shared.role || 'user');
+                } catch (e) { }
+                return shared;
             }
             return null;
         }
@@ -509,11 +533,32 @@
         if (logoutBtn)
             logoutBtn.addEventListener('click', function (e) { e.preventDefault(); doLogout(); });
 
+        function refreshUser() {
+            applyUser(getUserData());
+        }
+
         applyUser(getUserData());
 
+        // Trên app desktop: nếu chưa có cache/cookie, hỏi MHEnt. Link đang đăng nhập
+        if (!getUserData() && window.MHEntDesktop && typeof window.MHEntDesktop.getEcosystemProfile === 'function') {
+            window.MHEntDesktop.getEcosystemProfile().then(function (profile) {
+                if (!isValidProfile(profile)) return;
+                try {
+                    localStorage.setItem('mhent_user_profile', JSON.stringify(profile));
+                    localStorage.setItem('mhent_user_role', profile.role || 'user');
+                } catch (e) { }
+                applyUser(profile);
+            }).catch(function () { });
+        }
+
         window.addEventListener('storage', function (e) {
-            if (e.key === 'mhent_user_profile' || e.key === 'mhent_explicit_logged_out')
-                applyUser(getUserData());
+            if (e.key === 'mhent_user_profile' || e.key === 'mhent_user_role' || e.key === 'mhent_explicit_logged_out')
+                refreshUser();
+        });
+        window.addEventListener('pageshow', refreshUser);
+        window.addEventListener('focus', refreshUser);
+        document.addEventListener('visibilitychange', function () {
+            if (document.visibilityState === 'visible') refreshUser();
         });
     }
 

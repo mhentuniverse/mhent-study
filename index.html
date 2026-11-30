@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="/css/ai-dictionary.css">
 
     <!-- Hệ thống thiết kế duy nhất -->
-    <link rel="stylesheet" href="/css/study-v3.css?v=4.0.1">
+    <link rel="stylesheet" href="/css/study-v3.css?v=4.0.2">
     <link rel="stylesheet" href="/css/study-v3-apps.css?v=4.0.1">
 
     <!-- Anti-FOUC: áp chế độ sáng/tối trước khi render -->
@@ -644,9 +644,7 @@
                 if (document.getElementById('btn-logout'))
                     document.getElementById('btn-logout').addEventListener('click', function (e) { e.preventDefault(); doLogout(); });
 
-                console.log('[SidebarUser] init, user:', getUserData());
                 applyUser(getUserData());
-                console.log('[SidebarUser] after apply, classList:', Array.from(sidebar.classList));
 
                 window.addEventListener('storage', function (e) {
                     if (e.key === 'mhent_user_profile' || e.key === 'mhent_explicit_logged_out')
