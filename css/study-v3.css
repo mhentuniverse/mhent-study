@@ -266,6 +266,14 @@ body.is-desktop-app .study-app-sidebar {
   transition: width .26s var(--ease), padding .26s var(--ease);
 }
 
+/* `html, body { overflow-x: hidden }` (style.css / study-core.css) biến body thành
+   scroll container, làm `position: sticky` của sidebar mất tác dụng: cuộn trang là
+   cả sidebar trôi đi. `overflow-x: clip` vẫn cắt tràn ngang nhưng không tạo
+   scroll container, nên sidebar đứng yên đúng như mong muốn. */
+html body:has(.study-app-layout) {
+  overflow-x: clip !important;
+}
+
 /* Brand */
 .sidebar-brand {
   position: relative;
