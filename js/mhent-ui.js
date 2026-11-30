@@ -1240,7 +1240,7 @@ function initSidebarUser() {
     // Các phần tử con
     let avatar = userBox.querySelector('.sidebar-user-avatar');
     let nameEl = userBox.querySelector('.sidebar-user-name');
-    let logoutBtn = userBox.querySelector('.btn-icon-round[data-action="logout"]');
+    let logoutBtn = userBox.querySelector('#btn-logout, .btn-icon-round[data-action="logout"]');
 
     if (!avatar) {
         avatar = document.createElement('img');
@@ -1315,6 +1315,8 @@ function initSidebarUser() {
         return null;
     }
 
+    const loginLink = sidebar.querySelector('#btn-login');
+
     function applyUser(user) {
         if (!user || !user.uid) {
             // Chưa đăng nhập — ẩn box user, không hiện avatar
@@ -1322,10 +1324,12 @@ function initSidebarUser() {
             if (avatar) avatar.style.display = 'none';
             if (nameEl) nameEl.textContent = 'Khách';
             if (logoutBtn) logoutBtn.style.display = 'none';
+            if (loginLink) loginLink.style.display = 'flex';
             return;
         }
 
         sidebar.classList.add('user-active');
+        if (loginLink) loginLink.style.display = 'none';
         if (avatar) {
             avatar.style.display = 'inline-block';
             avatar.src = user.photoURL || '/assets/avt-web.jpg';

@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="/css/ai-dictionary.css">
 
     <!-- Hệ thống thiết kế duy nhất -->
-    <link rel="stylesheet" href="/css/study-v3.css?v=4.0.2">
+    <link rel="stylesheet" href="/css/study-v3.css?v=4.0.4">
     <link rel="stylesheet" href="/css/study-v3-apps.css?v=4.0.1">
 
     <!-- Anti-FOUC: áp chế độ sáng/tối trước khi render -->
@@ -174,7 +174,7 @@
                 <div class="sidebar-user-box" id="user-profile">
                     <img id="user-avatar" src="/assets/avt-web.jpg" alt="Ảnh đại diện" class="sidebar-user-avatar">
                     <span id="user-name" class="sidebar-user-name">Đang tải…</span>
-                    <button id="btn-logout" class="btn-icon-round" title="Đăng xuất" aria-label="Đăng xuất">
+                    <button id="btn-logout" class="btn-icon-round" data-action="logout" title="Đăng xuất" aria-label="Đăng xuất">
                         <svg aria-hidden="true"><use href="#i-logout" /></svg>
                     </button>
                 </div>
@@ -393,7 +393,7 @@
         // Index root: thanh bên mặc định MỞ (các trang con mặc định thu gọn)
         try { localStorage.removeItem('mhent_sidebar_collapsed'); } catch (e) { }
     </script>
-    <script src="/js/mhent-ui.js?v=4.0.3"></script>
+    <script src="/js/mhent-ui.js?v=4.0.4"></script>
     <script src="/js/ui-kit.js"></script>
     <script src="/js/storage.js"></script>
     <script src="/js/deck-selector.js"></script>

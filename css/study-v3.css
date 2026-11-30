@@ -559,6 +559,13 @@ body.is-resizing-sidebar {
   border-color: var(--danger);
 }
 
+/* Icon SVG mặc định 300x150 nếu thiếu kích thước — ép về cỡ nút để không đẩy sidebar cao quá */
+.sidebar-user-box .btn-icon-round svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+}
+
 /* Collapsed rail */
 .study-app-sidebar.collapsed {
   padding-left: 8px;
@@ -2071,4 +2078,41 @@ button.tool-row {
 .sv3-sidebar.collapsed .sv3-account .sv3-account-name,
 .sv3-sidebar.collapsed .sv3-account .btn-icon-round {
   display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Cửa sổ thấp: thu gọn sidebar root để toàn bộ nội dung + tài khoản vừa một
+   màn hình, không phát sinh thanh cuộn bên trong sidebar.
+   -------------------------------------------------------------------------- */
+@media (max-height: 820px) and (min-width: 901px) {
+  .study-app-sidebar {
+    gap: 4px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .sidebar-brand {
+    padding: 4px 8px 10px;
+  }
+
+  .sidebar-menu {
+    padding-top: 4px;
+  }
+
+  .sidebar-menu-label {
+    margin: 8px 8px 4px;
+  }
+
+  .sidebar-item {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+
+  .sidebar-footer {
+    padding-top: 10px;
+  }
+
+  .sidebar-streak-box {
+    padding: 4px 10px;
+  }
 }
