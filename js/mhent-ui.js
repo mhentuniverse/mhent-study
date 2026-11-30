@@ -1271,7 +1271,18 @@ function initSidebarUser() {
         userBox.appendChild(logoutBtn);
     }
 
-    // Lấy dữ liệu user: ưu tiên localStorage, sau đó Firebase Auth currentUser
+    // Cookie phiên đăng nhập dùng chung toàn miền (*.mhentuniverse.com)
+    function readSharedSessionCookie() {
+        const match = document.cookie.match(/(^|;\s*)mhent_auth_session=([^;]*)/);
+        if (!match || !match[2]) return null;
+        try {
+            return JSON.parse(decodeURIComponent(match[2]));
+        } catch (e) {
+            return null;
+        }
+    }
+
+    // Lấy dữ liệu user: ưu tiên localStorage, sau đó Firebase Auth currentUser, cuối cùng là cookie phiên dùng chung
     function getUserData() {
         const cached = localStorage.getItem('mhent_user_profile');
         if (cached) {
@@ -1293,6 +1304,14 @@ function initSidebarUser() {
                 };
             }
         } catch (e) {}
+        const shared = readSharedSessionCookie();
+        if (shared && shared.uid && (shared.email || shared.displayName)) {
+            try {
+                localStorage.setItem('mhent_user_profile', JSON.stringify(shared));
+                localStorage.setItem('mhent_user_role', shared.role || 'user');
+            } catch (e) {}
+            return shared;
+        }
         return null;
     }
 
@@ -1358,7 +1377,8 @@ function initSidebarUser() {
                 localStorage.setItem('mhent_user_profile', JSON.stringify(profile));
                 applyUser(profile);
             } else {
-                applyUser(null);
+                // Firebase không có phiên nhưng người dùng vẫn đăng nhập qua cookie/cache dùng chung
+                applyUser(getUserData());
             }
         });
     }

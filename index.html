@@ -393,7 +393,7 @@
         // Index root: thanh bên mặc định MỞ (các trang con mặc định thu gọn)
         try { localStorage.removeItem('mhent_sidebar_collapsed'); } catch (e) { }
     </script>
-    <script src="/js/mhent-ui.js"></script>
+    <script src="/js/mhent-ui.js?v=4.0.3"></script>
     <script src="/js/ui-kit.js"></script>
     <script src="/js/storage.js"></script>
     <script src="/js/deck-selector.js"></script>
@@ -586,6 +586,16 @@
 
             // Đồng bộ dữ liệu user vào sidebar (.sidebar-user-box)
             (function () {
+                function readSharedSessionCookie() {
+                    var match = document.cookie.match(/(^|;\s*)mhent_auth_session=([^;]*)/);
+                    if (!match || !match[2]) return null;
+                    try {
+                        return JSON.parse(decodeURIComponent(match[2]));
+                    } catch (e) {
+                        return null;
+                    }
+                }
+
                 function getUserData() {
                     var cached = localStorage.getItem('mhent_user_profile');
                     if (cached) {
@@ -594,15 +604,21 @@
                             if (p && p.uid && (p.email || p.displayName)) return p;
                         } catch (e) { }
                     }
+                    var shared = readSharedSessionCookie();
+                    if (shared && shared.uid && (shared.email || shared.displayName)) {
+                        try {
+                            localStorage.setItem('mhent_user_profile', JSON.stringify(shared));
+                            localStorage.setItem('mhent_user_role', shared.role || 'user');
+                        } catch (e) { }
+                        return shared;
+                    }
                     return null;
                 }
 
                 function applyUser(user) {
                     var sidebar = document.querySelector('.study-app-sidebar');
-                    console.log('[applyUser] sidebar:', sidebar);
                     if (!sidebar) return;
                     var box = sidebar.querySelector('.sidebar-user-box');
-                    console.log('[applyUser] box:', box);
                     if (!box) return;
                     var avatar = box.querySelector('.sidebar-user-avatar');
                     var nameEl = box.querySelector('.sidebar-user-name');
@@ -625,7 +641,6 @@
                     if (nameEl) nameEl.textContent = user.displayName || (user.email ? user.email.split('@')[0] : 'Thành viên MHEnt');
                     if (loginBtn) loginBtn.style.display = 'none';
                     if (logoutBtn) logoutBtn.style.display = 'inline-flex';
-                    console.log('[applyUser] after add, classList:', Array.from(sidebar.classList));
                 }
 
                 function doLogout() {
@@ -647,9 +662,11 @@
                 applyUser(getUserData());
 
                 window.addEventListener('storage', function (e) {
-                    if (e.key === 'mhent_user_profile' || e.key === 'mhent_explicit_logged_out')
+                    if (e.key === 'mhent_user_profile' || e.key === 'mhent_user_role' || e.key === 'mhent_explicit_logged_out')
                         applyUser(getUserData());
                 });
+                window.addEventListener('pageshow', function () { applyUser(getUserData()); });
+                window.addEventListener('focus', function () { applyUser(getUserData()); });
             })();
         });
 
