@@ -500,6 +500,9 @@ window.handleMHEntDeepLink = async function(rawUrl) {
         const name = params.get('name') ? decodeURIComponent(params.get('name')) : '';
         const photo = params.get('photo') ? decodeURIComponent(params.get('photo')) : '';
         const token = params.get('token');
+        // Vai trò do MHEnt. Link gửi kèm (admin, user, ...) — phải giữ nguyên, không được hardcode
+        const rawRole = (params.get('role') || '').trim().toLowerCase();
+        const role = /^[a-z]{2,20}$/.test(rawRole) ? rawRole : 'user';
 
         if (uid) {
             localStorage.removeItem('mhent_explicit_logged_out');
@@ -508,13 +511,13 @@ window.handleMHEntDeepLink = async function(rawUrl) {
                 email: email || `${uid}@mhentuniverse.com`,
                 displayName: name || (email ? email.split('@')[0] : 'Học viên MHEnt'),
                 photoURL: photo || '/assets/avt-web.jpg',
-                role: 'user',
+                role: role,
                 source: 'sso_deep_link'
             };
 
             // Lưu thông tin phiên đăng nhập vào LocalStorage
             localStorage.setItem('mhent_user_profile', JSON.stringify(profile));
-            localStorage.setItem('mhent_user_role', 'user');
+            localStorage.setItem('mhent_user_role', profile.role);
             if (token) {
                 localStorage.setItem('mhent_app_token', token);
             }
@@ -539,8 +542,10 @@ window.handleMHEntDeepLink = async function(rawUrl) {
                 } else {
                     const data = snap.data();
                     profile.streak = data.streak || 1;
-                    profile.role = data.role || 'user';
+                    // Chỉ dùng role từ Firestore khi Link không gửi kèm role, tránh hạ quyền admin xuống user
+                    if (!rawRole) profile.role = data.role || 'user';
                     localStorage.setItem('mhent_user_profile', JSON.stringify(profile));
+                    localStorage.setItem('mhent_user_role', profile.role);
                 }
             } catch (fsErr) {
                 console.warn('[Study Auth] Lỗi đồng bộ Firestore khi nhận Deep Link:', fsErr);

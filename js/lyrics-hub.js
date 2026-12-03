@@ -500,7 +500,7 @@ class LyricsHubApp {
         this.updateLoopBtnUi();
 
         // Nếu bài hát chỉ có dưới 15 câu (bản demo/teaser), tự động tìm và nạp bản full từ LRCLIB
-        if (song.synced_lyrics && song.synced_lyrics.length > 0 && song.synced_lyrics.length < 15 && song.title) {
+        if (!this.hasUserProvidedLyrics(song) && song.synced_lyrics && song.synced_lyrics.length > 0 && song.synced_lyrics.length < 15 && song.title) {
             this.enrichTeaserSong(song);
         } else if (this.needsAiAnalysis(song)) {
             setTimeout(() => {
@@ -1222,6 +1222,14 @@ class LyricsHubApp {
             console.warn('Lỗi đọc mhent_custom_songs:', e);
         }
         return [];
+    }
+
+    hasUserProvidedLyrics(song) {
+        if (!song) return false;
+        if (song.user_added_lyrics === true) return true;
+
+        const creator = String(song.created_by || '').trim().toLowerCase();
+        return !!creator && !['aisa ai autosearch', 'youtube direct'].includes(creator);
     }
 
     saveCustomSongToLocal(song) {
@@ -3067,36 +3075,40 @@ QUY TẮC ĐẦU RA:
             const qClean = query.replace(/[-–—|/]/g, ' ').replace(/\s+/g, ' ').trim();
 
             // 1. Kiểm tra trong danh sách Featured Songs cục bộ (hỗ trợ tiếng Việt không dấu & Hán Việt)
+            const customSongs = this.getAllCustomSongs();
             this.featuredSongs.forEach(s => {
-                const titleNorm = this.removeVietnameseTones(s.title);
-                const artistNorm = this.removeVietnameseTones(s.artist);
-                const aliases = Array.isArray(s.aliases) ? s.aliases.map(a => this.removeVietnameseTones(a)) : [];
+                const customOverride = customSongs.find(custom => custom && custom.id === s.id);
+                const song = customOverride || s;
+                const titleNorm = this.removeVietnameseTones(song.title);
+                const artistNorm = this.removeVietnameseTones(song.artist);
+                const aliases = Array.isArray(song.aliases) ? song.aliases.map(a => this.removeVietnameseTones(a)) : [];
                 
                 const isMatch = titleNorm.includes(qNorm) || 
                                 artistNorm.includes(qNorm) || 
                                 aliases.some(a => a.includes(qNorm)) || 
-                                s.title.toLowerCase().includes(qLower) || 
-                                s.artist.toLowerCase().includes(qLower) || 
-                                qLower.includes(s.id);
+                                song.title.toLowerCase().includes(qLower) || 
+                                song.artist.toLowerCase().includes(qLower) || 
+                                qLower.includes(song.id);
 
                 if (isMatch) {
                     candidates.push({
-                        type: 'featured',
-                        rawSong: s,
-                        trackName: s.title,
-                        artistName: s.artist,
-                        albumName: 'Tuyển chọn MHEnt',
-                        duration: s.duration,
-                        hasSynced: true,
-                        thumbnail: s.thumbnail || '',
-                        lang: s.lang
+                        type: customOverride ? 'custom' : 'featured',
+                        rawSong: song,
+                        trackName: song.title,
+                        artistName: song.artist,
+                        albumName: customOverride ? (song.created_by ? `Đăng bởi ${song.created_by}` : 'Học viên MHEnt') : 'Tuyển chọn MHEnt',
+                        duration: song.duration,
+                        hasSynced: Array.isArray(song.synced_lyrics) && song.synced_lyrics.length > 0,
+                        thumbnail: song.thumbnail || '',
+                        lang: song.lang,
+                        badge: customOverride ? 'Học viên đăng' : undefined
                     });
                 }
             });
 
             // 1B. Kiểm tra trong danh sách Custom Songs do học viên/người dùng đã thêm
-            const customSongs = this.getAllCustomSongs();
             customSongs.forEach(s => {
+                if (!s || !s.id || !s.title) return;
                 const titleNorm = this.removeVietnameseTones(s.title || '');
                 const artistNorm = this.removeVietnameseTones(s.artist || '');
                 const aliases = Array.isArray(s.aliases) ? s.aliases.map(a => this.removeVietnameseTones(a)) : [];
@@ -3263,6 +3275,10 @@ QUY TẮC ĐẦU RA:
 
             // Sắp xếp ưu tiên: Tuyển chọn -> Có Synced Lyrics -> Bài khác
             candidates.sort((a, b) => {
+                const aHasUserLyrics = a.type === 'custom' && a.hasSynced && this.hasUserProvidedLyrics(a.rawSong);
+                const bHasUserLyrics = b.type === 'custom' && b.hasSynced && this.hasUserProvidedLyrics(b.rawSong);
+                if (aHasUserLyrics && !bHasUserLyrics) return -1;
+                if (bHasUserLyrics && !aHasUserLyrics) return 1;
                 if (a.type === 'featured' && b.type !== 'featured') return -1;
                 if (b.type === 'featured' && a.type !== 'featured') return 1;
                 if (a.hasSynced && !b.hasSynced) return -1;
@@ -5134,6 +5150,7 @@ Nhiệm vụ: Trả về DUY NHẤT một chuỗi JSON hợp lệ (không bọc 
                     views: this.currentSong?.views || 1,
                     likes: this.currentSong?.likes || 0,
                     created_by: defaultAuthor,
+                    user_added_lyrics: true,
                     community_versions: this.currentSong?.community_versions || []
                 };
 
@@ -7500,7 +7517,20 @@ Nhiệm vụ: Trả về DUY NHẤT một chuỗi JSON hợp lệ (không bọc 
         const pLower = pTrim.toLowerCase();
         const pClean = pLower.replace(/[-_]/g, ' ').replace(/\s+/g, ' ').trim();
 
-        // 1. Kiểm tra chính xác theo ID hoặc Slug trong featuredSongs
+        // 1. Ưu tiên bài người dùng đã thêm lời, kể cả khi trùng ID hoặc tên bài tuyển chọn
+        const customSongs = this.getAllCustomSongs();
+        const matchCustom = customSongs.find(s => s && s.id && s.title &&
+            (s.id.toLowerCase() === pLower ||
+            s.id.toLowerCase().replace(/[-_]/g, ' ') === pClean ||
+            s.title.toLowerCase() === pLower ||
+            s.title.toLowerCase() === pClean)
+        );
+        if (matchCustom) {
+            this.loadSong(matchCustom);
+            return;
+        }
+
+        // 2. Kiểm tra chính xác theo ID hoặc Slug trong featuredSongs
         let match = this.featuredSongs.find(s => 
             s.id.toLowerCase() === pLower ||
             s.id.toLowerCase().replace(/[-_]/g, ' ') === pClean ||
@@ -7523,19 +7553,6 @@ Nhiệm vụ: Trả về DUY NHẤT một chuỗi JSON hợp lệ (không bọc 
 
         if (match) {
             this.loadSong(match);
-            return;
-        }
-
-        // 2B. Kiểm tra trong danh sách Custom Songs do học viên/người dùng đã thêm
-        const customSongs = this.getAllCustomSongs();
-        let matchCustom = customSongs.find(s => 
-            s.id.toLowerCase() === pLower ||
-            s.id.toLowerCase().replace(/[-_]/g, ' ') === pClean ||
-            s.title.toLowerCase() === pLower ||
-            s.title.toLowerCase() === pClean
-        );
-        if (matchCustom) {
-            this.loadSong(matchCustom);
             return;
         }
 

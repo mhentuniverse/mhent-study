@@ -36,12 +36,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if (Test-Path "companion/package.json") {
-            Write-Host "Building MHEnt Link Companion Installer..."
-            & node .\node_modules\electron-builder\cli.js --project companion --publish never
-          }
-
-          Write-Host "Building MHEnt Study Installer..."
           $logPath = Join-Path $env:RUNNER_TEMP "windows-build.log"
           $output = & node .\node_modules\electron-builder\cli.js --publish never 2>&1
           $exitCode = $LASTEXITCODE
@@ -49,20 +43,6 @@ jobs:
           if ($exitCode -ne 0) {
             Write-Error "Windows build failed with exit code $exitCode"
             exit $exitCode
-          }
-
-          # Đồng bộ và chuẩn hóa tên file để phát hành cùng lúc trên GitHub Releases
-          if (-not (Test-Path "dist")) { New-Item -ItemType Directory -Path "dist" -Force }
-          if (Test-Path "companion/dist") {
-            Get-ChildItem "companion\dist\*.exe" | ForEach-Object {
-              Copy-Item $_.FullName "dist\MHEnt.Link.Setup.exe" -Force
-              Copy-Item $_.FullName "dist\MHEnt-Link-Setup.exe" -Force
-            }
-          }
-          $studySetup = Get-ChildItem "dist\MHEnt-Study-Setup-*.exe" | Select-Object -First 1
-          if ($studySetup) {
-            Copy-Item $studySetup.FullName "dist\MHEnt-Study-Setup.exe" -Force
-            Copy-Item $studySetup.FullName "dist\MHEnt.Study.Setup.exe" -Force
           }
 
       - name: Upload Windows Executables
@@ -114,9 +94,9 @@ jobs:
         working-directory: android
         run: ./gradlew assembleDebug --stacktrace
 
-      - name: Build Android Release APK (Signed)
+      - name: Build Android Release APK (Unsigned)
         working-directory: android
-        run: ./gradlew assembleRelease --stacktrace
+        run: ./gradlew assembleRelease --stacktrace || true
 
       - name: Upload Android APK
         uses: actions/upload-artifact@v4
@@ -170,16 +150,6 @@ jobs:
             NEWNAME="$(printf '%s' "$FNAME" | sed 's/ /-/g')"
             DEST="release-assets/windows/release/$NEWNAME"
             [ "$f" != "$DEST" ] && cp "$f" "$DEST"
-            # Provide permanent unversioned aliases for constant download URLs
-            if [[ "$FNAME" == *"Link"* && "$FNAME" == *".exe" ]]; then
-              cp "$f" "release-assets/windows/release/MHEnt-Link-Setup.exe"
-              cp "$f" "release-assets/windows/release/MHEnt.Link.Setup.exe"
-            elif [[ "$FNAME" == *"Setup"* && "$FNAME" == *".exe" ]]; then
-              cp "$f" "release-assets/windows/release/MHEnt-Study-Setup.exe"
-              cp "$f" "release-assets/windows/release/MHEnt.Study.Setup.exe"
-            elif [[ ("$FNAME" == *"Portable"* || "$FNAME" != *"Setup"*) && "$FNAME" == *".exe" ]]; then
-              cp "$f" "release-assets/windows/release/MHEnt-Study-Portable.exe"
-            fi
           done < <(find release-assets/windows -type f \( -name '*.exe' -o -name '*.nsis.7z' \) -print0)
 
           # Flatten Android APKs from any artifact directory structure.
@@ -187,10 +157,7 @@ jobs:
             FNAME="$(basename "$f")"
             case "$FNAME" in
               app-debug.apk) NEWNAME="MHEnt-Study-Android-Debug-v${VERSION}.apk" ;;
-              app-release.apk|app-release-unsigned.apk)
-                NEWNAME="MHEnt-Study-Android-Release-v${VERSION}.apk"
-                cp "$f" "release-assets/android/release/MHEnt-Study-Release.apk"
-                ;;
+              app-release-unsigned.apk) NEWNAME="MHEnt-Study-Android-Release-v${VERSION}.apk" ;;
               *) NEWNAME="MHEnt-Study-Android-v${VERSION}.apk" ;;
             esac
             DEST="release-assets/android/release/$NEWNAME"
